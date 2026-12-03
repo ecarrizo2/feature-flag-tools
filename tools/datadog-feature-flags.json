@@ -1,0 +1,98 @@
+{
+  "slug": "datadog-feature-flags",
+  "name": "Datadog Feature Flags",
+  "profile": "https://feature-flag.com/tools/datadog-feature-flags/",
+  "website": "https://www.datadoghq.com/product/feature-flags/",
+  "repo": null,
+  "summary": "Datadog's OpenFeature-based feature flag product, priced per flag configuration request, tied to APM, RUM and guardrail metrics for canary rollouts, and used to randomize Datadog Experiments.",
+  "verified": "2026-11-15",
+  "license": null,
+  "hosting": {
+    "value": [
+      "Cloud (SaaS) in US-, EU- and APAC-hosted Datadog accounts; not in GovCloud; configuration served from a Fastly-based CDN"
+    ],
+    "source": [
+      "https://www.datadoghq.com/pricing/?product=feature-flags",
+      "https://docs.datadoghq.com/feature_flags/concepts/monthly_flag_configuration_requests/"
+    ]
+  },
+  "freeOption": {
+    "value": "Usage below 1 million monthly flag configuration requests (MFCRs) is included at no cost; Feature Flags doesn't require licensing other Datadog products.",
+    "source": "https://www.datadoghq.com/pricing/?product=feature-flags"
+  },
+  "paidFrom": {
+    "value": "Per 1 million MFCRs: from 1 to 10 million, $55 billed annually, $89 monthly or $100 on demand; above 10 million, $45, $73 or $92. An MFCR is each time an SDK requests the flag configuration file, not each evaluation; server SDKs poll per instance and are counted at 10 times the raw count.",
+    "source": [
+      "https://www.datadoghq.com/pricing/?product=feature-flags",
+      "https://docs.datadoghq.com/feature_flags/concepts/monthly_flag_configuration_requests/"
+    ]
+  },
+  "priceSummary": "Free under 1M monthly configuration requests; then $55 per 1M (annual), $89 (monthly), $100 (on demand)",
+  "openFeature": {
+    "value": "Built on OpenFeature: vendor-supported Datadog providers for Node.js, JavaScript Web, React, Swift, Kotlin, Go, .NET, Java, Python, Ruby and PHP.",
+    "source": "https://openfeature.dev/ecosystem"
+  },
+  "evaluation": {
+    "value": "Server: Java, Node.js, Python, .NET and Ruby SDKs (recent versions) fetch the configuration from Datadog's CDN without an Agent and evaluate locally; Go and PHP get it through a Datadog Agent with Remote Configuration, which any server SDK can also use. Several SDKs run through Datadog tracers (dd-trace, dd-java-agent). Client: the default browser provider fetches precomputed assignments and refetches when the user context changes; an advanced provider evaluates rules locally. SDKs fall back to safe defaults when offline.",
+    "source": [
+      "https://docs.datadoghq.com/feature_flags/server/",
+      "https://docs.datadoghq.com/feature_flags/client/javascript/",
+      "https://www.datadoghq.com/pricing/?product=feature-flags"
+    ]
+  },
+  "company": {
+    "value": "Datadog. Feature Flags are the default way to randomize Datadog Experiments, the experimentation product Eppo became after Datadog acquired it (announced 5 May 2025).",
+    "source": [
+      "https://docs.datadoghq.com/feature_flags/concepts/experiments/",
+      "https://www.geteppo.com/blog/eppo-is-now-part-of-datadog"
+    ]
+  },
+  "sdks": {
+    "server": [
+      ".NET",
+      "Go",
+      "Java",
+      "Node.js",
+      "PHP",
+      "Python",
+      "Ruby"
+    ],
+    "client": [
+      "Android",
+      "Angular",
+      "Flutter",
+      "iOS",
+      "JavaScript",
+      "React",
+      "React Native",
+      "Unity"
+    ],
+    "source": "https://docs.datadoghq.com/feature_flags/client/"
+  },
+  "features": {
+    "approvals": {
+      "value": "Approvals required per environment or per flag, with requests sent to Slack or Microsoft Teams; per-flag Viewer, Contributor and Editor roles",
+      "source": [
+        "https://docs.datadoghq.com/feature_flags/concepts/approvals/",
+        "https://docs.datadoghq.com/feature_flags/concepts/permissions/"
+      ]
+    },
+    "experiments": {
+      "value": "Targeting, traffic splitting and scheduled rollouts. Progressive rollouts watch guardrail metrics (error rate, latency; APM guardrails in Preview) and automatically pause or stop; stopping reverts the rollout. Flags randomize Datadog Experiments ($450 per launched experiment, 1 million MFCRs included).",
+      "source": [
+        "https://docs.datadoghq.com/feature_flags/use_cases/progressive_rollouts/",
+        "https://docs.datadoghq.com/feature_flags/concepts/experiments/",
+        "https://www.datadoghq.com/pricing/?product=experiments"
+      ]
+    },
+    "auditLog": {
+      "value": "Per-flag version history with diffs, a global flag history and Change Tracking events",
+      "source": "https://docs.datadoghq.com/feature_flags/concepts/flag_history/"
+    }
+  },
+  "github": null,
+  "npm": {
+    "package": "@datadog/openfeature-browser",
+    "weeklyDownloads": 313530
+  }
+}

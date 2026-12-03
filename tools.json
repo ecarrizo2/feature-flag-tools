@@ -1,0 +1,2303 @@
+{
+  "generatedFrom": "https://feature-flag.com",
+  "githubDataAsOf": "2026-12-03",
+  "tools": [
+    {
+      "slug": "aws-appconfig",
+      "name": "AWS AppConfig",
+      "profile": "https://feature-flag.com/tools/aws-appconfig/",
+      "website": "https://docs.aws.amazon.com/appconfig/latest/userguide/what-is-appconfig.html",
+      "repo": null,
+      "summary": "Managed AWS service for feature flags and dynamic configuration, retrieved through a local agent, rolled out in stages and rolled back automatically on CloudWatch alarms or, through an extension, third-party alerts such as Datadog or New Relic.",
+      "verified": "2026-12-03",
+      "license": null,
+      "hosting": {
+        "value": [
+          "AWS managed service (listed under AWS Systems Manager pricing)"
+        ],
+        "source": [
+          "https://docs.aws.amazon.com/appconfig/latest/userguide/what-is-appconfig.html",
+          "https://aws.amazon.com/systems-manager/pricing/"
+        ]
+      },
+      "freeOption": {
+        "value": "No AppConfig free tier is listed (the Systems Manager free tier does not include it); you pay per request from the start.",
+        "source": "https://aws.amazon.com/systems-manager/pricing/"
+      },
+      "paidFrom": {
+        "value": "Pay per use: $0.0000002 per configuration request via API calls and $0.0008 per configuration received; experiment hours $0.90 each. Variant data for multi-variant flags is cached locally, so requesting multiple variants of the same version is not charged again.",
+        "source": "https://aws.amazon.com/systems-manager/pricing/"
+      },
+      "priceSummary": "$0.0000002 per configuration request + $0.0008 per configuration received",
+      "openFeature": {
+        "value": "No AppConfig provider is listed; community AWS SSM providers exist for Node.js and Go.",
+        "source": "https://openfeature.dev/ecosystem"
+      },
+      "evaluation": {
+        "value": "The AppConfig Agent (EC2, ECS, EKS, Lambda) caches configuration locally, polls the AppConfig data plane and serves it over HTTP on localhost:2772. The agent evaluates multi-variant flag rules and entity-based rollouts from the context the app provides; entity IDs stay on the agent. Without the agent, apps call StartConfigurationSession and GetLatestConfiguration. Retrieving configuration from another AWS account is supported by assuming an IAM role: the Lambda extension through AWS_APPCONFIG_EXTENSION_ROLE_ARN (which then reads only from that role's account), and the agent, including the Lambda extension, through per-configuration credential overrides in its manifest (several accounts). AWS's own docs disagree here: a note on the agent how-to page, as of December 2026, still says retrieving data from a separate account isn't supported.",
+        "source": [
+          "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-agent.html",
+          "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-multi-variant-feature-flags-concepts.html",
+          "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-agent-how-to-use.html",
+          "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-integration-lambda-extensions-config.html",
+          "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-agent-how-to-use-additional-features-multi-account.html"
+        ]
+      },
+      "company": {
+        "value": "Amazon Web Services. AWS ended support for CloudWatch Evidently in October 2025 and points its users to AppConfig, which now prices experiments per experiment hour.",
+        "source": [
+          "https://aws.amazon.com/blogs/mt/support-for-amazon-cloudwatch-evidently-ending-soon",
+          "https://aws.amazon.com/systems-manager/pricing/"
+        ]
+      },
+      "sdks": {
+        "server": [
+          "Any language on AWS compute via the AppConfig Agent HTTP endpoint",
+          "AWS SDKs (AppConfigData API)"
+        ],
+        "client": [],
+        "source": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-agent-how-to-use.html"
+      },
+      "features": {
+        "sso": {
+          "value": "AWS IAM role-based access control (AWS sign-in, not a separate SSO product)",
+          "source": "https://docs.aws.amazon.com/appconfig/latest/userguide/what-is-appconfig.html"
+        },
+        "auditLog": {
+          "value": "AWS CloudTrail",
+          "source": "https://docs.aws.amazon.com/appconfig/latest/userguide/what-is-appconfig.html"
+        },
+        "experiments": {
+          "value": "Experiments with multi-variant flags, billed per experiment hour ($0.90), including aggregate analysis; per-user analysis needs your own analytics tooling",
+          "source": "https://aws.amazon.com/systems-manager/pricing/"
+        },
+        "approvals": {
+          "value": "No approvals feature; extensions with a PRE_START_DEPLOYMENT hook can block a deployment",
+          "source": "https://docs.aws.amazon.com/appconfig/latest/userguide/working-with-appconfig-extensions.html"
+        }
+      },
+      "github": null,
+      "npm": {
+        "package": "@aws-sdk/client-appconfigdata",
+        "weeklyDownloads": 527712
+      }
+    },
+    {
+      "slug": "azure-app-configuration",
+      "name": "Azure App Configuration",
+      "profile": "https://feature-flag.com/tools/azure-app-configuration/",
+      "website": "https://learn.microsoft.com/en-us/azure/azure-app-configuration/concept-feature-management",
+      "repo": "https://github.com/microsoft/FeatureManagement-Dotnet",
+      "summary": "Managed Azure configuration service whose feature manager stores flags with targeting, time windows, percentage rollouts and variants, evaluated in your app by Microsoft's open-source feature management libraries.",
+      "verified": "2026-11-15",
+      "license": {
+        "value": "Service is closed source; the feature management libraries are MIT-licensed",
+        "source": "https://github.com/microsoft/FeatureManagement-Dotnet/blob/main/LICENSE"
+      },
+      "hosting": {
+        "value": [
+          "Azure managed service (stores per region, optional replicas)"
+        ],
+        "source": "https://azure.microsoft.com/en-us/pricing/details/app-configuration/"
+      },
+      "freeOption": {
+        "value": "Free tier: 1,000 requests per day (then HTTP 429 until the next day), 10 MB storage, 7-day revision history, 3 stores per region per subscription, no Private Link.",
+        "source": "https://azure.microsoft.com/en-us/pricing/details/app-configuration/"
+      },
+      "paidFrom": {
+        "value": "Per store per day (East US list prices): Developer $0.12 (3,000 requests a day included, then $0.04 per 1,000; throttled at 6,000 per hour), Standard $1.20 (200,000 a day, then $0.06 per 10,000; throttled at 30,000 per hour), Premium $9.60 (1.6 million a day with the included replica, then $0.06 per 10,000; no hourly quota). Extra replicas: $1.20 per day on Standard, $4.80 on Premium. Requests over a throttle get HTTP 429.",
+        "source": [
+          "https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27App%20Configuration%27",
+          "https://azure.microsoft.com/en-us/pricing/details/app-configuration/"
+        ]
+      },
+      "priceSummary": "Free tier; Developer $0.12, Standard $1.20, Premium $9.60 per store per day (East US)",
+      "openFeature": {
+        "value": "A community Azure App Configuration provider for Node.js is listed; not labelled vendor-supported.",
+        "source": "https://openfeature.dev/ecosystem"
+      },
+      "evaluation": {
+        "value": "The App Configuration provider loads flags and caches them in the app; the Microsoft.FeatureManagement libraries evaluate them in process with targeting, time-window (including recurring) and custom filters. Refresh is request-driven with a 30-second default interval, so nothing refreshes while the app is idle; on failure the cached configuration is kept. In JavaScript you call refresh() yourself.",
+        "source": [
+          "https://learn.microsoft.com/en-us/azure/azure-app-configuration/enable-dynamic-configuration-aspnet-core",
+          "https://learn.microsoft.com/en-us/azure/azure-app-configuration/feature-management-overview",
+          "https://learn.microsoft.com/en-us/azure/azure-app-configuration/howto-variant-feature-flags"
+        ]
+      },
+      "company": null,
+      "sdks": {
+        "server": [
+          ".NET",
+          "Go (partial)",
+          "Java (Spring)",
+          "JavaScript / Node.js",
+          "Python"
+        ],
+        "client": [
+          "JavaScript (browser; same library as Node.js)"
+        ],
+        "source": "https://learn.microsoft.com/en-us/azure/azure-app-configuration/feature-management-overview"
+      },
+      "features": {
+        "sso": {
+          "value": "Microsoft Entra ID (AAD) authentication, managed identity and RBAC on all tiers; Private Link from Developer",
+          "source": "https://azure.microsoft.com/en-us/pricing/details/app-configuration/"
+        },
+        "experiments": {
+          "value": "Variant flags with allocation; analysis relies on Application Insights telemetry and the Metric Scorecard (preview). The earlier Split Experimentation integration is archived. Experimentation events are a $0 meter.",
+          "source": [
+            "https://learn.microsoft.com/en-us/azure/azure-app-configuration/howto-variant-feature-flags",
+            "https://learn.microsoft.com/en-us/azure/azure-app-configuration/howto-metric-scorecards",
+            "https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27App%20Configuration%27"
+          ]
+        },
+        "auditLog": {
+          "value": "Control-plane changes in the Azure activity log; flag changes appear in the AACAudit resource log only after you create a diagnostic setting",
+          "source": "https://learn.microsoft.com/en-us/azure/azure-app-configuration/monitor-app-configuration"
+        },
+        "approvals": {
+          "value": "No built-in change-approval workflow found in the docs",
+          "source": "https://learn.microsoft.com/en-us/azure/azure-app-configuration/monitor-app-configuration"
+        }
+      },
+      "github": {
+        "stars": 1184,
+        "forks": 129,
+        "openIssues": 47,
+        "lastCommit": "2026-11-30T20:53:58Z",
+        "primaryLanguage": "C#",
+        "contributors": 30,
+        "latestRelease": {
+          "tag": "4.8.0",
+          "date": "2026-09-24T05:38:29Z"
+        }
+      },
+      "npm": {
+        "package": "@microsoft/feature-management",
+        "weeklyDownloads": 40379
+      }
+    },
+    {
+      "slug": "configcat",
+      "name": "ConfigCat",
+      "profile": "https://feature-flag.com/tools/configcat/",
+      "website": "https://configcat.com",
+      "repo": null,
+      "summary": "Hosted feature flag and remote configuration service with unlimited seats on every plan, an on-premise plan and SDKs for over 20 platforms, including game engines.",
+      "verified": "2026-12-03",
+      "license": null,
+      "hosting": {
+        "value": [
+          "Cloud (SaaS)",
+          "Dedicated private cloud",
+          "On-premise"
+        ],
+        "source": [
+          "https://configcat.com/pricing/",
+          "https://configcat.com/on-premise/"
+        ]
+      },
+      "freeOption": {
+        "value": "Forever Free plan: 10 feature flags, 2 environments, 2 products, 5 million config JSON downloads and 20 GB of traffic a month, unlimited seats. ConfigCat says the free plan has the same feature set as the paid plans.",
+        "source": "https://configcat.com/pricing/"
+      },
+      "paidFrom": {
+        "value": "Pro $110 per month (100 flags, 3 environments, 25 million config downloads), Smart $325, Enterprise $900, Dedicated $4,500 (contact sales); prices billed monthly, annual billing saves up to 10%. Seats are unlimited on every plan. \"Unlimited\" flags and environments on Smart and above have technical limits (500 flags, 50 environments) that support can raise. On-premise is sold at a flat price on request.",
+        "source": [
+          "https://configcat.com/pricing/",
+          "https://configcat.com/docs/subscription-plan-limits/",
+          "https://configcat.com/on-premise/"
+        ]
+      },
+      "priceSummary": "$110 per month (Pro, billed monthly); unlimited seats on all plans",
+      "openFeature": {
+        "value": "Vendor-supported providers for Node.js, JavaScript Web, NestJS, Angular, React, Go, Java, .NET, PHP, Python, Rust, Ruby, Kotlin and Swift, plus an OFREP API.",
+        "source": "https://openfeature.dev/ecosystem"
+      },
+      "evaluation": {
+        "value": "SDKs download the config JSON from ConfigCat's CDN, cache it and evaluate flags locally; evaluations don't count as downloads. Auto polling every 60 seconds is the default (configurable from 1 second), with lazy loading and manual polling as alternatives, and webhooks for backends.",
+        "source": [
+          "https://configcat.com/docs/requests/",
+          "https://configcat.com/docs/advanced/caching/"
+        ]
+      },
+      "company": null,
+      "sdks": {
+        "server": [
+          ".NET",
+          "C++",
+          "Elixir",
+          "Go",
+          "Java",
+          "Node.js",
+          "PHP",
+          "Python",
+          "Ruby",
+          "Rust"
+        ],
+        "client": [
+          "Android (Java)",
+          "Browser (JavaScript)",
+          "Chromium Extension",
+          "Dart (Flutter)",
+          "Kotlin Multiplatform",
+          "React",
+          "Swift (iOS)",
+          "Unity",
+          "Unreal Engine"
+        ],
+        "edge": [
+          "Bun",
+          "Cloudflare Worker",
+          "Deno"
+        ],
+        "source": "https://configcat.com/docs/sdk-reference/overview/"
+      },
+      "features": {
+        "sso": {
+          "value": "SAML on all plans per the limits table: 1 verified domain on Free and Pro, up to 1,000 on Smart and above",
+          "source": "https://configcat.com/docs/subscription-plan-limits/"
+        },
+        "auditLog": {
+          "value": "All plans; retention 7 days (Free), 35 days (Pro, Smart), 2 years (Enterprise, Dedicated)",
+          "source": "https://configcat.com/pricing/"
+        },
+        "approvals": {
+          "value": "Change requests with four-eyes approval and scheduled changes; the pricing page says the free plan has the same feature set as the paid plans",
+          "source": [
+            "https://configcat.com/docs/change-requests/",
+            "https://configcat.com/pricing/"
+          ]
+        },
+        "experiments": {
+          "value": "A/B/n traffic splits with percentage options: 4 per flag on Free, 8 on Pro, unlimited above. No built-in experiment analysis found in the docs.",
+          "source": [
+            "https://configcat.com/docs/targeting/percentage-options/",
+            "https://configcat.com/pricing/"
+          ]
+        }
+      },
+      "github": null,
+      "npm": {
+        "package": "@configcat/sdk",
+        "weeklyDownloads": 175099
+      }
+    },
+    {
+      "slug": "datadog-feature-flags",
+      "name": "Datadog Feature Flags",
+      "profile": "https://feature-flag.com/tools/datadog-feature-flags/",
+      "website": "https://www.datadoghq.com/product/feature-flags/",
+      "repo": null,
+      "summary": "Datadog's OpenFeature-based feature flag product, priced per flag configuration request, tied to APM, RUM and guardrail metrics for canary rollouts, and used to randomize Datadog Experiments.",
+      "verified": "2026-11-15",
+      "license": null,
+      "hosting": {
+        "value": [
+          "Cloud (SaaS) in US-, EU- and APAC-hosted Datadog accounts; not in GovCloud; configuration served from a Fastly-based CDN"
+        ],
+        "source": [
+          "https://www.datadoghq.com/pricing/?product=feature-flags",
+          "https://docs.datadoghq.com/feature_flags/concepts/monthly_flag_configuration_requests/"
+        ]
+      },
+      "freeOption": {
+        "value": "Usage below 1 million monthly flag configuration requests (MFCRs) is included at no cost; Feature Flags doesn't require licensing other Datadog products.",
+        "source": "https://www.datadoghq.com/pricing/?product=feature-flags"
+      },
+      "paidFrom": {
+        "value": "Per 1 million MFCRs: from 1 to 10 million, $55 billed annually, $89 monthly or $100 on demand; above 10 million, $45, $73 or $92. An MFCR is each time an SDK requests the flag configuration file, not each evaluation; server SDKs poll per instance and are counted at 10 times the raw count.",
+        "source": [
+          "https://www.datadoghq.com/pricing/?product=feature-flags",
+          "https://docs.datadoghq.com/feature_flags/concepts/monthly_flag_configuration_requests/"
+        ]
+      },
+      "priceSummary": "Free under 1M monthly configuration requests; then $55 per 1M (annual), $89 (monthly), $100 (on demand)",
+      "openFeature": {
+        "value": "Built on OpenFeature: vendor-supported Datadog providers for Node.js, JavaScript Web, React, Swift, Kotlin, Go, .NET, Java, Python, Ruby and PHP.",
+        "source": "https://openfeature.dev/ecosystem"
+      },
+      "evaluation": {
+        "value": "Server: Java, Node.js, Python, .NET and Ruby SDKs (recent versions) fetch the configuration from Datadog's CDN without an Agent and evaluate locally; Go and PHP get it through a Datadog Agent with Remote Configuration, which any server SDK can also use. Several SDKs run through Datadog tracers (dd-trace, dd-java-agent). Client: the default browser provider fetches precomputed assignments and refetches when the user context changes; an advanced provider evaluates rules locally. SDKs fall back to safe defaults when offline.",
+        "source": [
+          "https://docs.datadoghq.com/feature_flags/server/",
+          "https://docs.datadoghq.com/feature_flags/client/javascript/",
+          "https://www.datadoghq.com/pricing/?product=feature-flags"
+        ]
+      },
+      "company": {
+        "value": "Datadog. Feature Flags are the default way to randomize Datadog Experiments, the experimentation product Eppo became after Datadog acquired it (announced 5 May 2025).",
+        "source": [
+          "https://docs.datadoghq.com/feature_flags/concepts/experiments/",
+          "https://www.geteppo.com/blog/eppo-is-now-part-of-datadog"
+        ]
+      },
+      "sdks": {
+        "server": [
+          ".NET",
+          "Go",
+          "Java",
+          "Node.js",
+          "PHP",
+          "Python",
+          "Ruby"
+        ],
+        "client": [
+          "Android",
+          "Angular",
+          "Flutter",
+          "iOS",
+          "JavaScript",
+          "React",
+          "React Native",
+          "Unity"
+        ],
+        "source": "https://docs.datadoghq.com/feature_flags/client/"
+      },
+      "features": {
+        "approvals": {
+          "value": "Approvals required per environment or per flag, with requests sent to Slack or Microsoft Teams; per-flag Viewer, Contributor and Editor roles",
+          "source": [
+            "https://docs.datadoghq.com/feature_flags/concepts/approvals/",
+            "https://docs.datadoghq.com/feature_flags/concepts/permissions/"
+          ]
+        },
+        "experiments": {
+          "value": "Targeting, traffic splitting and scheduled rollouts. Progressive rollouts watch guardrail metrics (error rate, latency; APM guardrails in Preview) and automatically pause or stop; stopping reverts the rollout. Flags randomize Datadog Experiments ($450 per launched experiment, 1 million MFCRs included).",
+          "source": [
+            "https://docs.datadoghq.com/feature_flags/use_cases/progressive_rollouts/",
+            "https://docs.datadoghq.com/feature_flags/concepts/experiments/",
+            "https://www.datadoghq.com/pricing/?product=experiments"
+          ]
+        },
+        "auditLog": {
+          "value": "Per-flag version history with diffs, a global flag history and Change Tracking events",
+          "source": "https://docs.datadoghq.com/feature_flags/concepts/flag_history/"
+        }
+      },
+      "github": null,
+      "npm": {
+        "package": "@datadog/openfeature-browser",
+        "weeklyDownloads": 313530
+      }
+    },
+    {
+      "slug": "devcycle",
+      "name": "DevCycle",
+      "profile": "https://feature-flag.com/tools/devcycle/",
+      "website": "https://www.devcycle.com",
+      "repo": null,
+      "summary": "Hosted, OpenFeature-native feature flag platform priced by monthly active users rather than seats, part of Dynatrace since January 2026.",
+      "verified": "2026-12-03",
+      "license": null,
+      "hosting": {
+        "value": [
+          "Cloud (SaaS on Cloudflare Workers and CDN)",
+          "Self-hostable SDK Proxy in front of the SDKs (no self-hosted control plane)"
+        ],
+        "source": [
+          "https://docs.devcycle.com/essentials/architecture",
+          "https://docs.devcycle.com/sdk/sdk-proxy/"
+        ]
+      },
+      "freeOption": {
+        "value": "Free plan: unlimited seats and flags, up to 1,000 client-side MAU, 10,000 cloud and 100,000 server config requests and 5,000 events a month, A/B testing.",
+        "source": "https://www.devcycle.com/pricing"
+      },
+      "paidFrom": {
+        "value": "Business: $500 per month billed annually (the page offers 20% off for annual billing; the breakdown shows a $625 monthly base) with 100,000 client-side MAU, 10 million server config requests, 1 million cloud config requests and 500,000 events a month. Overage: $2.50 per 1,000 MAU, $2 per 100,000 server config requests, $2 per 10,000 cloud config requests, $0.50 per 10,000 events. Enterprise: custom. No per-seat pricing; MAU counts only users with a client-side SDK initialization.",
+        "source": "https://www.devcycle.com/pricing"
+      },
+      "priceSummary": "$500 per month billed annually (Business, 100,000 client-side MAU) plus metered config requests; no per-seat pricing",
+      "openFeature": {
+        "value": "Describes itself as OpenFeature-native; vendor-supported providers for Node.js, NestJS, Java, Go, .NET, PHP, Python, Ruby, JavaScript Web, React, Angular, Swift and Kotlin, plus an OFREP API.",
+        "source": [
+          "https://www.devcycle.com/",
+          "https://openfeature.dev/ecosystem"
+        ]
+      },
+      "evaluation": {
+        "value": "Most server SDKs use local bucketing by default: a shared WASM bucketing library (native code in Go) evaluates in process. The PHP SDK uses cloud bucketing (an API call per evaluation) unless you run the SDK Proxy. Cloud bucketing and the flag CDN run on Cloudflare; a Vercel Global Config (formerly Edge Config) integration exists for Node.js and Next.js.",
+        "source": [
+          "https://docs.devcycle.com/sdk/server-side-sdks/node/",
+          "https://docs.devcycle.com/sdk/server-side-sdks/php/",
+          "https://docs.devcycle.com/essentials/architecture",
+          "https://docs.devcycle.com/integrations/vercel-edge-config"
+        ]
+      },
+      "company": {
+        "value": "Acquired by Dynatrace (announced 13 January 2026, an asset purchase of the platform). DevCycle says the product continues and it is still sold; the announcement also says its functionality will come into the Dynatrace platform over time.",
+        "source": [
+          "https://blog.devcycle.com/devcycle-is-now-part-of-dynatrace/",
+          "https://www.devcycle.com/pricing"
+        ]
+      },
+      "sdks": {
+        "server": [
+          ".NET",
+          "Go",
+          "Java",
+          "NestJS",
+          "Node.js",
+          "PHP",
+          "Python",
+          "Ruby"
+        ],
+        "client": [
+          "Android",
+          "Angular",
+          "Flutter",
+          "iOS",
+          "JavaScript",
+          "Next.js",
+          "React",
+          "React Native",
+          "Roku"
+        ],
+        "source": "https://docs.devcycle.com/sdk/"
+      },
+      "features": {
+        "sso": {
+          "value": "Enterprise (custom SSO/SAML)",
+          "source": "https://www.devcycle.com/pricing"
+        },
+        "auditLog": {
+          "value": "Business and above",
+          "source": "https://www.devcycle.com/pricing"
+        },
+        "approvals": {
+          "value": "Enterprise (approval workflows)",
+          "source": "https://www.devcycle.com/pricing"
+        },
+        "experiments": {
+          "value": "A/B testing on all plans, free included",
+          "source": "https://www.devcycle.com/pricing"
+        }
+      },
+      "github": null,
+      "npm": {
+        "package": "@devcycle/nodejs-server-sdk",
+        "weeklyDownloads": 112390
+      }
+    },
+    {
+      "slug": "eppo",
+      "name": "Eppo (Datadog Experiments)",
+      "profile": "https://feature-flag.com/tools/eppo/",
+      "website": "https://www.geteppo.com/",
+      "repo": null,
+      "summary": "Feature flag and warehouse-native experimentation platform, acquired by Datadog in May 2025 and now branded Datadog Experiments, with SDKs that evaluate flags locally from a cached config.",
+      "verified": "2026-12-03",
+      "license": null,
+      "hosting": {
+        "value": [
+          "Cloud (SaaS), with experiment analysis run in your own Snowflake, Redshift, BigQuery or Databricks warehouse"
+        ],
+        "source": [
+          "https://docs.geteppo.com/",
+          "https://www.geteppo.com/"
+        ]
+      },
+      "freeOption": null,
+      "paidFrom": {
+        "value": "No Eppo-branded price (the pricing page is gone; the site offers \"Get a demo\"). Datadog's list price for Experiments: $450 per launched experiment per month billed annually ($575 on-demand), with 1 million flag configuration requests included per experiment, billable once it reaches 500 subjects and 3 days of data. Datadog Feature Flags: free below 1 million monthly flag configuration requests, then from $55 per million billed annually. Datadog doesn't say these prices apply to existing Eppo contracts.",
+        "source": [
+          "https://www.geteppo.com/get-access",
+          "https://www.datadoghq.com/pricing/?product=experiments",
+          "https://www.datadoghq.com/pricing/?product=feature-flags"
+        ]
+      },
+      "priceSummary": "No Eppo price page; Datadog lists Experiments from $450 per launched experiment per month, flags free under 1M config requests",
+      "openFeature": {
+        "value": "No Eppo provider is listed on openfeature.dev; Datadog providers are listed separately.",
+        "source": "https://openfeature.dev/ecosystem"
+      },
+      "evaluation": {
+        "value": "SDKs download and cache the flag configuration and evaluate locally with no additional network calls; most SDKs poll for updates. An alternative mode precomputes assignments in Eppo-run edge functions.",
+        "source": [
+          "https://docs.geteppo.com/sdks/",
+          "https://docs.geteppo.com/sdks/architecture/deployment-modes/"
+        ]
+      },
+      "company": {
+        "value": "Acquired by Datadog (announced 5 May 2025); the site now reads \"Eppo is now Datadog Experiments\". Datadog also sells its own Feature Flags and Experiments products with separate SDKs and OpenFeature providers.",
+        "source": [
+          "https://www.geteppo.com/",
+          "https://www.geteppo.com/blog/eppo-is-now-part-of-datadog",
+          "https://www.datadoghq.com/product/experiments/"
+        ]
+      },
+      "sdks": {
+        "server": [
+          ".NET",
+          "Elixir",
+          "Go",
+          "Java",
+          "Node.js",
+          "PHP",
+          "Python",
+          "Ruby",
+          "Rust"
+        ],
+        "client": [
+          "Android",
+          "Dart / Flutter",
+          "iOS",
+          "JavaScript",
+          "React Native"
+        ],
+        "source": "https://docs.geteppo.com/sdks/"
+      },
+      "features": {
+        "sso": {
+          "value": "Okta, Google Workspace, Azure AD, ADFS, LDAP, Ping Federate, SAML and OpenID Connect, plus SCIM (plan not stated)",
+          "source": "https://docs.geteppo.com/administration/authentication/"
+        },
+        "experiments": {
+          "value": "Core product: warehouse-native analysis with CUPED and sequential, fixed-sample and Bayesian methods",
+          "source": "https://www.geteppo.com/"
+        },
+        "auditLog": {
+          "value": "Per-flag history with restore",
+          "source": "https://docs.geteppo.com/feature-flagging/workflow/audit-log/"
+        },
+        "approvals": {
+          "value": "Optional approvals: when on, admins review non-admin changes to production",
+          "source": "https://docs.geteppo.com/feature-flagging/workflow/feature-flag-approvals/"
+        }
+      },
+      "github": null,
+      "npm": {
+        "package": "@eppo/node-server-sdk",
+        "weeklyDownloads": 52335
+      }
+    },
+    {
+      "slug": "featbit",
+      "name": "FeatBit",
+      "profile": "https://feature-flag.com/tools/featbit/",
+      "website": "https://www.featbit.co",
+      "repo": "https://github.com/featbit/featbit",
+      "summary": "Open-core feature flag platform with an MIT-licensed core, self-hosted with Docker Compose or Kubernetes or used as managed cloud, with a flat-priced enterprise license.",
+      "verified": "2026-12-03",
+      "license": {
+        "value": "Open core: MIT for most of the code; SSO, change requests, scheduling and other licensed features need a commercial license key",
+        "source": [
+          "https://docs.featbit.co/licenses/overview",
+          "https://github.com/featbit/featbit/blob/main/LICENSE"
+        ]
+      },
+      "hosting": {
+        "value": [
+          "Self-hosted (Docker Compose or Kubernetes with Helm)",
+          "Managed cloud"
+        ],
+        "source": [
+          "https://docs.featbit.co/installation/docker-compose",
+          "https://www.featbit.co/"
+        ]
+      },
+      "freeOption": {
+        "value": "Foundation, self-hosted: full open-source platform, free, with no limits on seats, MAU, projects or service connections; includes audit logs and experimentation.",
+        "source": [
+          "https://www.featbit.co/pricing",
+          "https://www.featbit.co/"
+        ]
+      },
+      "paidFrom": {
+        "value": "Self-hosted (no seat or MAU limits): Enterprise $3,999 per year, also adding Terraform/GitOps, global users, shareable segments, flag comparison and priority support; Advanced RBAC +$600 per year; Enterprise Premium custom. Managed cloud: Free up to 1,000 MAU; Pro $49 per month (10,000 MAU); Growth $149 per month (40,000 MAU) with approvals and scheduling; Enterprise $449 per month or $4,490 per year (80,000 MAU, SSO, Terraform/GitOps); Advanced RBAC +$60 per month on Growth and Enterprise; extra MAU $20 per month per 10,000 up to 300,000, then contact sales.",
+        "source": "https://www.featbit.co/pricing"
+      },
+      "priceSummary": "Self-hosted: free, or Enterprise $3,999 per year; cloud: free to 1,000 MAU, then from $49 per month",
+      "openFeature": {
+        "value": "Vendor-supported providers for Go, Java, .NET, Node.js, JavaScript Web, Kotlin, Python, Ruby and Rust.",
+        "source": "https://openfeature.dev/ecosystem"
+      },
+      "evaluation": {
+        "value": "Server SDKs evaluate flags locally and receive changes over WebSocket or polling from the evaluation server, which a self-hosted install must expose to them; client SDKs rely on the server to evaluate. Storage is MongoDB or PostgreSQL, with Postgres, Redis or Kafka as the message queue.",
+        "source": [
+          "https://docs.featbit.co/sdk/overview",
+          "https://github.com/featbit/featbit-node-server-sdk",
+          "https://docs.featbit.co/tech-stack/infrastructure-components"
+        ]
+      },
+      "company": null,
+      "sdks": {
+        "server": [
+          ".NET",
+          "Go",
+          "Java",
+          "Node.js",
+          "Python",
+          "Ruby",
+          "Rust"
+        ],
+        "client": [
+          "Android",
+          ".NET client",
+          "iOS (community)",
+          "JavaScript",
+          "React",
+          "React Native"
+        ],
+        "source": "https://docs.featbit.co/sdk/overview"
+      },
+      "features": {
+        "sso": {
+          "value": "Self-hosted Enterprise and cloud Enterprise (licensed feature)",
+          "source": [
+            "https://docs.featbit.co/licenses/overview",
+            "https://www.featbit.co/pricing"
+          ]
+        },
+        "auditLog": {
+          "value": "Free Foundation edition (self-hosted) and every cloud plan, including Free",
+          "source": [
+            "https://www.featbit.co/",
+            "https://www.featbit.co/pricing"
+          ]
+        },
+        "approvals": {
+          "value": "Self-hosted Enterprise or cloud Growth and above (flag change requests and scheduling)",
+          "source": [
+            "https://docs.featbit.co/licenses/overview",
+            "https://www.featbit.co/pricing"
+          ]
+        },
+        "experiments": {
+          "value": "Experimentation in the free Foundation edition and on all cloud plans; scheduled flag changes are licensed",
+          "source": [
+            "https://www.featbit.co/",
+            "https://www.featbit.co/pricing",
+            "https://docs.featbit.co/licenses/overview"
+          ]
+        }
+      },
+      "github": {
+        "stars": 2006,
+        "forks": 153,
+        "openIssues": 63,
+        "lastCommit": "2026-11-30T04:42:11Z",
+        "primaryLanguage": "C#",
+        "contributors": 39,
+        "latestRelease": {
+          "tag": "6.1.3",
+          "date": "2026-11-26T06:31:30Z"
+        }
+      },
+      "npm": {
+        "package": "@featbit/node-server-sdk",
+        "weeklyDownloads": 17676
+      }
+    },
+    {
+      "slug": "firebase-remote-config",
+      "name": "Firebase Remote Config",
+      "profile": "https://feature-flag.com/tools/firebase-remote-config/",
+      "website": "https://firebase.google.com/docs/remote-config",
+      "repo": null,
+      "summary": "Google's Firebase service for changing app and server behavior without an update: client SDKs cache a template and evaluate conditions on the device, with rollouts and A/B tests read through Google Analytics.",
+      "verified": "2026-11-15",
+      "license": null,
+      "hosting": {
+        "value": [
+          "Google-managed service (Firebase)"
+        ],
+        "source": "https://firebase.google.com/docs/remote-config"
+      },
+      "freeOption": {
+        "value": "Spark (free) plan: up to 100,000 fetch requests per day per project; A/B Testing, Rollouts and Personalization included. Limits include 3,000 parameters, 2,000 conditions per project and 300 lifetime stored versions per template type.",
+        "source": [
+          "https://firebase.google.com/pricing",
+          "https://firebase.google.com/docs/remote-config/parameters"
+        ]
+      },
+      "paidFrom": {
+        "value": "Blaze (pay as you go), effective 1 September 2026: no cost up to 100,000 fetch requests per day per project, then $0.000006 per request from 100,001 to 10 million a day and $0.000001 per request above 10 million. Projects already on Blaze before 1 September 2026 start standard billing on 1 February 2027.",
+        "source": [
+          "https://firebase.google.com/pricing",
+          "https://firebase.google.com/docs/remote-config/pricing"
+        ]
+      },
+      "priceSummary": "100,000 fetches per day free; on Blaze $0.000006 per fetch up to 10M a day, $0.000001 above (from 1 September 2026)",
+      "openFeature": {
+        "value": "Only a third-party Swift client provider is listed; no Google-maintained provider.",
+        "source": "https://openfeature.dev/ecosystem"
+      },
+      "evaluation": {
+        "value": "Client templates are fetched and cached on the device and activated by app code; conditions are evaluated on the device. The default and recommended production fetch interval is 12 hours, and fetching too often hits a FETCH_THROTTLE error, so a kill switch can be stale for hours unless you use real-time updates, which push an invalidation while the app is in the foreground. Server templates are evaluated per request in server memory (Admin SDK, Preview, no SLA).",
+        "source": [
+          "https://firebase.google.com/docs/remote-config/parameters",
+          "https://firebase.google.com/docs/remote-config/web/get-started",
+          "https://firebase.google.com/docs/remote-config/ios/real-time",
+          "https://firebase.google.com/docs/remote-config/server"
+        ]
+      },
+      "company": {
+        "value": "Google (Firebase)",
+        "source": "https://firebase.google.com/docs/remote-config"
+      },
+      "sdks": {
+        "server": [
+          "Go (Admin SDK, preview)",
+          "Java (Admin SDK, preview)",
+          "Node.js (Admin SDK, preview)",
+          "Python (Admin SDK, preview)",
+          "REST backend API"
+        ],
+        "client": [
+          "Android",
+          "C++",
+          "Flutter",
+          "iOS and Apple platforms",
+          "Unity",
+          "Web"
+        ],
+        "source": "https://firebase.google.com/docs/remote-config"
+      },
+      "features": {
+        "auditLog": {
+          "value": "Template version history records who changed what and from where; rollback creates a new version (300 versions kept)",
+          "source": "https://firebase.google.com/docs/remote-config/templates"
+        },
+        "experiments": {
+          "value": "Firebase A/B Testing and Rollouts (staged percentages, control group, rollback); goals and results come from Google Analytics, which is also required for audience and user-property targeting. Up to 24 running experiments and rollouts combined (300 total).",
+          "source": [
+            "https://firebase.google.com/docs/ab-testing",
+            "https://firebase.google.com/docs/remote-config/rollouts",
+            "https://firebase.google.com/docs/ab-testing/abtest-config",
+            "https://firebase.google.com/docs/remote-config/web/get-started"
+          ]
+        },
+        "sso": {
+          "value": "Google sign-in with two IAM roles: Remote Config Admin and Remote Config Viewer",
+          "source": "https://firebase.google.com/docs/projects/iam/roles-predefined-product"
+        },
+        "approvals": {
+          "value": "No approval or change-review workflow found in the docs",
+          "source": "https://firebase.google.com/docs/remote-config/templates"
+        }
+      },
+      "github": null,
+      "npm": {
+        "package": "firebase",
+        "weeklyDownloads": 14958210
+      }
+    },
+    {
+      "slug": "flagd",
+      "name": "flagd",
+      "profile": "https://feature-flag.com/tools/flagd/",
+      "website": "https://flagd.dev/",
+      "repo": "https://github.com/open-feature/flagd",
+      "summary": "OpenFeature's open-source flag evaluation engine: reads flag definitions from files, HTTP, gRPC, cloud storage or Kubernetes, answers evaluations over HTTP or gRPC, and streams definitions to in-process providers; no UI, admin API or persistence.",
+      "verified": "2026-12-03",
+      "license": {
+        "value": "Apache-2.0",
+        "source": "https://github.com/open-feature/flagd"
+      },
+      "hosting": {
+        "value": [
+          "Self-hosted: binaries, Docker image ghcr.io/open-feature/flagd, systemd, or Kubernetes as a sidecar or central service (the OpenFeature Operator is suggested); the engine can also run inside your application process"
+        ],
+        "source": [
+          "https://flagd.dev/installation/",
+          "https://flagd.dev/"
+        ]
+      },
+      "freeOption": {
+        "value": "Everything is free and open source.",
+        "source": "https://github.com/open-feature/flagd"
+      },
+      "paidFrom": {
+        "value": "No paid product.",
+        "source": "https://github.com/open-feature/flagd"
+      },
+      "priceSummary": "Free (Apache-2.0)",
+      "openFeature": {
+        "value": "Built for OpenFeature: providers for Go, Java, Node.js, PHP, .NET, Python, Rust and Web, plus a vendor-supported flagd OFREP API listing.",
+        "source": [
+          "https://flagd.dev/providers/",
+          "https://openfeature.dev/ecosystem"
+        ]
+      },
+      "evaluation": {
+        "value": "RPC mode: apps call flagd over HTTP or gRPC. In-process mode: Go, Java, Node.js, .NET, Python and Rust providers receive flag definitions from flagd's gRPC sync stream (or another compliant sync source) and evaluate locally; Go, Java, Node.js, .NET, Python and Rust can also read a local file with no server (file or offline mode). PHP and Web providers are RPC-only. Sources (file, HTTP with ETag polling, gRPC, Kubernetes FeatureFlag resources, GCS, Azure Blob, S3) can be merged. An OFREP endpoint is experimental, and the experimental flagd-proxy fans Kubernetes changes out to flagd sidecars.",
+        "source": [
+          "https://flagd.dev/providers/",
+          "https://flagd.dev/concepts/syncs/",
+          "https://flagd.dev/reference/flagd-ofrep/",
+          "https://github.com/open-feature/flagd/blob/main/flagd-proxy/README.md",
+          "https://github.com/open-feature/go-sdk-contrib/tree/main/providers/flagd",
+          "https://github.com/open-feature/java-sdk-contrib/tree/main/providers/flagd",
+          "https://github.com/open-feature/python-sdk-contrib/tree/main/providers/openfeature-provider-flagd"
+        ]
+      },
+      "company": {
+        "value": "Maintained in the open-feature GitHub organization; OpenFeature is a CNCF incubating project",
+        "source": [
+          "https://github.com/open-feature/flagd",
+          "https://openfeature.dev/ecosystem"
+        ]
+      },
+      "sdks": {
+        "server": [
+          ".NET (in-process or RPC)",
+          "Go (in-process or RPC)",
+          "Java (in-process or RPC)",
+          "Node.js (in-process or RPC)",
+          "PHP (RPC)",
+          "Python (in-process or RPC)",
+          "Rust (in-process or RPC)"
+        ],
+        "client": [
+          "Web (RPC)"
+        ],
+        "source": "https://flagd.dev/providers/"
+      },
+      "features": {
+        "sso": {
+          "value": "None: no UI or admin API. flagd can authenticate to its sources (HTTP auth headers, OAuth, gRPC TLS), but the evaluation API only offers TLS and CORS, no API keys or roles",
+          "source": [
+            "https://flagd.dev/",
+            "https://flagd.dev/reference/sync-configuration/",
+            "https://flagd.dev/reference/flagd-cli/flagd_start/"
+          ]
+        },
+        "experiments": {
+          "value": "Deterministic percentage rollouts with the fractional operator; no experiment analysis",
+          "source": "https://flagd.dev/reference/flag-definitions/"
+        },
+        "auditLog": {
+          "value": "No audit log; flag history lives in whatever source you use (for example Git)",
+          "source": "https://flagd.dev/"
+        }
+      },
+      "github": {
+        "stars": 1034,
+        "forks": 151,
+        "openIssues": 153,
+        "lastCommit": "2026-12-02T19:43:40Z",
+        "primaryLanguage": "Go",
+        "contributors": 89,
+        "latestRelease": {
+          "tag": "flagd/v0.19.0",
+          "date": "2026-11-17T17:04:53Z"
+        }
+      },
+      "npm": {
+        "package": "@openfeature/flagd-provider",
+        "weeklyDownloads": 298361
+      }
+    },
+    {
+      "slug": "flagr",
+      "name": "Flagr",
+      "profile": "https://feature-flag.com/tools/flagr/",
+      "website": "https://openflagr.github.io/flagr/",
+      "repo": "https://github.com/openflagr/flagr",
+      "summary": "Apache-2.0 Go service for feature flags, A/B tests and dynamic configuration, self-hosted with a web UI and a REST evaluation API; continued by openflagr from the original checkr/flagr.",
+      "verified": "2026-12-03",
+      "license": {
+        "value": "Apache-2.0",
+        "source": "https://github.com/openflagr/flagr"
+      },
+      "hosting": {
+        "value": [
+          "Self-hosted only (Docker image ghcr.io/openflagr/flagr)"
+        ],
+        "source": "https://github.com/openflagr/flagr"
+      },
+      "freeOption": {
+        "value": "Everything is free and open source; storage is SQLite by default, or MySQL or PostgreSQL, with read-only JSON file or JSON URL modes for evaluation-only instances.",
+        "source": "https://openflagr.github.io/flagr/flagr_env"
+      },
+      "paidFrom": {
+        "value": "No paid product or support plan is offered.",
+        "source": "https://github.com/openflagr/flagr"
+      },
+      "priceSummary": "Free (Apache-2.0); no paid tier",
+      "openFeature": {
+        "value": "No Flagr provider is listed.",
+        "source": "https://openfeature.dev/ecosystem"
+      },
+      "evaluation": {
+        "value": "Remote: apps call POST or GET /api/v1/evaluation (or the batch endpoint). The server answers from an in-memory evaluation cache, reloaded every 3 seconds by default, not from SQL on each request. No SDK-side local evaluation is described.",
+        "source": [
+          "https://openflagr.github.io/flagr/integration",
+          "https://openflagr.github.io/flagr/flagr_overview",
+          "https://openflagr.github.io/flagr/flagr_env"
+        ]
+      },
+      "company": {
+        "value": "Community project under the openflagr organisation, continuing development from the original checkr/flagr",
+        "source": "https://github.com/openflagr/flagr"
+      },
+      "sdks": {
+        "server": [
+          "Go (goflagr)",
+          "JavaScript (jsflagr)",
+          "Python (pyflagr)",
+          "Ruby (rbflagr)",
+          "Any language via the REST API"
+        ],
+        "client": [],
+        "source": "https://openflagr.github.io/flagr/integration"
+      },
+      "features": {
+        "sso": {
+          "value": "No SSO; basic auth can protect the UI and JWT (HS256, HS512, RS256) the API, together if needed; by default the evaluation endpoint stays open",
+          "source": "https://openflagr.github.io/flagr/flagr_env"
+        },
+        "auditLog": {
+          "value": "Flag snapshot history via the API; header or cookie identity stamps created_by and updated_by",
+          "source": [
+            "https://openflagr.github.io/flagr/flagr_overview",
+            "https://openflagr.github.io/flagr/flagr_env"
+          ]
+        },
+        "experiments": {
+          "value": "Variants, segments, constraints and percentage rollouts; evaluation data can be recorded to Kafka, Kinesis or Pub/Sub, or counted in Flagr's own database (datar recorder)",
+          "source": [
+            "https://openflagr.github.io/flagr/flagr_overview",
+            "https://openflagr.github.io/flagr/flagr_env"
+          ]
+        }
+      },
+      "github": {
+        "stars": 2617,
+        "forks": 210,
+        "openIssues": 2,
+        "lastCommit": "2026-11-14T12:24:23Z",
+        "primaryLanguage": "Go",
+        "contributors": 64,
+        "latestRelease": {
+          "tag": "1.2.6",
+          "date": "2026-11-13T20:51:56Z"
+        }
+      },
+      "npm": null
+    },
+    {
+      "slug": "flagsmith",
+      "name": "Flagsmith",
+      "profile": "https://feature-flag.com/tools/flagsmith/",
+      "website": "https://www.flagsmith.com",
+      "repo": "https://github.com/Flagsmith/flagsmith",
+      "summary": "Open-source feature flag and remote config service for web, mobile and server-side apps, available as cloud, private cloud or self-hosted.",
+      "verified": "2026-12-03",
+      "license": {
+        "value": "BSD-3-Clause",
+        "source": "https://github.com/Flagsmith/flagsmith/blob/main/LICENSE"
+      },
+      "hosting": {
+        "value": [
+          "Cloud",
+          "Private cloud",
+          "Self-hosted"
+        ],
+        "source": "https://www.flagsmith.com/pricing"
+      },
+      "freeOption": {
+        "value": "Free cloud plan: up to 50,000 requests per month, 1 team member, 1 project, unlimited flags, environments and segments.",
+        "source": "https://www.flagsmith.com/pricing"
+      },
+      "paidFrom": {
+        "value": "$40 per month billed yearly, or $45 monthly (Start-Up: 1M requests per month, 3 team members).",
+        "source": "https://www.flagsmith.com/pricing"
+      },
+      "priceSummary": "Free cloud plan (50,000 requests a month); Start-Up $40 per month billed yearly",
+      "openFeature": {
+        "value": "Vendor-supported providers for Go, Java, .NET, Python, Ruby, Rust, Node.js, JavaScript Web, Kotlin and Swift.",
+        "source": "https://openfeature.dev/ecosystem"
+      },
+      "evaluation": {
+        "value": "Server SDKs use remote evaluation by default: one API request per get-flags call (for the environment or an identity). Local evaluation, where the SDK downloads the environment and evaluates in process, is an opt-in mode that uses only the traits passed at runtime.",
+        "source": "https://docs.flagsmith.com/clients/server-side"
+      },
+      "company": null,
+      "sdks": {
+        "server": [
+          ".NET",
+          "Elixir",
+          "Go",
+          "Java",
+          "Node.js",
+          "PHP",
+          "Python",
+          "Ruby",
+          "Rust"
+        ],
+        "client": [
+          "Angular",
+          "Flutter",
+          "JavaScript",
+          "Kotlin/Android",
+          "React Native",
+          "Swift/iOS"
+        ],
+        "source": "https://docs.flagsmith.com/clients/server-side"
+      },
+      "features": {
+        "sso": {
+          "value": "Scale-Up and above (SAML/SSO); LDAP and SCIM on Enterprise",
+          "source": "https://www.flagsmith.com/pricing"
+        },
+        "auditLog": {
+          "value": "Scale-Up and above",
+          "source": "https://www.flagsmith.com/pricing"
+        },
+        "approvals": {
+          "value": "Scale-Up and above (change requests)",
+          "source": "https://www.flagsmith.com/pricing"
+        },
+        "experiments": {
+          "value": "A/B and multivariate testing are listed from the Start-Up plan (the Free plan lists up to 100,000 users in experiments); built-in experiment analysis is listed on Scale-Up and Enterprise with a bring-your-own warehouse, and the docs still call it beta",
+          "source": [
+            "https://www.flagsmith.com/pricing",
+            "https://docs.flagsmith.com/experimentation/analyse-an-experiment"
+          ]
+        }
+      },
+      "github": {
+        "stars": 10611,
+        "forks": 711,
+        "openIssues": 364,
+        "lastCommit": "2026-12-02T20:56:01Z",
+        "primaryLanguage": "Python",
+        "contributors": 165,
+        "latestRelease": {
+          "tag": "v2.296.0",
+          "date": "2026-12-01T15:26:14Z"
+        }
+      },
+      "npm": {
+        "package": "@flagsmith/nodejs",
+        "weeklyDownloads": 35471
+      }
+    },
+    {
+      "slug": "flipt",
+      "name": "Flipt",
+      "profile": "https://feature-flag.com/tools/flipt/",
+      "website": "https://www.flipt.io",
+      "repo": "https://github.com/flipt-io/flipt",
+      "summary": "Self-hosted, Git-native feature flag platform: flag changes are stored as Git commits and synced with your Git provider, with a UI, REST and gRPC APIs and OpenFeature support.",
+      "verified": "2026-12-03",
+      "license": {
+        "value": "Fair Core License 1.0 (FCL-1.0-MIT), a Fair Source license: source-available, each version becomes MIT after 2 years; SDKs and client libraries are MIT",
+        "source": [
+          "https://docs.flipt.io/v2/licensing",
+          "https://github.com/flipt-io/flipt/blob/v2/LICENSE"
+        ]
+      },
+      "hosting": {
+        "value": [
+          "Self-hosted only (Docker, binary, Homebrew, Kubernetes/Helm); Flipt Cloud shut down on 29 August 2025"
+        ],
+        "source": [
+          "https://docs.flipt.io/v2/installation",
+          "https://blog.flipt.io/sunsetting-flipt-cloud"
+        ]
+      },
+      "freeOption": {
+        "value": "Free edition, self-hosted: unlimited feature flags, OIDC and token authentication, community support.",
+        "source": [
+          "https://www.flipt.io/",
+          "https://docs.flipt.io/v2/licensing"
+        ]
+      },
+      "paidFrom": {
+        "value": "Pro: $200 per month or $2,000 per year for up to 10 instances (every replica in every environment counts), 14-day free trial; adds merge proposals from the UI, commit signing, secrets management, air-gapped support and incoming webhooks. Enterprise: custom pricing, needed for customer-deployed or embedded use.",
+        "source": [
+          "https://www.flipt.io/",
+          "https://docs.flipt.io/v2/pro"
+        ]
+      },
+      "priceSummary": "$200 per month or $2,000 per year (Pro, up to 10 instances)",
+      "openFeature": {
+        "value": "Vendor-supported providers for Go, Java, Node.js, JavaScript Web and Rust, a community Python provider, and a vendor-supported OFREP API.",
+        "source": "https://openfeature.dev/ecosystem"
+      },
+      "evaluation": {
+        "value": "Client SDKs evaluate flags locally with the Flipt engine (WASM; the Go client runs it with Wazero, no cgo), fetching flag state from Flipt by polling every 120 seconds by default or by streaming.",
+        "source": [
+          "https://github.com/flipt-io/flipt-client-sdks/tree/main/flipt-client-go",
+          "https://docs.flipt.io/v2/integration/client"
+        ]
+      },
+      "company": null,
+      "sdks": {
+        "server": [
+          "C#",
+          "Go",
+          "Java",
+          "Node.js / TypeScript",
+          "PHP",
+          "Python",
+          "Rust"
+        ],
+        "client": [
+          "Android",
+          "C#",
+          "Dart (Flutter)",
+          "Go",
+          "Java",
+          "JavaScript",
+          "Python",
+          "React",
+          "Ruby",
+          "Swift"
+        ],
+        "source": "https://docs.flipt.io/v2/integration/overview"
+      },
+      "features": {
+        "sso": {
+          "value": "OIDC and token authentication in the free edition; enterprise authentication providers announced for Pro",
+          "source": "https://docs.flipt.io/v2/licensing"
+        },
+        "approvals": {
+          "value": "Pro: merge proposals reviewed in your Git provider, plus commit signing",
+          "source": "https://docs.flipt.io/v2/licensing"
+        },
+        "auditLog": {
+          "value": "Not in v2: the v2 configuration docs have no audit log section (it was a v1 feature)",
+          "source": "https://docs.flipt.io/v2/configuration/overview"
+        },
+        "experiments": {
+          "value": "No A/B testing or experiment analysis; evaluation metrics (server-side evaluations) go to your own Prometheus or ClickHouse",
+          "source": "https://docs.flipt.io/v2/configuration/analytics"
+        }
+      },
+      "github": {
+        "stars": 4957,
+        "forks": 324,
+        "openIssues": 47,
+        "lastCommit": "2026-12-02T19:10:22Z",
+        "primaryLanguage": "Go",
+        "contributors": 104,
+        "latestRelease": {
+          "tag": "v2.14.2",
+          "date": "2026-11-18T19:24:38Z"
+        }
+      },
+      "npm": {
+        "package": "@flipt-io/flipt-client-js",
+        "weeklyDownloads": 105341
+      }
+    },
+    {
+      "slug": "go-feature-flag",
+      "name": "GO Feature Flag",
+      "profile": "https://feature-flag.com/tools/go-feature-flag/",
+      "website": "https://gofeatureflag.org",
+      "repo": "https://github.com/thomaspoignant/go-feature-flag",
+      "summary": "Free, MIT-licensed, GitOps-style feature flag system built on OpenFeature: flags are configuration files, served by a self-run relay proxy or an embedded Go module, with no admin dashboard.",
+      "verified": "2026-12-03",
+      "license": {
+        "value": "MIT",
+        "source": [
+          "https://gofeatureflag.org/",
+          "https://github.com/thomaspoignant/go-feature-flag/blob/main/LICENSE"
+        ]
+      },
+      "hosting": {
+        "value": [
+          "Self-hosted only: run the stateless relay proxy, or embed the Go module and skip the proxy"
+        ],
+        "source": "https://gofeatureflag.org/docs/relay-proxy"
+      },
+      "freeOption": {
+        "value": "Everything is free and open source; flags are stored in a configuration file read from HTTP, file system, Kubernetes ConfigMap, S3, MinIO, Google Cloud Storage, Azure Blob, GitHub, GitLab, Bitbucket, MongoDB, Redis or PostgreSQL.",
+        "source": [
+          "https://gofeatureflag.org/pricing",
+          "https://gofeatureflag.org/docs/integrations/store-flags-configuration"
+        ]
+      },
+      "paidFrom": {
+        "value": "No paid product. Enterprise support (premium support, SLA on CVE fixes) is available on request; no price is published.",
+        "source": "https://gofeatureflag.org/pricing"
+      },
+      "priceSummary": "Free (MIT); enterprise support on request, no published price",
+      "openFeature": {
+        "value": "Built on OpenFeature: vendor-supported providers for Go, Java, .NET, Python, PHP, Ruby, Rust, NestJS, Node.js, JavaScript Web, React, Angular, Kotlin and Swift, plus an OFREP API.",
+        "source": "https://openfeature.dev/ecosystem"
+      },
+      "evaluation": {
+        "value": "Server providers fetch the configuration from the relay proxy and evaluate in-process (remote mode also exists); client providers ask the relay proxy to evaluate all flags for the current user, cache them and receive changes over a websocket.",
+        "source": [
+          "https://gofeatureflag.org/docs/concepts/flag-evaluation",
+          "https://gofeatureflag.org/docs/sdk/client_providers/openfeature_javascript"
+        ]
+      },
+      "company": null,
+      "sdks": {
+        "server": [
+          ".NET",
+          "Go",
+          "Java",
+          "Kotlin",
+          "NestJS",
+          "Node.js",
+          "PHP",
+          "Python",
+          "Ruby",
+          "Rust"
+        ],
+        "client": [
+          "Angular",
+          "JavaScript / TypeScript",
+          "Kotlin (Android)",
+          "React",
+          "Swift"
+        ],
+        "source": "https://gofeatureflag.org/docs/sdk"
+      },
+      "features": {
+        "sso": {
+          "value": "None documented; there is no admin console to sign in to (the Flag Editor only generates YAML, JSON or TOML to copy)",
+          "source": "https://gofeatureflag.org/editor"
+        },
+        "auditLog": {
+          "value": "No audit log; Git history plays that role, and notifiers post flag changes to Slack, Discord, Microsoft Teams or a webhook",
+          "source": "https://gofeatureflag.org/docs/integrations/notify-flags-changes"
+        },
+        "approvals": {
+          "value": "None built in; reviews happen as pull requests on the configuration file",
+          "source": "https://gofeatureflag.org/docs/integrations/store-flags-configuration"
+        },
+        "experiments": {
+          "value": "A/B testing, percentage, progressive and scheduled rollouts; evaluation data can be exported to Kafka, BigQuery, S3, OpenTelemetry or a webhook for your own analysis",
+          "source": "https://gofeatureflag.org/docs"
+        }
+      },
+      "github": {
+        "stars": 2154,
+        "forks": 236,
+        "openIssues": 39,
+        "lastCommit": "2026-12-02T17:57:07Z",
+        "primaryLanguage": "Go",
+        "contributors": 109,
+        "latestRelease": {
+          "tag": "v1.59.1",
+          "date": "2026-11-18T12:50:52Z"
+        }
+      },
+      "npm": {
+        "package": "@openfeature/go-feature-flag-provider",
+        "weeklyDownloads": 42811
+      }
+    },
+    {
+      "slug": "growthbook",
+      "name": "GrowthBook",
+      "profile": "https://feature-flag.com/tools/growthbook/",
+      "website": "https://www.growthbook.io",
+      "repo": "https://github.com/growthbook/growthbook",
+      "summary": "Feature flagging and experimentation platform that can use your own data warehouse, available in the cloud or self-hosted.",
+      "verified": "2026-12-03",
+      "license": {
+        "value": "MIT core; enterprise directories under the GrowthBook Enterprise License",
+        "source": "https://github.com/growthbook/growthbook/blob/main/LICENSE"
+      },
+      "hosting": {
+        "value": [
+          "Cloud",
+          "Self-hosted"
+        ],
+        "source": "https://www.growthbook.io/pricing"
+      },
+      "freeOption": {
+        "value": "Cloud Starter: up to 3 users, 1 project, unlimited flags, experiments and traffic. Open-source self-hosted: free, 1 project.",
+        "source": "https://www.growthbook.io/pricing"
+      },
+      "paidFrom": {
+        "value": "$40 per seat per month (Pro: up to 30 users, 3 projects).",
+        "source": "https://www.growthbook.io/pricing"
+      },
+      "priceSummary": "Free (cloud Starter up to 3 users, or self-hosted); Pro $40 per seat per month",
+      "openFeature": {
+        "value": "Vendor-supported providers for JavaScript Web, Node.js, Python, Java, Go and .NET.",
+        "source": "https://openfeature.dev/ecosystem"
+      },
+      "evaluation": {
+        "value": "SDKs download the feature definitions, cache them and evaluate wherever they run: on the server, at the edge or in the browser, where rules are visible to users. Remote evaluation hides them but needs Pro or Enterprise, and on Cloud a self-hosted Proxy, edge worker or backend. The docs describe streaming updates over server-sent events from GrowthBook Cloud or a GrowthBook Proxy.",
+        "source": [
+          "https://docs.growthbook.io/lib",
+          "https://docs.growthbook.io/lib/js",
+          "https://www.growthbook.io/pricing"
+        ]
+      },
+      "company": null,
+      "sdks": {
+        "server": [
+          "C#",
+          "Elixir",
+          "Go",
+          "Java",
+          "Node.js",
+          "PHP",
+          "Python",
+          "Ruby",
+          "Rust",
+          "Vercel (Flags SDK with Edge Config)"
+        ],
+        "client": [
+          "Flutter",
+          "JavaScript",
+          "Kotlin",
+          "React",
+          "React Native",
+          "Swift",
+          "Vue"
+        ],
+        "edge": [
+          "Cloudflare Workers",
+          "Fastly Compute",
+          "Lambda@Edge"
+        ],
+        "source": "https://docs.growthbook.io/lib"
+      },
+      "features": {
+        "sso": {
+          "value": "Google sign-in on Starter and Pro; custom OIDC and SCIM on Enterprise",
+          "source": "https://www.growthbook.io/pricing"
+        },
+        "auditLog": {
+          "value": "Exportable audit logs on Enterprise",
+          "source": "https://www.growthbook.io/pricing"
+        },
+        "approvals": {
+          "value": "Enterprise",
+          "source": "https://www.growthbook.io/pricing"
+        },
+        "experiments": {
+          "value": "All plans (unlimited), with Bayesian and frequentist analysis; CUPED, sequential testing, bandits and sticky bucketing need Pro or Enterprise (not the free Starter or open-source editions)",
+          "source": "https://www.growthbook.io/pricing"
+        }
+      },
+      "github": {
+        "stars": 8680,
+        "forks": 928,
+        "openIssues": 975,
+        "lastCommit": "2026-12-03T01:43:23Z",
+        "primaryLanguage": "TypeScript",
+        "contributors": 165,
+        "latestRelease": {
+          "tag": "v5.2.1",
+          "date": "2026-11-16T20:32:02Z"
+        }
+      },
+      "npm": {
+        "package": "@growthbook/growthbook",
+        "weeklyDownloads": 1526060
+      }
+    },
+    {
+      "slug": "launchdarkly",
+      "name": "LaunchDarkly",
+      "profile": "https://feature-flag.com/tools/launchdarkly/",
+      "website": "https://launchdarkly.com",
+      "repo": null,
+      "summary": "Hosted feature management platform covering feature flags, experimentation and observability, with SDKs for server, client, mobile and edge environments.",
+      "verified": "2026-11-15",
+      "license": null,
+      "hosting": {
+        "value": [
+          "Cloud (SaaS)",
+          "EU instance in Frankfurt (Enterprise plans)",
+          "US federal instance (FedRAMP)"
+        ],
+        "source": [
+          "https://launchdarkly.com/docs/home/infrastructure/eu",
+          "https://launchdarkly.com/docs/home/infrastructure/federal"
+        ]
+      },
+      "freeOption": {
+        "value": "Developer plan, free with no credit card: 5 service connections, 1,000 client-side MAU, 5,000 AI runs (ingestion stops at the cap), 1 project, 3 environments.",
+        "source": "https://launchdarkly.com/pricing/"
+      },
+      "paidFrom": {
+        "value": "Foundation, pay as you go. A service connection is one server-side SDK connected to one environment, averaged over the month. 5 free, then $10 each billed yearly ($12 monthly); 1,000 client-side MAU free, then $8.33 per 1,000 yearly ($10 monthly); AI runs $5 per 1,000 after 5,000. Example from the pricing page: 10 connections and 2,000 MAU cost $58.33 a month billed yearly, $70 monthly. No per-seat pricing; Enterprise is custom-priced.",
+        "source": "https://launchdarkly.com/pricing/"
+      },
+      "priceSummary": "$10 per service connection after 5 free, plus $8.33 per 1,000 client-side MAU after 1,000 (billed yearly)",
+      "openFeature": {
+        "value": "Vendor-supported providers for Node.js, Java, .NET, PHP, Python and Ruby; community providers for Go and JavaScript Web.",
+        "source": "https://openfeature.dev/ecosystem"
+      },
+      "evaluation": {
+        "value": "Server-side SDKs receive the full ruleset over a persistent streaming connection, cache it and evaluate locally. Client-side and mobile SDKs receive only flag results for the current context, so rules stay on LaunchDarkly's servers. Edge SDKs and a Relay Proxy are also available.",
+        "source": [
+          "https://launchdarkly.com/docs/sdk/concepts/client-side-server-side",
+          "https://launchdarkly.com/docs/sdk/relay-proxy"
+        ]
+      },
+      "company": null,
+      "sdks": {
+        "server": [
+          ".NET",
+          "Apex",
+          "C++",
+          "Erlang",
+          "Go",
+          "Haskell",
+          "Java",
+          "Lua",
+          "Node.js",
+          "PHP",
+          "Python",
+          "Ruby",
+          "Rust"
+        ],
+        "client": [
+          ".NET",
+          "Android",
+          "C++",
+          "Electron",
+          "Flutter",
+          "iOS",
+          "JavaScript",
+          "Node.js (client-side)",
+          "React",
+          "React Native",
+          "Roku",
+          "Vue"
+        ],
+        "edge": [
+          "Akamai",
+          "Cloudflare",
+          "Fastly",
+          "Vercel"
+        ],
+        "source": "https://launchdarkly.com/docs/sdk"
+      },
+      "features": {
+        "sso": {
+          "value": "Enterprise; 2FA on Developer and Foundation",
+          "source": "https://launchdarkly.com/pricing/"
+        },
+        "auditLog": {
+          "value": "Flag history on all plans; the audit log is Enterprise",
+          "source": "https://launchdarkly.com/pricing/"
+        },
+        "approvals": {
+          "value": "The Foundation plan card lists approval requests with 1 to 5 reviewers, while the feature grid lists flag-level workflows and approvals as Enterprise; mandatory approvals need Enterprise",
+          "source": "https://launchdarkly.com/pricing/"
+        },
+        "experiments": {
+          "value": "All plans, free included: Bayesian and frequentist analysis, CUPED, sequential testing, holdouts, multi-armed bandits and warehouse-native integration; experiment approvals on Enterprise",
+          "source": "https://launchdarkly.com/pricing/"
+        }
+      },
+      "github": null,
+      "npm": {
+        "package": "@launchdarkly/node-server-sdk",
+        "weeklyDownloads": 3775785
+      }
+    },
+    {
+      "slug": "optimizely",
+      "name": "Optimizely Feature Experimentation",
+      "profile": "https://feature-flag.com/tools/optimizely/",
+      "website": "https://www.optimizely.com/products/feature-management/",
+      "repo": null,
+      "summary": "Hosted feature flag and experimentation platform (formerly Full Stack; the product page is now titled Optimizely Feature Management) with Optimizely's Stats Engine, SDKs that decide locally, edge support and an open-source Agent microservice.",
+      "verified": "2026-11-15",
+      "license": null,
+      "hosting": {
+        "value": [
+          "Cloud (SaaS)",
+          "Optional self-hosted Optimizely Agent microservice (open source; Docker, Kubernetes with Helm, or from source)"
+        ],
+        "source": [
+          "https://www.optimizely.com/products/feature-management/",
+          "https://docs.optimizely.com/feature-experimentation/docs/optimizely-agent"
+        ]
+      },
+      "freeOption": {
+        "value": "The docs describe Optimizely Rollouts as free for all companies, with unlimited flags and rollouts and one experiment at a time, but as of 3 December 2026 its Free Feature Flagging sign-up pages return 404 and the plans page lists no free plan.",
+        "source": [
+          "https://docs.optimizely.com/feature-experimentation/docs/feature-experimentation-faqs",
+          "https://www.optimizely.com/plans/"
+        ]
+      },
+      "paidFrom": {
+        "value": "\"Every Optimizely plan is individually packaged\": no price is published. The FAQ says paid plans are billed by monthly active users; the Usage Metrics terms (V 2026-06) define both MAUs (unique user IDs in SDK/API calls per month) and impressions (experiment decision events, de-duplicated over 5 seconds), with overage above the volume agreed in the order.",
+        "source": [
+          "https://www.optimizely.com/plans/",
+          "https://docs.optimizely.com/feature-experimentation/docs/feature-experimentation-faqs",
+          "https://www.optimizely.com/legal/product-use-terms/usage-metrics"
+        ]
+      },
+      "priceSummary": "Quote-based (individually packaged), metered by MAUs or impressions; free Rollouts plan described in the docs, sign-up unavailable",
+      "openFeature": {
+        "value": "Community providers for Go and Java servers are listed; none is labelled vendor-supported.",
+        "source": "https://openfeature.dev/ecosystem"
+      },
+      "evaluation": {
+        "value": "SDKs evaluate locally from a synced copy of the datafile, without a blocking network request per decision. Optimizely Agent can centralize datafile updates and serve decisions over REST (adding a network hop). Edge options: Optimizely Edge Agent and guides for Cloudflare Workers, Vercel Functions, Akamai EdgeWorkers, Fastly Compute and Lambda@Edge.",
+        "source": [
+          "https://www.optimizely.com/products/feature-management/",
+          "https://docs.optimizely.com/feature-experimentation/docs/optimizely-agent",
+          "https://docs.optimizely.com/feature-experimentation/docs/optimizely-feature-experimentation-at-the-edge"
+        ]
+      },
+      "company": null,
+      "sdks": {
+        "server": [
+          "C#",
+          "Go",
+          "Java",
+          "JavaScript (universal SDK v6+, Node)",
+          "PHP",
+          "Python",
+          "Ruby"
+        ],
+        "client": [
+          "Android",
+          "Flutter",
+          "JavaScript (browser)",
+          "React",
+          "React Native",
+          "Swift"
+        ],
+        "source": "https://docs.optimizely.com/feature-experimentation/docs/sdk-reference-guides",
+        "edge": [
+          "Akamai EdgeWorkers",
+          "Cloudflare Workers",
+          "Fastly Compute",
+          "Lambda@Edge",
+          "Vercel Functions"
+        ]
+      },
+      "features": {
+        "approvals": {
+          "value": "Built-in permissions and approvals (plan not stated)",
+          "source": [
+            "https://www.optimizely.com/products/feature-management/"
+          ]
+        },
+        "experiments": {
+          "value": "Core product. Docs list frequentist (fixed horizon), Bayesian and sequential (Stats Engine, with false discovery rate control) analysis, plus multi-armed and contextual bandit rules",
+          "source": [
+            "https://docs.optimizely.com/experimentation-strategy/docs/statistical-analysis-methods-overview",
+            "https://docs.optimizely.com/feature-experimentation/docs/run-a-multi-armed-bandit-optimization-in-feature-experimentation",
+            "https://docs.optimizely.com/feature-experimentation/docs/run-contextual-multi-armed-bandits"
+          ]
+        },
+        "sso": {
+          "value": "SAML 2.0 SSO, enabled through support (plan not stated)",
+          "source": "https://docs.optimizely.com/experimentation-strategy/docs/configure-single-sign-on-sso"
+        },
+        "auditLog": {
+          "value": "Change history per project and per flag in the UI and REST API; account-level changes are not tracked",
+          "source": "https://docs.optimizely.com/feature-experimentation/docs/change-history-in-feature-experimentation"
+        }
+      },
+      "github": null,
+      "npm": {
+        "package": "@optimizely/optimizely-sdk",
+        "weeklyDownloads": 436665
+      }
+    },
+    {
+      "slug": "posthog",
+      "name": "PostHog",
+      "profile": "https://feature-flag.com/tools/posthog/",
+      "website": "https://posthog.com",
+      "repo": "https://github.com/PostHog/posthog",
+      "summary": "Open-source product analytics suite whose feature flags and experiments are billed per flag request, with server SDKs that can evaluate flags locally.",
+      "verified": "2026-11-15",
+      "license": {
+        "value": "MIT, except the ee/ directory (separate license)",
+        "source": [
+          "https://github.com/PostHog/posthog/blob/master/LICENSE",
+          "https://posthog.com/docs/self-host"
+        ]
+      },
+      "hosting": {
+        "value": [
+          "Cloud (US or EU)",
+          "Self-hosted Docker Compose (free, officially unsupported; paid features are Cloud-only)"
+        ],
+        "source": "https://posthog.com/docs/self-host"
+      },
+      "freeOption": {
+        "value": "Free plan with no card: 1 million feature flag requests a month (experiments are billed with flags), 1 project, 1 year of data retention.",
+        "source": "https://posthog.com/pricing"
+      },
+      "paidFrom": {
+        "value": "Pay as you go, billed per /flags request after the free million: $0.0001 per request from 1M to 2M, $0.000045 to 10M, $0.000025 to 50M, $0.00001 above 50M. Pay as you go also raises projects from 1 to 6. Billing limits can be set; flags then return quota_limited.",
+        "source": [
+          "https://posthog.com/docs/feature-flags/cutting-costs",
+          "https://posthog.com/pricing"
+        ]
+      },
+      "priceSummary": "1M flag requests free per month, then from $0.0001 per request (cheaper at volume)",
+      "openFeature": {
+        "value": "Vendor-supported providers for Node.js, JavaScript Web and Python; community providers for Node.js and Go.",
+        "source": "https://openfeature.dev/ecosystem"
+      },
+      "evaluation": {
+        "value": "Remote evaluation through the /flags API by default (each server-side call bills one request). Server SDKs (Node, Ruby, Go, Python, .NET, PHP, Java, Rust, Elixir) can evaluate locally: they poll definitions every 30 seconds per instance by default (every 5 minutes in the Go SDK, configurable), billed as 1 request (10 when definitions changed or the SDK lacks ETag support), and fall back to a billable request when a flag can't be resolved locally. Local evaluation is server-side only.",
+        "source": [
+          "https://posthog.com/docs/feature-flags/local-evaluation",
+          "https://posthog.com/docs/feature-flags/cutting-costs"
+        ]
+      },
+      "company": null,
+      "sdks": {
+        "server": [
+          ".NET",
+          "Elixir",
+          "Go",
+          "Java",
+          "Node.js",
+          "PHP",
+          "Python",
+          "Ruby",
+          "Rust"
+        ],
+        "client": [
+          "Android",
+          "Flutter",
+          "iOS",
+          "JavaScript (web)",
+          "Kotlin Multiplatform",
+          "React",
+          "React Native",
+          "React Router",
+          "Remix"
+        ],
+        "source": "https://posthog.com/docs/feature-flags/installation"
+      },
+      "features": {
+        "sso": {
+          "value": "Enforced SSO from the Boost package ($250 per month), SAML from Scale ($750 per month), SCIM on Enterprise",
+          "source": [
+            "https://posthog.com/platform-packages",
+            "https://posthog.com/docs/settings/sso"
+          ]
+        },
+        "auditLog": {
+          "value": "Activity logs with every platform package (kept 7 days on Boost, 2 months on Scale, 60 months on Enterprise); the audit logs feature is on Scale and Enterprise",
+          "source": [
+            "https://posthog.com/platform-packages",
+            "https://posthog.com/docs/settings/activity-logs"
+          ]
+        },
+        "approvals": {
+          "value": "Approval workflows for flag changes (enable, disable, rollout percentage, release conditions) with quorum rules; from the Scale package ($750 per month) per the platform packages table",
+          "source": [
+            "https://posthog.com/docs/settings/approvals",
+            "https://posthog.com/platform-packages"
+          ]
+        },
+        "experiments": {
+          "value": "Built-in Bayesian and frequentist statistics (sequential testing in the frequentist engine) with optional CUPED variance reduction. Flag requests are billed with feature flags, and exposure and metric events count as analytics events (1 million free a month)",
+          "source": [
+            "https://posthog.com/docs/experiments/statistics",
+            "https://posthog.com/docs/experiments/statistics-frequentist",
+            "https://posthog.com/pricing"
+          ]
+        }
+      },
+      "github": {
+        "stars": 41323,
+        "forks": 3767,
+        "openIssues": 3807,
+        "lastCommit": "2026-12-03T01:42:09Z",
+        "primaryLanguage": "Python",
+        "contributors": 612,
+        "latestRelease": {
+          "tag": "desktop-v0.61.1152",
+          "date": "2026-12-01T02:32:55Z"
+        }
+      },
+      "npm": {
+        "package": "posthog-node",
+        "weeklyDownloads": 21286949
+      }
+    },
+    {
+      "slug": "reflag",
+      "name": "Reflag (formerly Bucket)",
+      "profile": "https://feature-flag.com/tools/reflag/",
+      "website": "https://reflag.com/",
+      "repo": "https://github.com/reflagcom/javascript",
+      "summary": "Hosted, TypeScript-first feature flag platform (renamed from Bucket in September 2025) priced by monthly tracked users, with local evaluation in its Node SDK, self-cleaning flags on Pro and Linear, Slack and MCP integrations.",
+      "verified": "2026-12-03",
+      "license": {
+        "value": "Hosted service is closed source; the JavaScript SDKs are MIT-licensed",
+        "source": "https://github.com/reflagcom/javascript"
+      },
+      "hosting": {
+        "value": [
+          "Cloud (SaaS); EU-only data residency on request, on every plan"
+        ],
+        "source": "https://reflag.com/pricing"
+      },
+      "freeOption": {
+        "value": "Starter: $0 per month, 1,000 monthly tracked users, 3 environments, unlimited seats, 30-day data retention; the API is limited to read operations and flag creation.",
+        "source": "https://reflag.com/pricing"
+      },
+      "paidFrom": {
+        "value": "Pro: $125 per month billed monthly or $100 per month billed annually, 10,000 MTUs, unlimited environments, 6-month retention, self-cleaning flags, enforced Google SSO; extra bundles of 25,000 MTUs cost $150 per month billed monthly or $120 billed annually. Enterprise: custom. An MTU is a unique end user who sent at least one event in the month. SOC 2 and ISO 27001 are listed as pending.",
+        "source": "https://reflag.com/pricing"
+      },
+      "priceSummary": "Free to 1,000 MTUs; Pro $125 per month ($100 billed annually) for 10,000 MTUs",
+      "openFeature": {
+        "value": "Vendor-supported providers for Node.js and JavaScript Web.",
+        "source": "https://openfeature.dev/ecosystem"
+      },
+      "evaluation": {
+        "value": "The Node SDK evaluates locally: after initialize, getFlags() does not contact Reflag's servers, with changes pushed over server-sent events by default. The EdgeClient for Cloudflare Workers syncs in-request. The browser SDK fetches flags already evaluated by Reflag, with caching options.",
+        "source": [
+          "https://docs.reflag.com/supported-languages/node-sdk",
+          "https://docs.reflag.com/supported-languages/browser-sdk"
+        ]
+      },
+      "company": {
+        "value": "Bucket was renamed Reflag (announced 4 September 2025); bucket.co redirects to reflag.com",
+        "source": [
+          "https://reflag.com/blog/bucket-reflag",
+          "https://docs.reflag.com/supported-languages/node-sdk"
+        ]
+      },
+      "sdks": {
+        "server": [
+          "Next.js",
+          "Node.js",
+          ".NET",
+          "Python",
+          "Ruby on Rails (community)",
+          "Other languages via the Runtime API"
+        ],
+        "client": [
+          "Browser",
+          "React",
+          "React Native",
+          "Vue"
+        ],
+        "edge": [
+          "Cloudflare Workers (Node SDK EdgeClient)"
+        ],
+        "source": "https://docs.reflag.com/supported-languages/overview"
+      },
+      "features": {
+        "sso": {
+          "value": "Google sign-in on all plans; enforced Google SSO on Pro and Enterprise; SAML on Enterprise only",
+          "source": "https://reflag.com/pricing"
+        },
+        "auditLog": {
+          "value": "Event log and flag history on all plans",
+          "source": "https://reflag.com/pricing"
+        },
+        "approvals": {
+          "value": "No approval workflow found on the pricing page or in the docs",
+          "source": "https://reflag.com/pricing"
+        },
+        "experiments": {
+          "value": "No A/B testing or experimentation; gradual rollouts, release stages and adoption metrics instead",
+          "source": "https://reflag.com/pricing"
+        }
+      },
+      "github": {
+        "stars": 26,
+        "forks": 13,
+        "openIssues": 16,
+        "lastCommit": "2026-12-03T01:20:06Z",
+        "primaryLanguage": "TypeScript",
+        "contributors": 14,
+        "latestRelease": {
+          "tag": "@reflag/node-sdk@2.0.1",
+          "date": "2026-12-02T21:26:08Z"
+        }
+      },
+      "npm": {
+        "package": "@reflag/node-sdk",
+        "weeklyDownloads": 47643
+      }
+    },
+    {
+      "slug": "split",
+      "name": "Split (Harness FME)",
+      "profile": "https://feature-flag.com/tools/split/",
+      "website": "https://www.harness.io/products/feature-management-experimentation",
+      "repo": null,
+      "summary": "Split, now Harness Feature Management & Experimentation (FME): feature flags with local evaluation and streaming updates, plus a statistics engine for experiments, sold as a Harness Enterprise module.",
+      "verified": "2026-12-03",
+      "license": null,
+      "hosting": {
+        "value": [
+          "Cloud (SaaS)",
+          "Optional self-hosted Split Proxy, Split Synchronizer, Split Evaluator and Harness Proxy components"
+        ],
+        "source": "https://developer.harness.io/feature-management-experimentation/new-to-fme/sdks-and-customer-deployed-components"
+      },
+      "freeOption": {
+        "value": "Free Developer edition after a 30-day trial: one workspace, 2 environments, 2 treatments per flag, segments up to 10,000 keys, no SSO and no approvals.",
+        "source": "https://developer.harness.io/feature-management-experimentation/management-and-administration/admin-best-practices/free-edition"
+      },
+      "paidFrom": {
+        "value": "No dollar price is published. Harness now prices in Harness Subscription Units (HSU): Free $0 for up to 25 users with 1,000 units a month; Enterprise custom units. FME's Feature Flags meter is from 1 unit per 1,000 flag requests (server-side SDK requests count 10x), Tracked Events from 1 unit per 5,000, and 250 units per warehouse-native experiment; the price of a unit isn't shown. Harness's FME docs still describe billing by monthly tracked keys (MTKs) plus user seats, moving to active users.",
+        "source": [
+          "https://www.harness.io/pricing",
+          "https://www.harness.io/pricing/rate-card-enterprise",
+          "https://developer.harness.io/feature-management-experimentation/management-and-administration/account-usage"
+        ]
+      },
+      "priceSummary": "Harness Free plan (1,000 units a month, up to 25 users); paid usage in Harness units per flag request, no public dollar price",
+      "openFeature": {
+        "value": "Vendor-supported Split providers for Node.js, JavaScript Web, Go, Java, .NET, Swift and Kotlin on openfeature.dev, plus a community PHP provider; Harness docs also list Python, Dart, Angular, React, iOS and Android providers.",
+        "source": [
+          "https://openfeature.dev/ecosystem",
+          "https://developer.harness.io/feature-management-experimentation/new-to-fme/sdks-and-customer-deployed-components/openfeature-providers"
+        ]
+      },
+      "evaluation": {
+        "value": "Standard SDKs download the flag rules and evaluate locally, with changes pushed via server-sent events (or polling). Thin SDKs (JavaScript, iOS, Android, plus the PHP and Elixir thin clients) delegate evaluation to the Remote Evaluator in FME cloud. Split Synchronizer keeps a shared Redis cache for languages without a native one; Split Evaluator serves evaluations over REST.",
+        "source": [
+          "https://developer.harness.io/feature-management-experimentation/new-to-fme/sdks-and-customer-deployed-components",
+          "https://developer.harness.io/feature-management-experimentation/new-to-fme/sdks-and-customer-deployed-components/client-side-sdks/evaluation-modes"
+        ]
+      },
+      "company": {
+        "value": "Split Software was acquired by Harness (announced 29 May 2024, completed 11 June 2024) and is sold as Harness FME. Harness's separate legacy Feature Flags product (now called Feature Flags Classic in its docs) is deprecated: free customers must move to FME by 31 December 2026, paid customers by 30 April 2027 unless they secure an exception.",
+        "source": [
+          "https://www.harness.io/press-and-news/harness-to-aquire-split",
+          "https://www.harness.io/press-and-news/harness-completes-acquisition-of-split-software",
+          "https://developer.harness.io/feature-flags-classic/new-to-feature-flags-classic/migrate-to-fme"
+        ]
+      },
+      "sdks": {
+        "server": [
+          ".NET",
+          "Elixir",
+          "Go",
+          "Java",
+          "Node.js",
+          "PHP",
+          "PHP thin client",
+          "Python",
+          "Ruby"
+        ],
+        "client": [
+          "Android",
+          "Angular utilities",
+          "Browser / JavaScript",
+          "Dart / Flutter",
+          "iOS",
+          "React",
+          "React Native",
+          "Redux",
+          "Thin SDKs (JavaScript, iOS, Android)"
+        ],
+        "source": "https://developer.harness.io/feature-management-experimentation/new-to-fme/sdks-and-customer-deployed-components/client-side-sdks"
+      },
+      "features": {
+        "auditLog": {
+          "value": "Audit trails of who changed what, when and why (plan not stated)",
+          "source": "https://www.harness.io/products/feature-management-experimentation"
+        },
+        "approvals": {
+          "value": "RBAC, policies and approval flows on paid editions; the free Developer edition has no approvals",
+          "source": [
+            "https://www.harness.io/products/feature-management-experimentation",
+            "https://developer.harness.io/feature-management-experimentation/management-and-administration/admin-best-practices/free-edition"
+          ]
+        },
+        "experiments": {
+          "value": "Built-in statistics engine with sequential testing and guardrail metrics",
+          "source": "https://www.harness.io/products/feature-management-experimentation"
+        },
+        "sso": {
+          "value": "Paid editions only; the free Developer edition has no SSO",
+          "source": "https://developer.harness.io/feature-management-experimentation/management-and-administration/admin-best-practices/free-edition"
+        }
+      },
+      "github": null,
+      "npm": {
+        "package": "@splitsoftware/splitio",
+        "weeklyDownloads": 532911
+      }
+    },
+    {
+      "slug": "statsig",
+      "name": "Statsig",
+      "profile": "https://feature-flag.com/tools/statsig/",
+      "website": "https://www.statsig.com",
+      "repo": null,
+      "summary": "Feature flag, experimentation and product analytics platform, part of Amplitude since May 2026, with unlimited free flag checks, a stats engine on every plan and a warehouse-native option for Enterprise.",
+      "verified": "2026-11-15",
+      "license": null,
+      "hosting": {
+        "value": [
+          "Cloud (SaaS; EU hosting on Enterprise)",
+          "Warehouse Native on Snowflake, Databricks, BigQuery, Redshift, Athena or Fabric (Enterprise)",
+          "Self-hostable Forward Proxy in front of the SDKs (no self-hosted control plane)"
+        ],
+        "source": [
+          "https://www.statsig.com/pricing",
+          "https://docs.statsig.com/statsig-warehouse-native/introduction",
+          "https://docs.statsig.com/server/concepts/forward_proxy"
+        ]
+      },
+      "freeOption": {
+        "value": "Developer plan, free with no credit card: unlimited flag and config checks, 2 million events a month, 50,000 session replays a month, unlimited seats.",
+        "source": "https://www.statsig.com/pricing"
+      },
+      "paidFrom": {
+        "value": "Pro: $150 per month with 5 million events included, then $0.05 per 1,000 events (exposures on partial rollouts with Metric Lifts on count as events); adds change reviews and approvals, holdouts, bandits and custom queries. Enterprise: custom pricing.",
+        "source": "https://www.statsig.com/pricing"
+      },
+      "priceSummary": "Flag checks free and unlimited; Pro $150 per month (5M events, then $0.05 per 1,000)",
+      "openFeature": {
+        "value": "Providers for .NET, Go and Java servers are listed; none is labelled vendor-supported.",
+        "source": "https://openfeature.dev/ecosystem"
+      },
+      "evaluation": {
+        "value": "Server SDKs make a network request at initialize, then evaluate synchronously in process and fetch updates in the background. Configs can also be pushed to Cloudflare KV or Vercel Edge Config for edge evaluation. Client SDKs receive values precomputed on Statsig's servers, which don't update mid-session unless the app calls updateUser.",
+        "source": [
+          "https://docs.statsig.com/server-core/node-core",
+          "https://docs.statsig.com/integrations/cloudflare",
+          "https://docs.statsig.com/integrations/vercel",
+          "https://docs.statsig.com/sdks/client-vs-server"
+        ]
+      },
+      "company": {
+        "value": "Acquired by Amplitude on 5 May 2026; earlier acquired by OpenAI (announced 2 September 2025), whose team stayed at OpenAI while the product, brand and customers moved to Amplitude. Statsig is still sold and developed.",
+        "source": [
+          "https://www.statsig.com/blog/openai-acquisition",
+          "https://www.statsig.com/blog/statsig-amplitude-phase-1"
+        ]
+      },
+      "sdks": {
+        "server": [
+          ".NET",
+          "C++",
+          "Go",
+          "Java",
+          "Node.js",
+          "PHP",
+          "Python",
+          "Ruby",
+          "Rust"
+        ],
+        "client": [
+          "Android",
+          "Angular",
+          "C++",
+          "Dart (Flutter)",
+          ".NET",
+          "JavaScript",
+          "Next.js",
+          "React",
+          "React Native",
+          "Roku",
+          "Swift",
+          "Unity"
+        ],
+        "source": "https://docs.statsig.com/"
+      },
+      "features": {
+        "sso": {
+          "value": "Enterprise (SSO, SAML, OAuth directory authentication, RBAC, SCIM)",
+          "source": "https://www.statsig.com/pricing"
+        },
+        "auditLog": {
+          "value": "Change logs on all plans, including free",
+          "source": "https://www.statsig.com/pricing"
+        },
+        "approvals": {
+          "value": "Pro and above (change review and approval workflow, change reverts)",
+          "source": "https://www.statsig.com/pricing"
+        },
+        "experiments": {
+          "value": "Stats engine on all plans, free included (CUPED, sequential testing, Bonferroni); Pro adds holdouts, bandits, custom queries and metric insights",
+          "source": "https://www.statsig.com/pricing"
+        }
+      },
+      "github": null,
+      "npm": {
+        "package": "@statsig/statsig-node-core",
+        "weeklyDownloads": 2146876
+      }
+    },
+    {
+      "slug": "tggl",
+      "name": "Tggl",
+      "profile": "https://feature-flag.com/tools/tggl/",
+      "website": "https://tggl.io/",
+      "repo": null,
+      "summary": "Hosted feature flag and release platform with data stored in the EU, flat monthly plans with unlimited MAU; local server-side evaluation and a self-hosted proxy from the Pro plan.",
+      "verified": "2026-12-03",
+      "license": null,
+      "hosting": {
+        "value": [
+          "Cloud (SaaS, data stored in the EU on AWS)",
+          "Self-hosted Tggl proxy (Docker or npm; Pro and Enterprise; ISC license per package.json, no LICENSE file in the repo)"
+        ],
+        "source": [
+          "https://tggl.io/pricing",
+          "https://tggl.io/developers/evaluating-flags/tggl-proxy",
+          "https://github.com/Tggl/tggl-proxy"
+        ]
+      },
+      "freeOption": {
+        "value": "No free plan; a 30-day free trial with no credit card.",
+        "source": "https://tggl.io/pricing"
+      },
+      "paidFrom": {
+        "value": "Standard €18 per month (billed monthly): 5 seats included (up to 20), 1 project, 100,000 requests a month, 7-day audit log; no server-side evaluation, proxy, reviews or webhooks. Pro €89 per month: up to 50 seats, unlimited projects, 1 million requests, 30-day audit log, server-side evaluation, proxy, reviews, 5 webhooks. Extra seats €7 or €14; extra requests €2 per 100,000 or €15 per million, billed as overage. Enterprise: custom, adds required approvals. Unlimited MAU; 50% off for non-profit, academic and open-source projects.",
+        "source": "https://tggl.io/pricing"
+      },
+      "priceSummary": "€18 per month (Standard, remote evaluation only); €89 (Pro, local evaluation and proxy); 30-day trial",
+      "openFeature": {
+        "value": "Vendor-supported providers for Node.js, JavaScript Web and .NET on openfeature.dev; Tggl's docs also list NestJS, React and Angular.",
+        "source": "https://openfeature.dev/ecosystem"
+      },
+      "evaluation": {
+        "value": "On Pro and above, server SDKs (local client) keep an in-memory copy synced by polling every 5 seconds by default and evaluate locally. Remote clients (browser, React Native, the Python SDK, and all evaluation on Standard) call Tggl's API to evaluate. The self-hosted proxy caches the configuration and mirrors the API.",
+        "source": [
+          "https://tggl.io/developers/evaluating-flags",
+          "https://tggl.io/developers/sdks/node",
+          "https://tggl.io/pricing"
+        ]
+      },
+      "company": null,
+      "sdks": {
+        "server": [
+          ".NET",
+          "Java",
+          "Node.js",
+          "PHP",
+          "Python (remote only)",
+          "Ruby",
+          "Go (API examples, no SDK)"
+        ],
+        "client": [
+          "Kotlin",
+          "React",
+          "Swift",
+          "Vue.js"
+        ],
+        "source": "https://tggl.io/developers"
+      },
+      "features": {
+        "sso": {
+          "value": "Not listed on the pricing page (MFA with TOTP is)",
+          "source": "https://tggl.io/pricing"
+        },
+        "auditLog": {
+          "value": "All plans: 7 days (Standard), 30 days (Pro), unlimited (Enterprise)",
+          "source": "https://tggl.io/pricing"
+        },
+        "approvals": {
+          "value": "Reviews on Pro and Enterprise; required approvals on Enterprise only",
+          "source": "https://tggl.io/pricing"
+        },
+        "experiments": {
+          "value": "A/B testing and scheduled releases on all plans",
+          "source": "https://tggl.io/pricing"
+        }
+      },
+      "github": null,
+      "npm": {
+        "package": "tggl-client",
+        "weeklyDownloads": 7726
+      }
+    },
+    {
+      "slug": "unleash",
+      "name": "Unleash",
+      "profile": "https://feature-flag.com/tools/unleash/",
+      "website": "https://www.getunleash.io",
+      "repo": "https://github.com/Unleash/unleash",
+      "summary": "Open-source feature flag management platform you can self-host, with a hosted Enterprise offering. Its SDKs evaluate flags locally inside your application.",
+      "verified": "2026-12-03",
+      "license": {
+        "value": "AGPL-3.0",
+        "source": "https://github.com/Unleash/unleash/blob/main/LICENSE"
+      },
+      "hosting": {
+        "value": [
+          "Cloud",
+          "Self-hosted",
+          "Hybrid (Enterprise)"
+        ],
+        "source": "https://www.getunleash.io/pricing"
+      },
+      "freeOption": {
+        "value": "Open Source edition, self-hosted, no seat limit; 1 project, 2 environments, up to 5,000 flags per instance.",
+        "source": "https://www.getunleash.io/pricing"
+      },
+      "paidFrom": {
+        "value": "$75 per seat per month (Pay-As-You-Go, hosted), including 53 million API requests a month, then $5 per million. Self-hosted paid plans need at least 5 seats.",
+        "source": "https://www.getunleash.io/pricing"
+      },
+      "priceSummary": "Open source free (self-hosted); hosted Pay-As-You-Go $75 per seat per month",
+      "openFeature": {
+        "value": "Vendor-maintained providers for Node.js, PHP, Python, Ruby, Rust, Swift and Android (Kotlin on openfeature.dev); community providers for Go, Java, JavaScript Web, Angular, React and .NET.",
+        "source": [
+          "https://docs.getunleash.io/reference/sdks",
+          "https://openfeature.dev/ecosystem"
+        ]
+      },
+      "evaluation": {
+        "value": "Server SDKs download the flag configuration and evaluate locally inside your application; frontend SDKs receive evaluated flags from Unleash or Unleash Edge.",
+        "source": "https://docs.getunleash.io/reference/sdks"
+      },
+      "company": null,
+      "sdks": {
+        "server": [
+          "Go",
+          "Java",
+          "Node.js",
+          "PHP",
+          "Python",
+          "Ruby",
+          "Rust",
+          ".NET"
+        ],
+        "client": [
+          "Android",
+          "Flutter",
+          "iOS",
+          "JavaScript",
+          "Next.js",
+          "React",
+          "React Native",
+          "Svelte",
+          "Vue"
+        ],
+        "source": "https://docs.getunleash.io/reference/sdks"
+      },
+      "features": {
+        "sso": {
+          "value": "Paid plans (SAML 2.0 or OpenID Connect)",
+          "source": "https://www.getunleash.io/pricing"
+        },
+        "auditLog": {
+          "value": "Paid plans (up to 2 years retention)",
+          "source": "https://www.getunleash.io/pricing"
+        },
+        "approvals": {
+          "value": "Paid plans (change requests, four-eyes approvals)",
+          "source": "https://www.getunleash.io/pricing"
+        },
+        "experiments": {
+          "value": "Paid plans (A/B/n testing with variants)",
+          "source": "https://www.getunleash.io/pricing"
+        }
+      },
+      "github": {
+        "stars": 14355,
+        "forks": 932,
+        "openIssues": 22,
+        "lastCommit": "2026-12-02T18:32:29Z",
+        "primaryLanguage": "TypeScript",
+        "contributors": 264,
+        "latestRelease": {
+          "tag": "v8.3.1",
+          "date": "2026-10-29T10:29:44Z"
+        }
+      },
+      "npm": {
+        "package": "unleash-client",
+        "weeklyDownloads": 1074980
+      }
+    },
+    {
+      "slug": "vercel-flags",
+      "name": "Vercel Flags",
+      "profile": "https://feature-flag.com/tools/vercel-flags/",
+      "website": "https://vercel.com/docs/flags",
+      "repo": "https://github.com/vercel/flags",
+      "summary": "Vercel's hosted feature flag product (generally available since April 2026), used through the open-source Flags SDK, OpenFeature or a core library; the Flags SDK also works with other flag providers.",
+      "verified": "2026-12-03",
+      "license": {
+        "value": "Hosted service is closed source; the Flags SDK is MIT-licensed",
+        "source": "https://github.com/vercel/flags"
+      },
+      "hosting": {
+        "value": [
+          "Vercel-hosted: flags live inside a Vercel project and authenticate with Vercel OIDC tokens by default (SDK key elsewhere)",
+          "Flags SDK runs in your app and can use other providers"
+        ],
+        "source": [
+          "https://vercel.com/docs/flags/vercel-flags/sdks",
+          "https://flags-sdk.dev/"
+        ]
+      },
+      "freeOption": {
+        "value": "Hobby plan: up to 10,000 flag requests per month (a cap, not an allowance) and 100 flags; reads of cached flag configuration count as requests. The Flags SDK itself is free and open source.",
+        "source": [
+          "https://vercel.com/docs/flags/vercel-flags/limits-and-pricing",
+          "https://github.com/vercel/flags"
+        ]
+      },
+      "paidFrom": {
+        "value": "Pro: $0.03 per 1,000 flag requests, up to 10,000 flags; Enterprise: custom. Flags and segments up to 200 KB each, 10 MB per project.",
+        "source": "https://vercel.com/docs/flags/vercel-flags/limits-and-pricing"
+      },
+      "priceSummary": "Hobby: capped at 10,000 flag requests per month; Pro: $0.03 per 1,000 requests",
+      "openFeature": {
+        "value": "Vendor-supported Vercel Flags provider for Node.js; Flags SDK entries are also listed.",
+        "source": "https://openfeature.dev/ecosystem"
+      },
+      "evaluation": {
+        "value": "Server-side only. The @vercel/flags-core client receives flag data by streaming updates over server-sent events, falling back to polling (default every 30 seconds, never both at once), and on Vercel can bundle flag definitions into the deployment at build time (requires pnpm). Flags Explorer in the Vercel Toolbar provides overrides. Global Config (formerly Edge Config) is a separate low-latency store.",
+        "source": [
+          "https://vercel.com/docs/flags/vercel-flags/sdks/core",
+          "https://github.com/vercel/flags/blob/main/packages/vercel-flags-core/src/controller/normalized-options.ts",
+          "https://flags-sdk.dev/",
+          "https://vercel.com/docs/global-config/migration-guide"
+        ]
+      },
+      "company": {
+        "value": "Vercel; Vercel Flags entered public beta on 11 February 2026 and became generally available on 16 April 2026",
+        "source": [
+          "https://vercel.com/changelog/vercel-flags-is-now-in-public-beta",
+          "https://vercel.com/changelog/vercel-flags-ga"
+        ]
+      },
+      "sdks": {
+        "server": [
+          "Flags SDK for Next.js and SvelteKit",
+          "OpenFeature provider (any JavaScript server)",
+          "@vercel/flags-core (any JavaScript server)"
+        ],
+        "client": [],
+        "source": "https://vercel.com/docs/flags/vercel-flags/sdks"
+      },
+      "features": {
+        "experiments": {
+          "value": "A/B tests are supported (\"Run A/B tests\")",
+          "source": "https://vercel.com/docs/flags"
+        },
+        "auditLog": {
+          "value": "Dashboard keeps the complete history of flag changes",
+          "source": "https://vercel.com/docs/flags/vercel-flags/dashboard"
+        }
+      },
+      "github": {
+        "stars": 633,
+        "forks": 93,
+        "openIssues": 27,
+        "lastCommit": "2026-12-03T00:57:51Z",
+        "primaryLanguage": "TypeScript",
+        "contributors": 36,
+        "latestRelease": {
+          "tag": "flags@4.6.1",
+          "date": "2026-12-01T14:09:38Z"
+        }
+      },
+      "npm": {
+        "package": "flags",
+        "weeklyDownloads": 2646595
+      }
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "slug": "vercel-flags",
+  "name": "Vercel Flags",
+  "profile": "https://feature-flag.com/tools/vercel-flags/",
+  "website": "https://vercel.com/docs/flags",
+  "repo": "https://github.com/vercel/flags",
+  "summary": "Vercel's hosted feature flag product (generally available since April 2026), used through the open-source Flags SDK, OpenFeature or a core library; the Flags SDK also works with other flag providers.",
+  "verified": "2026-12-03",
+  "license": {
+    "value": "Hosted service is closed source; the Flags SDK is MIT-licensed",
+    "source": "https://github.com/vercel/flags"
+  },
+  "hosting": {
+    "value": [
+      "Vercel-hosted: flags live inside a Vercel project and authenticate with Vercel OIDC tokens by default (SDK key elsewhere)",
+      "Flags SDK runs in your app and can use other providers"
+    ],
+    "source": [
+      "https://vercel.com/docs/flags/vercel-flags/sdks",
+      "https://flags-sdk.dev/"
+    ]
+  },
+  "freeOption": {
+    "value": "Hobby plan: up to 10,000 flag requests per month (a cap, not an allowance) and 100 flags; reads of cached flag configuration count as requests. The Flags SDK itself is free and open source.",
+    "source": [
+      "https://vercel.com/docs/flags/vercel-flags/limits-and-pricing",
+      "https://github.com/vercel/flags"
+    ]
+  },
+  "paidFrom": {
+    "value": "Pro: $0.03 per 1,000 flag requests, up to 10,000 flags; Enterprise: custom. Flags and segments up to 200 KB each, 10 MB per project.",
+    "source": "https://vercel.com/docs/flags/vercel-flags/limits-and-pricing"
+  },
+  "priceSummary": "Hobby: capped at 10,000 flag requests per month; Pro: $0.03 per 1,000 requests",
+  "openFeature": {
+    "value": "Vendor-supported Vercel Flags provider for Node.js; Flags SDK entries are also listed.",
+    "source": "https://openfeature.dev/ecosystem"
+  },
+  "evaluation": {
+    "value": "Server-side only. The @vercel/flags-core client receives flag data by streaming updates over server-sent events, falling back to polling (default every 30 seconds, never both at once), and on Vercel can bundle flag definitions into the deployment at build time (requires pnpm). Flags Explorer in the Vercel Toolbar provides overrides. Global Config (formerly Edge Config) is a separate low-latency store.",
+    "source": [
+      "https://vercel.com/docs/flags/vercel-flags/sdks/core",
+      "https://github.com/vercel/flags/blob/main/packages/vercel-flags-core/src/controller/normalized-options.ts",
+      "https://flags-sdk.dev/",
+      "https://vercel.com/docs/global-config/migration-guide"
+    ]
+  },
+  "company": {
+    "value": "Vercel; Vercel Flags entered public beta on 11 February 2026 and became generally available on 16 April 2026",
+    "source": [
+      "https://vercel.com/changelog/vercel-flags-is-now-in-public-beta",
+      "https://vercel.com/changelog/vercel-flags-ga"
+    ]
+  },
+  "sdks": {
+    "server": [
+      "Flags SDK for Next.js and SvelteKit",
+      "OpenFeature provider (any JavaScript server)",
+      "@vercel/flags-core (any JavaScript server)"
+    ],
+    "client": [],
+    "source": "https://vercel.com/docs/flags/vercel-flags/sdks"
+  },
+  "features": {
+    "experiments": {
+      "value": "A/B tests are supported (\"Run A/B tests\")",
+      "source": "https://vercel.com/docs/flags"
+    },
+    "auditLog": {
+      "value": "Dashboard keeps the complete history of flag changes",
+      "source": "https://vercel.com/docs/flags/vercel-flags/dashboard"
+    }
+  },
+  "github": {
+    "stars": 633,
+    "forks": 93,
+    "openIssues": 27,
+    "lastCommit": "2026-12-03T00:57:51Z",
+    "primaryLanguage": "TypeScript",
+    "contributors": 36,
+    "latestRelease": {
+      "tag": "flags@4.6.1",
+      "date": "2026-12-01T14:09:38Z"
+    }
+  },
+  "npm": {
+    "package": "flags",
+    "weeklyDownloads": 2646595
+  }
+}

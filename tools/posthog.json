@@ -1,0 +1,119 @@
+{
+  "slug": "posthog",
+  "name": "PostHog",
+  "profile": "https://feature-flag.com/tools/posthog/",
+  "website": "https://posthog.com",
+  "repo": "https://github.com/PostHog/posthog",
+  "summary": "Open-source product analytics suite whose feature flags and experiments are billed per flag request, with server SDKs that can evaluate flags locally.",
+  "verified": "2026-11-15",
+  "license": {
+    "value": "MIT, except the ee/ directory (separate license)",
+    "source": [
+      "https://github.com/PostHog/posthog/blob/master/LICENSE",
+      "https://posthog.com/docs/self-host"
+    ]
+  },
+  "hosting": {
+    "value": [
+      "Cloud (US or EU)",
+      "Self-hosted Docker Compose (free, officially unsupported; paid features are Cloud-only)"
+    ],
+    "source": "https://posthog.com/docs/self-host"
+  },
+  "freeOption": {
+    "value": "Free plan with no card: 1 million feature flag requests a month (experiments are billed with flags), 1 project, 1 year of data retention.",
+    "source": "https://posthog.com/pricing"
+  },
+  "paidFrom": {
+    "value": "Pay as you go, billed per /flags request after the free million: $0.0001 per request from 1M to 2M, $0.000045 to 10M, $0.000025 to 50M, $0.00001 above 50M. Pay as you go also raises projects from 1 to 6. Billing limits can be set; flags then return quota_limited.",
+    "source": [
+      "https://posthog.com/docs/feature-flags/cutting-costs",
+      "https://posthog.com/pricing"
+    ]
+  },
+  "priceSummary": "1M flag requests free per month, then from $0.0001 per request (cheaper at volume)",
+  "openFeature": {
+    "value": "Vendor-supported providers for Node.js, JavaScript Web and Python; community providers for Node.js and Go.",
+    "source": "https://openfeature.dev/ecosystem"
+  },
+  "evaluation": {
+    "value": "Remote evaluation through the /flags API by default (each server-side call bills one request). Server SDKs (Node, Ruby, Go, Python, .NET, PHP, Java, Rust, Elixir) can evaluate locally: they poll definitions every 30 seconds per instance by default (every 5 minutes in the Go SDK, configurable), billed as 1 request (10 when definitions changed or the SDK lacks ETag support), and fall back to a billable request when a flag can't be resolved locally. Local evaluation is server-side only.",
+    "source": [
+      "https://posthog.com/docs/feature-flags/local-evaluation",
+      "https://posthog.com/docs/feature-flags/cutting-costs"
+    ]
+  },
+  "company": null,
+  "sdks": {
+    "server": [
+      ".NET",
+      "Elixir",
+      "Go",
+      "Java",
+      "Node.js",
+      "PHP",
+      "Python",
+      "Ruby",
+      "Rust"
+    ],
+    "client": [
+      "Android",
+      "Flutter",
+      "iOS",
+      "JavaScript (web)",
+      "Kotlin Multiplatform",
+      "React",
+      "React Native",
+      "React Router",
+      "Remix"
+    ],
+    "source": "https://posthog.com/docs/feature-flags/installation"
+  },
+  "features": {
+    "sso": {
+      "value": "Enforced SSO from the Boost package ($250 per month), SAML from Scale ($750 per month), SCIM on Enterprise",
+      "source": [
+        "https://posthog.com/platform-packages",
+        "https://posthog.com/docs/settings/sso"
+      ]
+    },
+    "auditLog": {
+      "value": "Activity logs with every platform package (kept 7 days on Boost, 2 months on Scale, 60 months on Enterprise); the audit logs feature is on Scale and Enterprise",
+      "source": [
+        "https://posthog.com/platform-packages",
+        "https://posthog.com/docs/settings/activity-logs"
+      ]
+    },
+    "approvals": {
+      "value": "Approval workflows for flag changes (enable, disable, rollout percentage, release conditions) with quorum rules; from the Scale package ($750 per month) per the platform packages table",
+      "source": [
+        "https://posthog.com/docs/settings/approvals",
+        "https://posthog.com/platform-packages"
+      ]
+    },
+    "experiments": {
+      "value": "Built-in Bayesian and frequentist statistics (sequential testing in the frequentist engine) with optional CUPED variance reduction. Flag requests are billed with feature flags, and exposure and metric events count as analytics events (1 million free a month)",
+      "source": [
+        "https://posthog.com/docs/experiments/statistics",
+        "https://posthog.com/docs/experiments/statistics-frequentist",
+        "https://posthog.com/pricing"
+      ]
+    }
+  },
+  "github": {
+    "stars": 41323,
+    "forks": 3767,
+    "openIssues": 3807,
+    "lastCommit": "2026-12-03T01:42:09Z",
+    "primaryLanguage": "Python",
+    "contributors": 612,
+    "latestRelease": {
+      "tag": "desktop-v0.61.1152",
+      "date": "2026-12-01T02:32:55Z"
+    }
+  },
+  "npm": {
+    "package": "posthog-node",
+    "weeklyDownloads": 21286949
+  }
+}

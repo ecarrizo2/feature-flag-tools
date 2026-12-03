@@ -1,0 +1,84 @@
+{
+  "slug": "tggl",
+  "name": "Tggl",
+  "profile": "https://feature-flag.com/tools/tggl/",
+  "website": "https://tggl.io/",
+  "repo": null,
+  "summary": "Hosted feature flag and release platform with data stored in the EU, flat monthly plans with unlimited MAU; local server-side evaluation and a self-hosted proxy from the Pro plan.",
+  "verified": "2026-12-03",
+  "license": null,
+  "hosting": {
+    "value": [
+      "Cloud (SaaS, data stored in the EU on AWS)",
+      "Self-hosted Tggl proxy (Docker or npm; Pro and Enterprise; ISC license per package.json, no LICENSE file in the repo)"
+    ],
+    "source": [
+      "https://tggl.io/pricing",
+      "https://tggl.io/developers/evaluating-flags/tggl-proxy",
+      "https://github.com/Tggl/tggl-proxy"
+    ]
+  },
+  "freeOption": {
+    "value": "No free plan; a 30-day free trial with no credit card.",
+    "source": "https://tggl.io/pricing"
+  },
+  "paidFrom": {
+    "value": "Standard €18 per month (billed monthly): 5 seats included (up to 20), 1 project, 100,000 requests a month, 7-day audit log; no server-side evaluation, proxy, reviews or webhooks. Pro €89 per month: up to 50 seats, unlimited projects, 1 million requests, 30-day audit log, server-side evaluation, proxy, reviews, 5 webhooks. Extra seats €7 or €14; extra requests €2 per 100,000 or €15 per million, billed as overage. Enterprise: custom, adds required approvals. Unlimited MAU; 50% off for non-profit, academic and open-source projects.",
+    "source": "https://tggl.io/pricing"
+  },
+  "priceSummary": "€18 per month (Standard, remote evaluation only); €89 (Pro, local evaluation and proxy); 30-day trial",
+  "openFeature": {
+    "value": "Vendor-supported providers for Node.js, JavaScript Web and .NET on openfeature.dev; Tggl's docs also list NestJS, React and Angular.",
+    "source": "https://openfeature.dev/ecosystem"
+  },
+  "evaluation": {
+    "value": "On Pro and above, server SDKs (local client) keep an in-memory copy synced by polling every 5 seconds by default and evaluate locally. Remote clients (browser, React Native, the Python SDK, and all evaluation on Standard) call Tggl's API to evaluate. The self-hosted proxy caches the configuration and mirrors the API.",
+    "source": [
+      "https://tggl.io/developers/evaluating-flags",
+      "https://tggl.io/developers/sdks/node",
+      "https://tggl.io/pricing"
+    ]
+  },
+  "company": null,
+  "sdks": {
+    "server": [
+      ".NET",
+      "Java",
+      "Node.js",
+      "PHP",
+      "Python (remote only)",
+      "Ruby",
+      "Go (API examples, no SDK)"
+    ],
+    "client": [
+      "Kotlin",
+      "React",
+      "Swift",
+      "Vue.js"
+    ],
+    "source": "https://tggl.io/developers"
+  },
+  "features": {
+    "sso": {
+      "value": "Not listed on the pricing page (MFA with TOTP is)",
+      "source": "https://tggl.io/pricing"
+    },
+    "auditLog": {
+      "value": "All plans: 7 days (Standard), 30 days (Pro), unlimited (Enterprise)",
+      "source": "https://tggl.io/pricing"
+    },
+    "approvals": {
+      "value": "Reviews on Pro and Enterprise; required approvals on Enterprise only",
+      "source": "https://tggl.io/pricing"
+    },
+    "experiments": {
+      "value": "A/B testing and scheduled releases on all plans",
+      "source": "https://tggl.io/pricing"
+    }
+  },
+  "github": null,
+  "npm": {
+    "package": "tggl-client",
+    "weeklyDownloads": 7726
+  }
+}

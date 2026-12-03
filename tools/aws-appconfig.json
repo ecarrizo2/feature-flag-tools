@@ -1,0 +1,80 @@
+{
+  "slug": "aws-appconfig",
+  "name": "AWS AppConfig",
+  "profile": "https://feature-flag.com/tools/aws-appconfig/",
+  "website": "https://docs.aws.amazon.com/appconfig/latest/userguide/what-is-appconfig.html",
+  "repo": null,
+  "summary": "Managed AWS service for feature flags and dynamic configuration, retrieved through a local agent, rolled out in stages and rolled back automatically on CloudWatch alarms or, through an extension, third-party alerts such as Datadog or New Relic.",
+  "verified": "2026-12-03",
+  "license": null,
+  "hosting": {
+    "value": [
+      "AWS managed service (listed under AWS Systems Manager pricing)"
+    ],
+    "source": [
+      "https://docs.aws.amazon.com/appconfig/latest/userguide/what-is-appconfig.html",
+      "https://aws.amazon.com/systems-manager/pricing/"
+    ]
+  },
+  "freeOption": {
+    "value": "No AppConfig free tier is listed (the Systems Manager free tier does not include it); you pay per request from the start.",
+    "source": "https://aws.amazon.com/systems-manager/pricing/"
+  },
+  "paidFrom": {
+    "value": "Pay per use: $0.0000002 per configuration request via API calls and $0.0008 per configuration received; experiment hours $0.90 each. Variant data for multi-variant flags is cached locally, so requesting multiple variants of the same version is not charged again.",
+    "source": "https://aws.amazon.com/systems-manager/pricing/"
+  },
+  "priceSummary": "$0.0000002 per configuration request + $0.0008 per configuration received",
+  "openFeature": {
+    "value": "No AppConfig provider is listed; community AWS SSM providers exist for Node.js and Go.",
+    "source": "https://openfeature.dev/ecosystem"
+  },
+  "evaluation": {
+    "value": "The AppConfig Agent (EC2, ECS, EKS, Lambda) caches configuration locally, polls the AppConfig data plane and serves it over HTTP on localhost:2772. The agent evaluates multi-variant flag rules and entity-based rollouts from the context the app provides; entity IDs stay on the agent. Without the agent, apps call StartConfigurationSession and GetLatestConfiguration. Retrieving configuration from another AWS account is supported by assuming an IAM role: the Lambda extension through AWS_APPCONFIG_EXTENSION_ROLE_ARN (which then reads only from that role's account), and the agent, including the Lambda extension, through per-configuration credential overrides in its manifest (several accounts). AWS's own docs disagree here: a note on the agent how-to page, as of December 2026, still says retrieving data from a separate account isn't supported.",
+    "source": [
+      "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-agent.html",
+      "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-multi-variant-feature-flags-concepts.html",
+      "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-agent-how-to-use.html",
+      "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-integration-lambda-extensions-config.html",
+      "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-agent-how-to-use-additional-features-multi-account.html"
+    ]
+  },
+  "company": {
+    "value": "Amazon Web Services. AWS ended support for CloudWatch Evidently in October 2025 and points its users to AppConfig, which now prices experiments per experiment hour.",
+    "source": [
+      "https://aws.amazon.com/blogs/mt/support-for-amazon-cloudwatch-evidently-ending-soon",
+      "https://aws.amazon.com/systems-manager/pricing/"
+    ]
+  },
+  "sdks": {
+    "server": [
+      "Any language on AWS compute via the AppConfig Agent HTTP endpoint",
+      "AWS SDKs (AppConfigData API)"
+    ],
+    "client": [],
+    "source": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-agent-how-to-use.html"
+  },
+  "features": {
+    "sso": {
+      "value": "AWS IAM role-based access control (AWS sign-in, not a separate SSO product)",
+      "source": "https://docs.aws.amazon.com/appconfig/latest/userguide/what-is-appconfig.html"
+    },
+    "auditLog": {
+      "value": "AWS CloudTrail",
+      "source": "https://docs.aws.amazon.com/appconfig/latest/userguide/what-is-appconfig.html"
+    },
+    "experiments": {
+      "value": "Experiments with multi-variant flags, billed per experiment hour ($0.90), including aggregate analysis; per-user analysis needs your own analytics tooling",
+      "source": "https://aws.amazon.com/systems-manager/pricing/"
+    },
+    "approvals": {
+      "value": "No approvals feature; extensions with a PRE_START_DEPLOYMENT hook can block a deployment",
+      "source": "https://docs.aws.amazon.com/appconfig/latest/userguide/working-with-appconfig-extensions.html"
+    }
+  },
+  "github": null,
+  "npm": {
+    "package": "@aws-sdk/client-appconfigdata",
+    "weeklyDownloads": 527712
+  }
+}

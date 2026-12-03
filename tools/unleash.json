@@ -1,0 +1,100 @@
+{
+  "slug": "unleash",
+  "name": "Unleash",
+  "profile": "https://feature-flag.com/tools/unleash/",
+  "website": "https://www.getunleash.io",
+  "repo": "https://github.com/Unleash/unleash",
+  "summary": "Open-source feature flag management platform you can self-host, with a hosted Enterprise offering. Its SDKs evaluate flags locally inside your application.",
+  "verified": "2026-12-03",
+  "license": {
+    "value": "AGPL-3.0",
+    "source": "https://github.com/Unleash/unleash/blob/main/LICENSE"
+  },
+  "hosting": {
+    "value": [
+      "Cloud",
+      "Self-hosted",
+      "Hybrid (Enterprise)"
+    ],
+    "source": "https://www.getunleash.io/pricing"
+  },
+  "freeOption": {
+    "value": "Open Source edition, self-hosted, no seat limit; 1 project, 2 environments, up to 5,000 flags per instance.",
+    "source": "https://www.getunleash.io/pricing"
+  },
+  "paidFrom": {
+    "value": "$75 per seat per month (Pay-As-You-Go, hosted), including 53 million API requests a month, then $5 per million. Self-hosted paid plans need at least 5 seats.",
+    "source": "https://www.getunleash.io/pricing"
+  },
+  "priceSummary": "Open source free (self-hosted); hosted Pay-As-You-Go $75 per seat per month",
+  "openFeature": {
+    "value": "Vendor-maintained providers for Node.js, PHP, Python, Ruby, Rust, Swift and Android (Kotlin on openfeature.dev); community providers for Go, Java, JavaScript Web, Angular, React and .NET.",
+    "source": [
+      "https://docs.getunleash.io/reference/sdks",
+      "https://openfeature.dev/ecosystem"
+    ]
+  },
+  "evaluation": {
+    "value": "Server SDKs download the flag configuration and evaluate locally inside your application; frontend SDKs receive evaluated flags from Unleash or Unleash Edge.",
+    "source": "https://docs.getunleash.io/reference/sdks"
+  },
+  "company": null,
+  "sdks": {
+    "server": [
+      "Go",
+      "Java",
+      "Node.js",
+      "PHP",
+      "Python",
+      "Ruby",
+      "Rust",
+      ".NET"
+    ],
+    "client": [
+      "Android",
+      "Flutter",
+      "iOS",
+      "JavaScript",
+      "Next.js",
+      "React",
+      "React Native",
+      "Svelte",
+      "Vue"
+    ],
+    "source": "https://docs.getunleash.io/reference/sdks"
+  },
+  "features": {
+    "sso": {
+      "value": "Paid plans (SAML 2.0 or OpenID Connect)",
+      "source": "https://www.getunleash.io/pricing"
+    },
+    "auditLog": {
+      "value": "Paid plans (up to 2 years retention)",
+      "source": "https://www.getunleash.io/pricing"
+    },
+    "approvals": {
+      "value": "Paid plans (change requests, four-eyes approvals)",
+      "source": "https://www.getunleash.io/pricing"
+    },
+    "experiments": {
+      "value": "Paid plans (A/B/n testing with variants)",
+      "source": "https://www.getunleash.io/pricing"
+    }
+  },
+  "github": {
+    "stars": 14355,
+    "forks": 932,
+    "openIssues": 22,
+    "lastCommit": "2026-12-02T18:32:29Z",
+    "primaryLanguage": "TypeScript",
+    "contributors": 264,
+    "latestRelease": {
+      "tag": "v8.3.1",
+      "date": "2026-10-29T10:29:44Z"
+    }
+  },
+  "npm": {
+    "package": "unleash-client",
+    "weeklyDownloads": 1074980
+  }
+}

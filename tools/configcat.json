@@ -1,0 +1,106 @@
+{
+  "slug": "configcat",
+  "name": "ConfigCat",
+  "profile": "https://feature-flag.com/tools/configcat/",
+  "website": "https://configcat.com",
+  "repo": null,
+  "summary": "Hosted feature flag and remote configuration service with unlimited seats on every plan, an on-premise plan and SDKs for over 20 platforms, including game engines.",
+  "verified": "2026-12-03",
+  "license": null,
+  "hosting": {
+    "value": [
+      "Cloud (SaaS)",
+      "Dedicated private cloud",
+      "On-premise"
+    ],
+    "source": [
+      "https://configcat.com/pricing/",
+      "https://configcat.com/on-premise/"
+    ]
+  },
+  "freeOption": {
+    "value": "Forever Free plan: 10 feature flags, 2 environments, 2 products, 5 million config JSON downloads and 20 GB of traffic a month, unlimited seats. ConfigCat says the free plan has the same feature set as the paid plans.",
+    "source": "https://configcat.com/pricing/"
+  },
+  "paidFrom": {
+    "value": "Pro $110 per month (100 flags, 3 environments, 25 million config downloads), Smart $325, Enterprise $900, Dedicated $4,500 (contact sales); prices billed monthly, annual billing saves up to 10%. Seats are unlimited on every plan. \"Unlimited\" flags and environments on Smart and above have technical limits (500 flags, 50 environments) that support can raise. On-premise is sold at a flat price on request.",
+    "source": [
+      "https://configcat.com/pricing/",
+      "https://configcat.com/docs/subscription-plan-limits/",
+      "https://configcat.com/on-premise/"
+    ]
+  },
+  "priceSummary": "$110 per month (Pro, billed monthly); unlimited seats on all plans",
+  "openFeature": {
+    "value": "Vendor-supported providers for Node.js, JavaScript Web, NestJS, Angular, React, Go, Java, .NET, PHP, Python, Rust, Ruby, Kotlin and Swift, plus an OFREP API.",
+    "source": "https://openfeature.dev/ecosystem"
+  },
+  "evaluation": {
+    "value": "SDKs download the config JSON from ConfigCat's CDN, cache it and evaluate flags locally; evaluations don't count as downloads. Auto polling every 60 seconds is the default (configurable from 1 second), with lazy loading and manual polling as alternatives, and webhooks for backends.",
+    "source": [
+      "https://configcat.com/docs/requests/",
+      "https://configcat.com/docs/advanced/caching/"
+    ]
+  },
+  "company": null,
+  "sdks": {
+    "server": [
+      ".NET",
+      "C++",
+      "Elixir",
+      "Go",
+      "Java",
+      "Node.js",
+      "PHP",
+      "Python",
+      "Ruby",
+      "Rust"
+    ],
+    "client": [
+      "Android (Java)",
+      "Browser (JavaScript)",
+      "Chromium Extension",
+      "Dart (Flutter)",
+      "Kotlin Multiplatform",
+      "React",
+      "Swift (iOS)",
+      "Unity",
+      "Unreal Engine"
+    ],
+    "edge": [
+      "Bun",
+      "Cloudflare Worker",
+      "Deno"
+    ],
+    "source": "https://configcat.com/docs/sdk-reference/overview/"
+  },
+  "features": {
+    "sso": {
+      "value": "SAML on all plans per the limits table: 1 verified domain on Free and Pro, up to 1,000 on Smart and above",
+      "source": "https://configcat.com/docs/subscription-plan-limits/"
+    },
+    "auditLog": {
+      "value": "All plans; retention 7 days (Free), 35 days (Pro, Smart), 2 years (Enterprise, Dedicated)",
+      "source": "https://configcat.com/pricing/"
+    },
+    "approvals": {
+      "value": "Change requests with four-eyes approval and scheduled changes; the pricing page says the free plan has the same feature set as the paid plans",
+      "source": [
+        "https://configcat.com/docs/change-requests/",
+        "https://configcat.com/pricing/"
+      ]
+    },
+    "experiments": {
+      "value": "A/B/n traffic splits with percentage options: 4 per flag on Free, 8 on Pro, unlimited above. No built-in experiment analysis found in the docs.",
+      "source": [
+        "https://configcat.com/docs/targeting/percentage-options/",
+        "https://configcat.com/pricing/"
+      ]
+    }
+  },
+  "github": null,
+  "npm": {
+    "package": "@configcat/sdk",
+    "weeklyDownloads": 175099
+  }
+}

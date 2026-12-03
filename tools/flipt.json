@@ -1,0 +1,110 @@
+{
+  "slug": "flipt",
+  "name": "Flipt",
+  "profile": "https://feature-flag.com/tools/flipt/",
+  "website": "https://www.flipt.io",
+  "repo": "https://github.com/flipt-io/flipt",
+  "summary": "Self-hosted, Git-native feature flag platform: flag changes are stored as Git commits and synced with your Git provider, with a UI, REST and gRPC APIs and OpenFeature support.",
+  "verified": "2026-12-03",
+  "license": {
+    "value": "Fair Core License 1.0 (FCL-1.0-MIT), a Fair Source license: source-available, each version becomes MIT after 2 years; SDKs and client libraries are MIT",
+    "source": [
+      "https://docs.flipt.io/v2/licensing",
+      "https://github.com/flipt-io/flipt/blob/v2/LICENSE"
+    ]
+  },
+  "hosting": {
+    "value": [
+      "Self-hosted only (Docker, binary, Homebrew, Kubernetes/Helm); Flipt Cloud shut down on 29 August 2025"
+    ],
+    "source": [
+      "https://docs.flipt.io/v2/installation",
+      "https://blog.flipt.io/sunsetting-flipt-cloud"
+    ]
+  },
+  "freeOption": {
+    "value": "Free edition, self-hosted: unlimited feature flags, OIDC and token authentication, community support.",
+    "source": [
+      "https://www.flipt.io/",
+      "https://docs.flipt.io/v2/licensing"
+    ]
+  },
+  "paidFrom": {
+    "value": "Pro: $200 per month or $2,000 per year for up to 10 instances (every replica in every environment counts), 14-day free trial; adds merge proposals from the UI, commit signing, secrets management, air-gapped support and incoming webhooks. Enterprise: custom pricing, needed for customer-deployed or embedded use.",
+    "source": [
+      "https://www.flipt.io/",
+      "https://docs.flipt.io/v2/pro"
+    ]
+  },
+  "priceSummary": "$200 per month or $2,000 per year (Pro, up to 10 instances)",
+  "openFeature": {
+    "value": "Vendor-supported providers for Go, Java, Node.js, JavaScript Web and Rust, a community Python provider, and a vendor-supported OFREP API.",
+    "source": "https://openfeature.dev/ecosystem"
+  },
+  "evaluation": {
+    "value": "Client SDKs evaluate flags locally with the Flipt engine (WASM; the Go client runs it with Wazero, no cgo), fetching flag state from Flipt by polling every 120 seconds by default or by streaming.",
+    "source": [
+      "https://github.com/flipt-io/flipt-client-sdks/tree/main/flipt-client-go",
+      "https://docs.flipt.io/v2/integration/client"
+    ]
+  },
+  "company": null,
+  "sdks": {
+    "server": [
+      "C#",
+      "Go",
+      "Java",
+      "Node.js / TypeScript",
+      "PHP",
+      "Python",
+      "Rust"
+    ],
+    "client": [
+      "Android",
+      "C#",
+      "Dart (Flutter)",
+      "Go",
+      "Java",
+      "JavaScript",
+      "Python",
+      "React",
+      "Ruby",
+      "Swift"
+    ],
+    "source": "https://docs.flipt.io/v2/integration/overview"
+  },
+  "features": {
+    "sso": {
+      "value": "OIDC and token authentication in the free edition; enterprise authentication providers announced for Pro",
+      "source": "https://docs.flipt.io/v2/licensing"
+    },
+    "approvals": {
+      "value": "Pro: merge proposals reviewed in your Git provider, plus commit signing",
+      "source": "https://docs.flipt.io/v2/licensing"
+    },
+    "auditLog": {
+      "value": "Not in v2: the v2 configuration docs have no audit log section (it was a v1 feature)",
+      "source": "https://docs.flipt.io/v2/configuration/overview"
+    },
+    "experiments": {
+      "value": "No A/B testing or experiment analysis; evaluation metrics (server-side evaluations) go to your own Prometheus or ClickHouse",
+      "source": "https://docs.flipt.io/v2/configuration/analytics"
+    }
+  },
+  "github": {
+    "stars": 4957,
+    "forks": 324,
+    "openIssues": 47,
+    "lastCommit": "2026-12-02T19:10:22Z",
+    "primaryLanguage": "Go",
+    "contributors": 104,
+    "latestRelease": {
+      "tag": "v2.14.2",
+      "date": "2026-11-18T19:24:38Z"
+    }
+  },
+  "npm": {
+    "package": "@flipt-io/flipt-client-js",
+    "weeklyDownloads": 105341
+  }
+}

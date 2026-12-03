@@ -1,0 +1,98 @@
+{
+  "slug": "flagsmith",
+  "name": "Flagsmith",
+  "profile": "https://feature-flag.com/tools/flagsmith/",
+  "website": "https://www.flagsmith.com",
+  "repo": "https://github.com/Flagsmith/flagsmith",
+  "summary": "Open-source feature flag and remote config service for web, mobile and server-side apps, available as cloud, private cloud or self-hosted.",
+  "verified": "2026-12-03",
+  "license": {
+    "value": "BSD-3-Clause",
+    "source": "https://github.com/Flagsmith/flagsmith/blob/main/LICENSE"
+  },
+  "hosting": {
+    "value": [
+      "Cloud",
+      "Private cloud",
+      "Self-hosted"
+    ],
+    "source": "https://www.flagsmith.com/pricing"
+  },
+  "freeOption": {
+    "value": "Free cloud plan: up to 50,000 requests per month, 1 team member, 1 project, unlimited flags, environments and segments.",
+    "source": "https://www.flagsmith.com/pricing"
+  },
+  "paidFrom": {
+    "value": "$40 per month billed yearly, or $45 monthly (Start-Up: 1M requests per month, 3 team members).",
+    "source": "https://www.flagsmith.com/pricing"
+  },
+  "priceSummary": "Free cloud plan (50,000 requests a month); Start-Up $40 per month billed yearly",
+  "openFeature": {
+    "value": "Vendor-supported providers for Go, Java, .NET, Python, Ruby, Rust, Node.js, JavaScript Web, Kotlin and Swift.",
+    "source": "https://openfeature.dev/ecosystem"
+  },
+  "evaluation": {
+    "value": "Server SDKs use remote evaluation by default: one API request per get-flags call (for the environment or an identity). Local evaluation, where the SDK downloads the environment and evaluates in process, is an opt-in mode that uses only the traits passed at runtime.",
+    "source": "https://docs.flagsmith.com/clients/server-side"
+  },
+  "company": null,
+  "sdks": {
+    "server": [
+      ".NET",
+      "Elixir",
+      "Go",
+      "Java",
+      "Node.js",
+      "PHP",
+      "Python",
+      "Ruby",
+      "Rust"
+    ],
+    "client": [
+      "Angular",
+      "Flutter",
+      "JavaScript",
+      "Kotlin/Android",
+      "React Native",
+      "Swift/iOS"
+    ],
+    "source": "https://docs.flagsmith.com/clients/server-side"
+  },
+  "features": {
+    "sso": {
+      "value": "Scale-Up and above (SAML/SSO); LDAP and SCIM on Enterprise",
+      "source": "https://www.flagsmith.com/pricing"
+    },
+    "auditLog": {
+      "value": "Scale-Up and above",
+      "source": "https://www.flagsmith.com/pricing"
+    },
+    "approvals": {
+      "value": "Scale-Up and above (change requests)",
+      "source": "https://www.flagsmith.com/pricing"
+    },
+    "experiments": {
+      "value": "A/B and multivariate testing are listed from the Start-Up plan (the Free plan lists up to 100,000 users in experiments); built-in experiment analysis is listed on Scale-Up and Enterprise with a bring-your-own warehouse, and the docs still call it beta",
+      "source": [
+        "https://www.flagsmith.com/pricing",
+        "https://docs.flagsmith.com/experimentation/analyse-an-experiment"
+      ]
+    }
+  },
+  "github": {
+    "stars": 10611,
+    "forks": 711,
+    "openIssues": 364,
+    "lastCommit": "2026-12-02T20:56:01Z",
+    "primaryLanguage": "Python",
+    "contributors": 165,
+    "latestRelease": {
+      "tag": "v2.296.0",
+      "date": "2026-12-01T15:26:14Z"
+    }
+  },
+  "npm": {
+    "package": "@flagsmith/nodejs",
+    "weeklyDownloads": 35471
+  }
+}

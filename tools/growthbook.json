@@ -1,0 +1,105 @@
+{
+  "slug": "growthbook",
+  "name": "GrowthBook",
+  "profile": "https://feature-flag.com/tools/growthbook/",
+  "website": "https://www.growthbook.io",
+  "repo": "https://github.com/growthbook/growthbook",
+  "summary": "Feature flagging and experimentation platform that can use your own data warehouse, available in the cloud or self-hosted.",
+  "verified": "2026-12-03",
+  "license": {
+    "value": "MIT core; enterprise directories under the GrowthBook Enterprise License",
+    "source": "https://github.com/growthbook/growthbook/blob/main/LICENSE"
+  },
+  "hosting": {
+    "value": [
+      "Cloud",
+      "Self-hosted"
+    ],
+    "source": "https://www.growthbook.io/pricing"
+  },
+  "freeOption": {
+    "value": "Cloud Starter: up to 3 users, 1 project, unlimited flags, experiments and traffic. Open-source self-hosted: free, 1 project.",
+    "source": "https://www.growthbook.io/pricing"
+  },
+  "paidFrom": {
+    "value": "$40 per seat per month (Pro: up to 30 users, 3 projects).",
+    "source": "https://www.growthbook.io/pricing"
+  },
+  "priceSummary": "Free (cloud Starter up to 3 users, or self-hosted); Pro $40 per seat per month",
+  "openFeature": {
+    "value": "Vendor-supported providers for JavaScript Web, Node.js, Python, Java, Go and .NET.",
+    "source": "https://openfeature.dev/ecosystem"
+  },
+  "evaluation": {
+    "value": "SDKs download the feature definitions, cache them and evaluate wherever they run: on the server, at the edge or in the browser, where rules are visible to users. Remote evaluation hides them but needs Pro or Enterprise, and on Cloud a self-hosted Proxy, edge worker or backend. The docs describe streaming updates over server-sent events from GrowthBook Cloud or a GrowthBook Proxy.",
+    "source": [
+      "https://docs.growthbook.io/lib",
+      "https://docs.growthbook.io/lib/js",
+      "https://www.growthbook.io/pricing"
+    ]
+  },
+  "company": null,
+  "sdks": {
+    "server": [
+      "C#",
+      "Elixir",
+      "Go",
+      "Java",
+      "Node.js",
+      "PHP",
+      "Python",
+      "Ruby",
+      "Rust",
+      "Vercel (Flags SDK with Edge Config)"
+    ],
+    "client": [
+      "Flutter",
+      "JavaScript",
+      "Kotlin",
+      "React",
+      "React Native",
+      "Swift",
+      "Vue"
+    ],
+    "edge": [
+      "Cloudflare Workers",
+      "Fastly Compute",
+      "Lambda@Edge"
+    ],
+    "source": "https://docs.growthbook.io/lib"
+  },
+  "features": {
+    "sso": {
+      "value": "Google sign-in on Starter and Pro; custom OIDC and SCIM on Enterprise",
+      "source": "https://www.growthbook.io/pricing"
+    },
+    "auditLog": {
+      "value": "Exportable audit logs on Enterprise",
+      "source": "https://www.growthbook.io/pricing"
+    },
+    "approvals": {
+      "value": "Enterprise",
+      "source": "https://www.growthbook.io/pricing"
+    },
+    "experiments": {
+      "value": "All plans (unlimited), with Bayesian and frequentist analysis; CUPED, sequential testing, bandits and sticky bucketing need Pro or Enterprise (not the free Starter or open-source editions)",
+      "source": "https://www.growthbook.io/pricing"
+    }
+  },
+  "github": {
+    "stars": 8680,
+    "forks": 928,
+    "openIssues": 975,
+    "lastCommit": "2026-12-03T01:43:23Z",
+    "primaryLanguage": "TypeScript",
+    "contributors": 165,
+    "latestRelease": {
+      "tag": "v5.2.1",
+      "date": "2026-11-16T20:32:02Z"
+    }
+  },
+  "npm": {
+    "package": "@growthbook/growthbook",
+    "weeklyDownloads": 1526060
+  }
+}

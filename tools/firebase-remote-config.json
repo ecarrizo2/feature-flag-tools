@@ -1,0 +1,94 @@
+{
+  "slug": "firebase-remote-config",
+  "name": "Firebase Remote Config",
+  "profile": "https://feature-flag.com/tools/firebase-remote-config/",
+  "website": "https://firebase.google.com/docs/remote-config",
+  "repo": null,
+  "summary": "Google's Firebase service for changing app and server behavior without an update: client SDKs cache a template and evaluate conditions on the device, with rollouts and A/B tests read through Google Analytics.",
+  "verified": "2026-11-15",
+  "license": null,
+  "hosting": {
+    "value": [
+      "Google-managed service (Firebase)"
+    ],
+    "source": "https://firebase.google.com/docs/remote-config"
+  },
+  "freeOption": {
+    "value": "Spark (free) plan: up to 100,000 fetch requests per day per project; A/B Testing, Rollouts and Personalization included. Limits include 3,000 parameters, 2,000 conditions per project and 300 lifetime stored versions per template type.",
+    "source": [
+      "https://firebase.google.com/pricing",
+      "https://firebase.google.com/docs/remote-config/parameters"
+    ]
+  },
+  "paidFrom": {
+    "value": "Blaze (pay as you go), effective 1 September 2026: no cost up to 100,000 fetch requests per day per project, then $0.000006 per request from 100,001 to 10 million a day and $0.000001 per request above 10 million. Projects already on Blaze before 1 September 2026 start standard billing on 1 February 2027.",
+    "source": [
+      "https://firebase.google.com/pricing",
+      "https://firebase.google.com/docs/remote-config/pricing"
+    ]
+  },
+  "priceSummary": "100,000 fetches per day free; on Blaze $0.000006 per fetch up to 10M a day, $0.000001 above (from 1 September 2026)",
+  "openFeature": {
+    "value": "Only a third-party Swift client provider is listed; no Google-maintained provider.",
+    "source": "https://openfeature.dev/ecosystem"
+  },
+  "evaluation": {
+    "value": "Client templates are fetched and cached on the device and activated by app code; conditions are evaluated on the device. The default and recommended production fetch interval is 12 hours, and fetching too often hits a FETCH_THROTTLE error, so a kill switch can be stale for hours unless you use real-time updates, which push an invalidation while the app is in the foreground. Server templates are evaluated per request in server memory (Admin SDK, Preview, no SLA).",
+    "source": [
+      "https://firebase.google.com/docs/remote-config/parameters",
+      "https://firebase.google.com/docs/remote-config/web/get-started",
+      "https://firebase.google.com/docs/remote-config/ios/real-time",
+      "https://firebase.google.com/docs/remote-config/server"
+    ]
+  },
+  "company": {
+    "value": "Google (Firebase)",
+    "source": "https://firebase.google.com/docs/remote-config"
+  },
+  "sdks": {
+    "server": [
+      "Go (Admin SDK, preview)",
+      "Java (Admin SDK, preview)",
+      "Node.js (Admin SDK, preview)",
+      "Python (Admin SDK, preview)",
+      "REST backend API"
+    ],
+    "client": [
+      "Android",
+      "C++",
+      "Flutter",
+      "iOS and Apple platforms",
+      "Unity",
+      "Web"
+    ],
+    "source": "https://firebase.google.com/docs/remote-config"
+  },
+  "features": {
+    "auditLog": {
+      "value": "Template version history records who changed what and from where; rollback creates a new version (300 versions kept)",
+      "source": "https://firebase.google.com/docs/remote-config/templates"
+    },
+    "experiments": {
+      "value": "Firebase A/B Testing and Rollouts (staged percentages, control group, rollback); goals and results come from Google Analytics, which is also required for audience and user-property targeting. Up to 24 running experiments and rollouts combined (300 total).",
+      "source": [
+        "https://firebase.google.com/docs/ab-testing",
+        "https://firebase.google.com/docs/remote-config/rollouts",
+        "https://firebase.google.com/docs/ab-testing/abtest-config",
+        "https://firebase.google.com/docs/remote-config/web/get-started"
+      ]
+    },
+    "sso": {
+      "value": "Google sign-in with two IAM roles: Remote Config Admin and Remote Config Viewer",
+      "source": "https://firebase.google.com/docs/projects/iam/roles-predefined-product"
+    },
+    "approvals": {
+      "value": "No approval or change-review workflow found in the docs",
+      "source": "https://firebase.google.com/docs/remote-config/templates"
+    }
+  },
+  "github": null,
+  "npm": {
+    "package": "firebase",
+    "weeklyDownloads": 14958210
+  }
+}

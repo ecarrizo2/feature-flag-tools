@@ -1,0 +1,103 @@
+{
+  "slug": "launchdarkly",
+  "name": "LaunchDarkly",
+  "profile": "https://feature-flag.com/tools/launchdarkly/",
+  "website": "https://launchdarkly.com",
+  "repo": null,
+  "summary": "Hosted feature management platform covering feature flags, experimentation and observability, with SDKs for server, client, mobile and edge environments.",
+  "verified": "2026-11-15",
+  "license": null,
+  "hosting": {
+    "value": [
+      "Cloud (SaaS)",
+      "EU instance in Frankfurt (Enterprise plans)",
+      "US federal instance (FedRAMP)"
+    ],
+    "source": [
+      "https://launchdarkly.com/docs/home/infrastructure/eu",
+      "https://launchdarkly.com/docs/home/infrastructure/federal"
+    ]
+  },
+  "freeOption": {
+    "value": "Developer plan, free with no credit card: 5 service connections, 1,000 client-side MAU, 5,000 AI runs (ingestion stops at the cap), 1 project, 3 environments.",
+    "source": "https://launchdarkly.com/pricing/"
+  },
+  "paidFrom": {
+    "value": "Foundation, pay as you go. A service connection is one server-side SDK connected to one environment, averaged over the month. 5 free, then $10 each billed yearly ($12 monthly); 1,000 client-side MAU free, then $8.33 per 1,000 yearly ($10 monthly); AI runs $5 per 1,000 after 5,000. Example from the pricing page: 10 connections and 2,000 MAU cost $58.33 a month billed yearly, $70 monthly. No per-seat pricing; Enterprise is custom-priced.",
+    "source": "https://launchdarkly.com/pricing/"
+  },
+  "priceSummary": "$10 per service connection after 5 free, plus $8.33 per 1,000 client-side MAU after 1,000 (billed yearly)",
+  "openFeature": {
+    "value": "Vendor-supported providers for Node.js, Java, .NET, PHP, Python and Ruby; community providers for Go and JavaScript Web.",
+    "source": "https://openfeature.dev/ecosystem"
+  },
+  "evaluation": {
+    "value": "Server-side SDKs receive the full ruleset over a persistent streaming connection, cache it and evaluate locally. Client-side and mobile SDKs receive only flag results for the current context, so rules stay on LaunchDarkly's servers. Edge SDKs and a Relay Proxy are also available.",
+    "source": [
+      "https://launchdarkly.com/docs/sdk/concepts/client-side-server-side",
+      "https://launchdarkly.com/docs/sdk/relay-proxy"
+    ]
+  },
+  "company": null,
+  "sdks": {
+    "server": [
+      ".NET",
+      "Apex",
+      "C++",
+      "Erlang",
+      "Go",
+      "Haskell",
+      "Java",
+      "Lua",
+      "Node.js",
+      "PHP",
+      "Python",
+      "Ruby",
+      "Rust"
+    ],
+    "client": [
+      ".NET",
+      "Android",
+      "C++",
+      "Electron",
+      "Flutter",
+      "iOS",
+      "JavaScript",
+      "Node.js (client-side)",
+      "React",
+      "React Native",
+      "Roku",
+      "Vue"
+    ],
+    "edge": [
+      "Akamai",
+      "Cloudflare",
+      "Fastly",
+      "Vercel"
+    ],
+    "source": "https://launchdarkly.com/docs/sdk"
+  },
+  "features": {
+    "sso": {
+      "value": "Enterprise; 2FA on Developer and Foundation",
+      "source": "https://launchdarkly.com/pricing/"
+    },
+    "auditLog": {
+      "value": "Flag history on all plans; the audit log is Enterprise",
+      "source": "https://launchdarkly.com/pricing/"
+    },
+    "approvals": {
+      "value": "The Foundation plan card lists approval requests with 1 to 5 reviewers, while the feature grid lists flag-level workflows and approvals as Enterprise; mandatory approvals need Enterprise",
+      "source": "https://launchdarkly.com/pricing/"
+    },
+    "experiments": {
+      "value": "All plans, free included: Bayesian and frequentist analysis, CUPED, sequential testing, holdouts, multi-armed bandits and warehouse-native integration; experiment approvals on Enterprise",
+      "source": "https://launchdarkly.com/pricing/"
+    }
+  },
+  "github": null,
+  "npm": {
+    "package": "@launchdarkly/node-server-sdk",
+    "weeklyDownloads": 3775785
+  }
+}

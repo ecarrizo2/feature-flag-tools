@@ -1,0 +1,103 @@
+{
+  "slug": "split",
+  "name": "Split (Harness FME)",
+  "profile": "https://feature-flag.com/tools/split/",
+  "website": "https://www.harness.io/products/feature-management-experimentation",
+  "repo": null,
+  "summary": "Split, now Harness Feature Management & Experimentation (FME): feature flags with local evaluation and streaming updates, plus a statistics engine for experiments, sold as a Harness Enterprise module.",
+  "verified": "2026-12-03",
+  "license": null,
+  "hosting": {
+    "value": [
+      "Cloud (SaaS)",
+      "Optional self-hosted Split Proxy, Split Synchronizer, Split Evaluator and Harness Proxy components"
+    ],
+    "source": "https://developer.harness.io/feature-management-experimentation/new-to-fme/sdks-and-customer-deployed-components"
+  },
+  "freeOption": {
+    "value": "Free Developer edition after a 30-day trial: one workspace, 2 environments, 2 treatments per flag, segments up to 10,000 keys, no SSO and no approvals.",
+    "source": "https://developer.harness.io/feature-management-experimentation/management-and-administration/admin-best-practices/free-edition"
+  },
+  "paidFrom": {
+    "value": "No dollar price is published. Harness now prices in Harness Subscription Units (HSU): Free $0 for up to 25 users with 1,000 units a month; Enterprise custom units. FME's Feature Flags meter is from 1 unit per 1,000 flag requests (server-side SDK requests count 10x), Tracked Events from 1 unit per 5,000, and 250 units per warehouse-native experiment; the price of a unit isn't shown. Harness's FME docs still describe billing by monthly tracked keys (MTKs) plus user seats, moving to active users.",
+    "source": [
+      "https://www.harness.io/pricing",
+      "https://www.harness.io/pricing/rate-card-enterprise",
+      "https://developer.harness.io/feature-management-experimentation/management-and-administration/account-usage"
+    ]
+  },
+  "priceSummary": "Harness Free plan (1,000 units a month, up to 25 users); paid usage in Harness units per flag request, no public dollar price",
+  "openFeature": {
+    "value": "Vendor-supported Split providers for Node.js, JavaScript Web, Go, Java, .NET, Swift and Kotlin on openfeature.dev, plus a community PHP provider; Harness docs also list Python, Dart, Angular, React, iOS and Android providers.",
+    "source": [
+      "https://openfeature.dev/ecosystem",
+      "https://developer.harness.io/feature-management-experimentation/new-to-fme/sdks-and-customer-deployed-components/openfeature-providers"
+    ]
+  },
+  "evaluation": {
+    "value": "Standard SDKs download the flag rules and evaluate locally, with changes pushed via server-sent events (or polling). Thin SDKs (JavaScript, iOS, Android, plus the PHP and Elixir thin clients) delegate evaluation to the Remote Evaluator in FME cloud. Split Synchronizer keeps a shared Redis cache for languages without a native one; Split Evaluator serves evaluations over REST.",
+    "source": [
+      "https://developer.harness.io/feature-management-experimentation/new-to-fme/sdks-and-customer-deployed-components",
+      "https://developer.harness.io/feature-management-experimentation/new-to-fme/sdks-and-customer-deployed-components/client-side-sdks/evaluation-modes"
+    ]
+  },
+  "company": {
+    "value": "Split Software was acquired by Harness (announced 29 May 2024, completed 11 June 2024) and is sold as Harness FME. Harness's separate legacy Feature Flags product (now called Feature Flags Classic in its docs) is deprecated: free customers must move to FME by 31 December 2026, paid customers by 30 April 2027 unless they secure an exception.",
+    "source": [
+      "https://www.harness.io/press-and-news/harness-to-aquire-split",
+      "https://www.harness.io/press-and-news/harness-completes-acquisition-of-split-software",
+      "https://developer.harness.io/feature-flags-classic/new-to-feature-flags-classic/migrate-to-fme"
+    ]
+  },
+  "sdks": {
+    "server": [
+      ".NET",
+      "Elixir",
+      "Go",
+      "Java",
+      "Node.js",
+      "PHP",
+      "PHP thin client",
+      "Python",
+      "Ruby"
+    ],
+    "client": [
+      "Android",
+      "Angular utilities",
+      "Browser / JavaScript",
+      "Dart / Flutter",
+      "iOS",
+      "React",
+      "React Native",
+      "Redux",
+      "Thin SDKs (JavaScript, iOS, Android)"
+    ],
+    "source": "https://developer.harness.io/feature-management-experimentation/new-to-fme/sdks-and-customer-deployed-components/client-side-sdks"
+  },
+  "features": {
+    "auditLog": {
+      "value": "Audit trails of who changed what, when and why (plan not stated)",
+      "source": "https://www.harness.io/products/feature-management-experimentation"
+    },
+    "approvals": {
+      "value": "RBAC, policies and approval flows on paid editions; the free Developer edition has no approvals",
+      "source": [
+        "https://www.harness.io/products/feature-management-experimentation",
+        "https://developer.harness.io/feature-management-experimentation/management-and-administration/admin-best-practices/free-edition"
+      ]
+    },
+    "experiments": {
+      "value": "Built-in statistics engine with sequential testing and guardrail metrics",
+      "source": "https://www.harness.io/products/feature-management-experimentation"
+    },
+    "sso": {
+      "value": "Paid editions only; the free Developer edition has no SSO",
+      "source": "https://developer.harness.io/feature-management-experimentation/management-and-administration/admin-best-practices/free-edition"
+    }
+  },
+  "github": null,
+  "npm": {
+    "package": "@splitsoftware/splitio",
+    "weeklyDownloads": 532911
+  }
+}

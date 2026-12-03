@@ -1,0 +1,102 @@
+{
+  "slug": "go-feature-flag",
+  "name": "GO Feature Flag",
+  "profile": "https://feature-flag.com/tools/go-feature-flag/",
+  "website": "https://gofeatureflag.org",
+  "repo": "https://github.com/thomaspoignant/go-feature-flag",
+  "summary": "Free, MIT-licensed, GitOps-style feature flag system built on OpenFeature: flags are configuration files, served by a self-run relay proxy or an embedded Go module, with no admin dashboard.",
+  "verified": "2026-12-03",
+  "license": {
+    "value": "MIT",
+    "source": [
+      "https://gofeatureflag.org/",
+      "https://github.com/thomaspoignant/go-feature-flag/blob/main/LICENSE"
+    ]
+  },
+  "hosting": {
+    "value": [
+      "Self-hosted only: run the stateless relay proxy, or embed the Go module and skip the proxy"
+    ],
+    "source": "https://gofeatureflag.org/docs/relay-proxy"
+  },
+  "freeOption": {
+    "value": "Everything is free and open source; flags are stored in a configuration file read from HTTP, file system, Kubernetes ConfigMap, S3, MinIO, Google Cloud Storage, Azure Blob, GitHub, GitLab, Bitbucket, MongoDB, Redis or PostgreSQL.",
+    "source": [
+      "https://gofeatureflag.org/pricing",
+      "https://gofeatureflag.org/docs/integrations/store-flags-configuration"
+    ]
+  },
+  "paidFrom": {
+    "value": "No paid product. Enterprise support (premium support, SLA on CVE fixes) is available on request; no price is published.",
+    "source": "https://gofeatureflag.org/pricing"
+  },
+  "priceSummary": "Free (MIT); enterprise support on request, no published price",
+  "openFeature": {
+    "value": "Built on OpenFeature: vendor-supported providers for Go, Java, .NET, Python, PHP, Ruby, Rust, NestJS, Node.js, JavaScript Web, React, Angular, Kotlin and Swift, plus an OFREP API.",
+    "source": "https://openfeature.dev/ecosystem"
+  },
+  "evaluation": {
+    "value": "Server providers fetch the configuration from the relay proxy and evaluate in-process (remote mode also exists); client providers ask the relay proxy to evaluate all flags for the current user, cache them and receive changes over a websocket.",
+    "source": [
+      "https://gofeatureflag.org/docs/concepts/flag-evaluation",
+      "https://gofeatureflag.org/docs/sdk/client_providers/openfeature_javascript"
+    ]
+  },
+  "company": null,
+  "sdks": {
+    "server": [
+      ".NET",
+      "Go",
+      "Java",
+      "Kotlin",
+      "NestJS",
+      "Node.js",
+      "PHP",
+      "Python",
+      "Ruby",
+      "Rust"
+    ],
+    "client": [
+      "Angular",
+      "JavaScript / TypeScript",
+      "Kotlin (Android)",
+      "React",
+      "Swift"
+    ],
+    "source": "https://gofeatureflag.org/docs/sdk"
+  },
+  "features": {
+    "sso": {
+      "value": "None documented; there is no admin console to sign in to (the Flag Editor only generates YAML, JSON or TOML to copy)",
+      "source": "https://gofeatureflag.org/editor"
+    },
+    "auditLog": {
+      "value": "No audit log; Git history plays that role, and notifiers post flag changes to Slack, Discord, Microsoft Teams or a webhook",
+      "source": "https://gofeatureflag.org/docs/integrations/notify-flags-changes"
+    },
+    "approvals": {
+      "value": "None built in; reviews happen as pull requests on the configuration file",
+      "source": "https://gofeatureflag.org/docs/integrations/store-flags-configuration"
+    },
+    "experiments": {
+      "value": "A/B testing, percentage, progressive and scheduled rollouts; evaluation data can be exported to Kafka, BigQuery, S3, OpenTelemetry or a webhook for your own analysis",
+      "source": "https://gofeatureflag.org/docs"
+    }
+  },
+  "github": {
+    "stars": 2154,
+    "forks": 236,
+    "openIssues": 39,
+    "lastCommit": "2026-12-02T17:57:07Z",
+    "primaryLanguage": "Go",
+    "contributors": 109,
+    "latestRelease": {
+      "tag": "v1.59.1",
+      "date": "2026-11-18T12:50:52Z"
+    }
+  },
+  "npm": {
+    "package": "@openfeature/go-feature-flag-provider",
+    "weeklyDownloads": 42811
+  }
+}

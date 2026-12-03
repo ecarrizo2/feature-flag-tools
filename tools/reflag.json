@@ -1,0 +1,100 @@
+{
+  "slug": "reflag",
+  "name": "Reflag (formerly Bucket)",
+  "profile": "https://feature-flag.com/tools/reflag/",
+  "website": "https://reflag.com/",
+  "repo": "https://github.com/reflagcom/javascript",
+  "summary": "Hosted, TypeScript-first feature flag platform (renamed from Bucket in September 2025) priced by monthly tracked users, with local evaluation in its Node SDK, self-cleaning flags on Pro and Linear, Slack and MCP integrations.",
+  "verified": "2026-12-03",
+  "license": {
+    "value": "Hosted service is closed source; the JavaScript SDKs are MIT-licensed",
+    "source": "https://github.com/reflagcom/javascript"
+  },
+  "hosting": {
+    "value": [
+      "Cloud (SaaS); EU-only data residency on request, on every plan"
+    ],
+    "source": "https://reflag.com/pricing"
+  },
+  "freeOption": {
+    "value": "Starter: $0 per month, 1,000 monthly tracked users, 3 environments, unlimited seats, 30-day data retention; the API is limited to read operations and flag creation.",
+    "source": "https://reflag.com/pricing"
+  },
+  "paidFrom": {
+    "value": "Pro: $125 per month billed monthly or $100 per month billed annually, 10,000 MTUs, unlimited environments, 6-month retention, self-cleaning flags, enforced Google SSO; extra bundles of 25,000 MTUs cost $150 per month billed monthly or $120 billed annually. Enterprise: custom. An MTU is a unique end user who sent at least one event in the month. SOC 2 and ISO 27001 are listed as pending.",
+    "source": "https://reflag.com/pricing"
+  },
+  "priceSummary": "Free to 1,000 MTUs; Pro $125 per month ($100 billed annually) for 10,000 MTUs",
+  "openFeature": {
+    "value": "Vendor-supported providers for Node.js and JavaScript Web.",
+    "source": "https://openfeature.dev/ecosystem"
+  },
+  "evaluation": {
+    "value": "The Node SDK evaluates locally: after initialize, getFlags() does not contact Reflag's servers, with changes pushed over server-sent events by default. The EdgeClient for Cloudflare Workers syncs in-request. The browser SDK fetches flags already evaluated by Reflag, with caching options.",
+    "source": [
+      "https://docs.reflag.com/supported-languages/node-sdk",
+      "https://docs.reflag.com/supported-languages/browser-sdk"
+    ]
+  },
+  "company": {
+    "value": "Bucket was renamed Reflag (announced 4 September 2025); bucket.co redirects to reflag.com",
+    "source": [
+      "https://reflag.com/blog/bucket-reflag",
+      "https://docs.reflag.com/supported-languages/node-sdk"
+    ]
+  },
+  "sdks": {
+    "server": [
+      "Next.js",
+      "Node.js",
+      ".NET",
+      "Python",
+      "Ruby on Rails (community)",
+      "Other languages via the Runtime API"
+    ],
+    "client": [
+      "Browser",
+      "React",
+      "React Native",
+      "Vue"
+    ],
+    "edge": [
+      "Cloudflare Workers (Node SDK EdgeClient)"
+    ],
+    "source": "https://docs.reflag.com/supported-languages/overview"
+  },
+  "features": {
+    "sso": {
+      "value": "Google sign-in on all plans; enforced Google SSO on Pro and Enterprise; SAML on Enterprise only",
+      "source": "https://reflag.com/pricing"
+    },
+    "auditLog": {
+      "value": "Event log and flag history on all plans",
+      "source": "https://reflag.com/pricing"
+    },
+    "approvals": {
+      "value": "No approval workflow found on the pricing page or in the docs",
+      "source": "https://reflag.com/pricing"
+    },
+    "experiments": {
+      "value": "No A/B testing or experimentation; gradual rollouts, release stages and adoption metrics instead",
+      "source": "https://reflag.com/pricing"
+    }
+  },
+  "github": {
+    "stars": 26,
+    "forks": 13,
+    "openIssues": 16,
+    "lastCommit": "2026-12-03T01:20:06Z",
+    "primaryLanguage": "TypeScript",
+    "contributors": 14,
+    "latestRelease": {
+      "tag": "@reflag/node-sdk@2.0.1",
+      "date": "2026-12-02T21:26:08Z"
+    }
+  },
+  "npm": {
+    "package": "@reflag/node-sdk",
+    "weeklyDownloads": 47643
+  }
+}

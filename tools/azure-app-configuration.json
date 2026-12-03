@@ -1,0 +1,95 @@
+{
+  "slug": "azure-app-configuration",
+  "name": "Azure App Configuration",
+  "profile": "https://feature-flag.com/tools/azure-app-configuration/",
+  "website": "https://learn.microsoft.com/en-us/azure/azure-app-configuration/concept-feature-management",
+  "repo": "https://github.com/microsoft/FeatureManagement-Dotnet",
+  "summary": "Managed Azure configuration service whose feature manager stores flags with targeting, time windows, percentage rollouts and variants, evaluated in your app by Microsoft's open-source feature management libraries.",
+  "verified": "2026-11-15",
+  "license": {
+    "value": "Service is closed source; the feature management libraries are MIT-licensed",
+    "source": "https://github.com/microsoft/FeatureManagement-Dotnet/blob/main/LICENSE"
+  },
+  "hosting": {
+    "value": [
+      "Azure managed service (stores per region, optional replicas)"
+    ],
+    "source": "https://azure.microsoft.com/en-us/pricing/details/app-configuration/"
+  },
+  "freeOption": {
+    "value": "Free tier: 1,000 requests per day (then HTTP 429 until the next day), 10 MB storage, 7-day revision history, 3 stores per region per subscription, no Private Link.",
+    "source": "https://azure.microsoft.com/en-us/pricing/details/app-configuration/"
+  },
+  "paidFrom": {
+    "value": "Per store per day (East US list prices): Developer $0.12 (3,000 requests a day included, then $0.04 per 1,000; throttled at 6,000 per hour), Standard $1.20 (200,000 a day, then $0.06 per 10,000; throttled at 30,000 per hour), Premium $9.60 (1.6 million a day with the included replica, then $0.06 per 10,000; no hourly quota). Extra replicas: $1.20 per day on Standard, $4.80 on Premium. Requests over a throttle get HTTP 429.",
+    "source": [
+      "https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27App%20Configuration%27",
+      "https://azure.microsoft.com/en-us/pricing/details/app-configuration/"
+    ]
+  },
+  "priceSummary": "Free tier; Developer $0.12, Standard $1.20, Premium $9.60 per store per day (East US)",
+  "openFeature": {
+    "value": "A community Azure App Configuration provider for Node.js is listed; not labelled vendor-supported.",
+    "source": "https://openfeature.dev/ecosystem"
+  },
+  "evaluation": {
+    "value": "The App Configuration provider loads flags and caches them in the app; the Microsoft.FeatureManagement libraries evaluate them in process with targeting, time-window (including recurring) and custom filters. Refresh is request-driven with a 30-second default interval, so nothing refreshes while the app is idle; on failure the cached configuration is kept. In JavaScript you call refresh() yourself.",
+    "source": [
+      "https://learn.microsoft.com/en-us/azure/azure-app-configuration/enable-dynamic-configuration-aspnet-core",
+      "https://learn.microsoft.com/en-us/azure/azure-app-configuration/feature-management-overview",
+      "https://learn.microsoft.com/en-us/azure/azure-app-configuration/howto-variant-feature-flags"
+    ]
+  },
+  "company": null,
+  "sdks": {
+    "server": [
+      ".NET",
+      "Go (partial)",
+      "Java (Spring)",
+      "JavaScript / Node.js",
+      "Python"
+    ],
+    "client": [
+      "JavaScript (browser; same library as Node.js)"
+    ],
+    "source": "https://learn.microsoft.com/en-us/azure/azure-app-configuration/feature-management-overview"
+  },
+  "features": {
+    "sso": {
+      "value": "Microsoft Entra ID (AAD) authentication, managed identity and RBAC on all tiers; Private Link from Developer",
+      "source": "https://azure.microsoft.com/en-us/pricing/details/app-configuration/"
+    },
+    "experiments": {
+      "value": "Variant flags with allocation; analysis relies on Application Insights telemetry and the Metric Scorecard (preview). The earlier Split Experimentation integration is archived. Experimentation events are a $0 meter.",
+      "source": [
+        "https://learn.microsoft.com/en-us/azure/azure-app-configuration/howto-variant-feature-flags",
+        "https://learn.microsoft.com/en-us/azure/azure-app-configuration/howto-metric-scorecards",
+        "https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27App%20Configuration%27"
+      ]
+    },
+    "auditLog": {
+      "value": "Control-plane changes in the Azure activity log; flag changes appear in the AACAudit resource log only after you create a diagnostic setting",
+      "source": "https://learn.microsoft.com/en-us/azure/azure-app-configuration/monitor-app-configuration"
+    },
+    "approvals": {
+      "value": "No built-in change-approval workflow found in the docs",
+      "source": "https://learn.microsoft.com/en-us/azure/azure-app-configuration/monitor-app-configuration"
+    }
+  },
+  "github": {
+    "stars": 1184,
+    "forks": 129,
+    "openIssues": 47,
+    "lastCommit": "2026-11-30T20:53:58Z",
+    "primaryLanguage": "C#",
+    "contributors": 30,
+    "latestRelease": {
+      "tag": "4.8.0",
+      "date": "2026-09-24T05:38:29Z"
+    }
+  },
+  "npm": {
+    "package": "@microsoft/feature-management",
+    "weeklyDownloads": 40379
+  }
+}

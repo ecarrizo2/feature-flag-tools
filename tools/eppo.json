@@ -1,0 +1,92 @@
+{
+  "slug": "eppo",
+  "name": "Eppo (Datadog Experiments)",
+  "profile": "https://feature-flag.com/tools/eppo/",
+  "website": "https://www.geteppo.com/",
+  "repo": null,
+  "summary": "Feature flag and warehouse-native experimentation platform, acquired by Datadog in May 2025 and now branded Datadog Experiments, with SDKs that evaluate flags locally from a cached config.",
+  "verified": "2026-12-03",
+  "license": null,
+  "hosting": {
+    "value": [
+      "Cloud (SaaS), with experiment analysis run in your own Snowflake, Redshift, BigQuery or Databricks warehouse"
+    ],
+    "source": [
+      "https://docs.geteppo.com/",
+      "https://www.geteppo.com/"
+    ]
+  },
+  "freeOption": null,
+  "paidFrom": {
+    "value": "No Eppo-branded price (the pricing page is gone; the site offers \"Get a demo\"). Datadog's list price for Experiments: $450 per launched experiment per month billed annually ($575 on-demand), with 1 million flag configuration requests included per experiment, billable once it reaches 500 subjects and 3 days of data. Datadog Feature Flags: free below 1 million monthly flag configuration requests, then from $55 per million billed annually. Datadog doesn't say these prices apply to existing Eppo contracts.",
+    "source": [
+      "https://www.geteppo.com/get-access",
+      "https://www.datadoghq.com/pricing/?product=experiments",
+      "https://www.datadoghq.com/pricing/?product=feature-flags"
+    ]
+  },
+  "priceSummary": "No Eppo price page; Datadog lists Experiments from $450 per launched experiment per month, flags free under 1M config requests",
+  "openFeature": {
+    "value": "No Eppo provider is listed on openfeature.dev; Datadog providers are listed separately.",
+    "source": "https://openfeature.dev/ecosystem"
+  },
+  "evaluation": {
+    "value": "SDKs download and cache the flag configuration and evaluate locally with no additional network calls; most SDKs poll for updates. An alternative mode precomputes assignments in Eppo-run edge functions.",
+    "source": [
+      "https://docs.geteppo.com/sdks/",
+      "https://docs.geteppo.com/sdks/architecture/deployment-modes/"
+    ]
+  },
+  "company": {
+    "value": "Acquired by Datadog (announced 5 May 2025); the site now reads \"Eppo is now Datadog Experiments\". Datadog also sells its own Feature Flags and Experiments products with separate SDKs and OpenFeature providers.",
+    "source": [
+      "https://www.geteppo.com/",
+      "https://www.geteppo.com/blog/eppo-is-now-part-of-datadog",
+      "https://www.datadoghq.com/product/experiments/"
+    ]
+  },
+  "sdks": {
+    "server": [
+      ".NET",
+      "Elixir",
+      "Go",
+      "Java",
+      "Node.js",
+      "PHP",
+      "Python",
+      "Ruby",
+      "Rust"
+    ],
+    "client": [
+      "Android",
+      "Dart / Flutter",
+      "iOS",
+      "JavaScript",
+      "React Native"
+    ],
+    "source": "https://docs.geteppo.com/sdks/"
+  },
+  "features": {
+    "sso": {
+      "value": "Okta, Google Workspace, Azure AD, ADFS, LDAP, Ping Federate, SAML and OpenID Connect, plus SCIM (plan not stated)",
+      "source": "https://docs.geteppo.com/administration/authentication/"
+    },
+    "experiments": {
+      "value": "Core product: warehouse-native analysis with CUPED and sequential, fixed-sample and Bayesian methods",
+      "source": "https://www.geteppo.com/"
+    },
+    "auditLog": {
+      "value": "Per-flag history with restore",
+      "source": "https://docs.geteppo.com/feature-flagging/workflow/audit-log/"
+    },
+    "approvals": {
+      "value": "Optional approvals: when on, admins review non-admin changes to production",
+      "source": "https://docs.geteppo.com/feature-flagging/workflow/feature-flag-approvals/"
+    }
+  },
+  "github": null,
+  "npm": {
+    "package": "@eppo/node-server-sdk",
+    "weeklyDownloads": 52335
+  }
+}

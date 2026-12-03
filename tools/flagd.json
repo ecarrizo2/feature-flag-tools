@@ -1,0 +1,106 @@
+{
+  "slug": "flagd",
+  "name": "flagd",
+  "profile": "https://feature-flag.com/tools/flagd/",
+  "website": "https://flagd.dev/",
+  "repo": "https://github.com/open-feature/flagd",
+  "summary": "OpenFeature's open-source flag evaluation engine: reads flag definitions from files, HTTP, gRPC, cloud storage or Kubernetes, answers evaluations over HTTP or gRPC, and streams definitions to in-process providers; no UI, admin API or persistence.",
+  "verified": "2026-12-03",
+  "license": {
+    "value": "Apache-2.0",
+    "source": "https://github.com/open-feature/flagd"
+  },
+  "hosting": {
+    "value": [
+      "Self-hosted: binaries, Docker image ghcr.io/open-feature/flagd, systemd, or Kubernetes as a sidecar or central service (the OpenFeature Operator is suggested); the engine can also run inside your application process"
+    ],
+    "source": [
+      "https://flagd.dev/installation/",
+      "https://flagd.dev/"
+    ]
+  },
+  "freeOption": {
+    "value": "Everything is free and open source.",
+    "source": "https://github.com/open-feature/flagd"
+  },
+  "paidFrom": {
+    "value": "No paid product.",
+    "source": "https://github.com/open-feature/flagd"
+  },
+  "priceSummary": "Free (Apache-2.0)",
+  "openFeature": {
+    "value": "Built for OpenFeature: providers for Go, Java, Node.js, PHP, .NET, Python, Rust and Web, plus a vendor-supported flagd OFREP API listing.",
+    "source": [
+      "https://flagd.dev/providers/",
+      "https://openfeature.dev/ecosystem"
+    ]
+  },
+  "evaluation": {
+    "value": "RPC mode: apps call flagd over HTTP or gRPC. In-process mode: Go, Java, Node.js, .NET, Python and Rust providers receive flag definitions from flagd's gRPC sync stream (or another compliant sync source) and evaluate locally; Go, Java, Node.js, .NET, Python and Rust can also read a local file with no server (file or offline mode). PHP and Web providers are RPC-only. Sources (file, HTTP with ETag polling, gRPC, Kubernetes FeatureFlag resources, GCS, Azure Blob, S3) can be merged. An OFREP endpoint is experimental, and the experimental flagd-proxy fans Kubernetes changes out to flagd sidecars.",
+    "source": [
+      "https://flagd.dev/providers/",
+      "https://flagd.dev/concepts/syncs/",
+      "https://flagd.dev/reference/flagd-ofrep/",
+      "https://github.com/open-feature/flagd/blob/main/flagd-proxy/README.md",
+      "https://github.com/open-feature/go-sdk-contrib/tree/main/providers/flagd",
+      "https://github.com/open-feature/java-sdk-contrib/tree/main/providers/flagd",
+      "https://github.com/open-feature/python-sdk-contrib/tree/main/providers/openfeature-provider-flagd"
+    ]
+  },
+  "company": {
+    "value": "Maintained in the open-feature GitHub organization; OpenFeature is a CNCF incubating project",
+    "source": [
+      "https://github.com/open-feature/flagd",
+      "https://openfeature.dev/ecosystem"
+    ]
+  },
+  "sdks": {
+    "server": [
+      ".NET (in-process or RPC)",
+      "Go (in-process or RPC)",
+      "Java (in-process or RPC)",
+      "Node.js (in-process or RPC)",
+      "PHP (RPC)",
+      "Python (in-process or RPC)",
+      "Rust (in-process or RPC)"
+    ],
+    "client": [
+      "Web (RPC)"
+    ],
+    "source": "https://flagd.dev/providers/"
+  },
+  "features": {
+    "sso": {
+      "value": "None: no UI or admin API. flagd can authenticate to its sources (HTTP auth headers, OAuth, gRPC TLS), but the evaluation API only offers TLS and CORS, no API keys or roles",
+      "source": [
+        "https://flagd.dev/",
+        "https://flagd.dev/reference/sync-configuration/",
+        "https://flagd.dev/reference/flagd-cli/flagd_start/"
+      ]
+    },
+    "experiments": {
+      "value": "Deterministic percentage rollouts with the fractional operator; no experiment analysis",
+      "source": "https://flagd.dev/reference/flag-definitions/"
+    },
+    "auditLog": {
+      "value": "No audit log; flag history lives in whatever source you use (for example Git)",
+      "source": "https://flagd.dev/"
+    }
+  },
+  "github": {
+    "stars": 1034,
+    "forks": 151,
+    "openIssues": 153,
+    "lastCommit": "2026-12-02T19:43:40Z",
+    "primaryLanguage": "Go",
+    "contributors": 89,
+    "latestRelease": {
+      "tag": "flagd/v0.19.0",
+      "date": "2026-11-17T17:04:53Z"
+    }
+  },
+  "npm": {
+    "package": "@openfeature/flagd-provider",
+    "weeklyDownloads": 298361
+  }
+}

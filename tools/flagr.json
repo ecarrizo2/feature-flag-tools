@@ -1,0 +1,88 @@
+{
+  "slug": "flagr",
+  "name": "Flagr",
+  "profile": "https://feature-flag.com/tools/flagr/",
+  "website": "https://openflagr.github.io/flagr/",
+  "repo": "https://github.com/openflagr/flagr",
+  "summary": "Apache-2.0 Go service for feature flags, A/B tests and dynamic configuration, self-hosted with a web UI and a REST evaluation API; continued by openflagr from the original checkr/flagr.",
+  "verified": "2026-12-03",
+  "license": {
+    "value": "Apache-2.0",
+    "source": "https://github.com/openflagr/flagr"
+  },
+  "hosting": {
+    "value": [
+      "Self-hosted only (Docker image ghcr.io/openflagr/flagr)"
+    ],
+    "source": "https://github.com/openflagr/flagr"
+  },
+  "freeOption": {
+    "value": "Everything is free and open source; storage is SQLite by default, or MySQL or PostgreSQL, with read-only JSON file or JSON URL modes for evaluation-only instances.",
+    "source": "https://openflagr.github.io/flagr/flagr_env"
+  },
+  "paidFrom": {
+    "value": "No paid product or support plan is offered.",
+    "source": "https://github.com/openflagr/flagr"
+  },
+  "priceSummary": "Free (Apache-2.0); no paid tier",
+  "openFeature": {
+    "value": "No Flagr provider is listed.",
+    "source": "https://openfeature.dev/ecosystem"
+  },
+  "evaluation": {
+    "value": "Remote: apps call POST or GET /api/v1/evaluation (or the batch endpoint). The server answers from an in-memory evaluation cache, reloaded every 3 seconds by default, not from SQL on each request. No SDK-side local evaluation is described.",
+    "source": [
+      "https://openflagr.github.io/flagr/integration",
+      "https://openflagr.github.io/flagr/flagr_overview",
+      "https://openflagr.github.io/flagr/flagr_env"
+    ]
+  },
+  "company": {
+    "value": "Community project under the openflagr organisation, continuing development from the original checkr/flagr",
+    "source": "https://github.com/openflagr/flagr"
+  },
+  "sdks": {
+    "server": [
+      "Go (goflagr)",
+      "JavaScript (jsflagr)",
+      "Python (pyflagr)",
+      "Ruby (rbflagr)",
+      "Any language via the REST API"
+    ],
+    "client": [],
+    "source": "https://openflagr.github.io/flagr/integration"
+  },
+  "features": {
+    "sso": {
+      "value": "No SSO; basic auth can protect the UI and JWT (HS256, HS512, RS256) the API, together if needed; by default the evaluation endpoint stays open",
+      "source": "https://openflagr.github.io/flagr/flagr_env"
+    },
+    "auditLog": {
+      "value": "Flag snapshot history via the API; header or cookie identity stamps created_by and updated_by",
+      "source": [
+        "https://openflagr.github.io/flagr/flagr_overview",
+        "https://openflagr.github.io/flagr/flagr_env"
+      ]
+    },
+    "experiments": {
+      "value": "Variants, segments, constraints and percentage rollouts; evaluation data can be recorded to Kafka, Kinesis or Pub/Sub, or counted in Flagr's own database (datar recorder)",
+      "source": [
+        "https://openflagr.github.io/flagr/flagr_overview",
+        "https://openflagr.github.io/flagr/flagr_env"
+      ]
+    }
+  },
+  "github": {
+    "stars": 2617,
+    "forks": 210,
+    "openIssues": 2,
+    "lastCommit": "2026-11-14T12:24:23Z",
+    "primaryLanguage": "Go",
+    "contributors": 64,
+    "latestRelease": {
+      "tag": "1.2.6",
+      "date": "2026-11-13T20:51:56Z"
+    }
+  },
+  "npm": null
+}

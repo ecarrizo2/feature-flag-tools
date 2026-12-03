@@ -1,0 +1,102 @@
+{
+  "slug": "statsig",
+  "name": "Statsig",
+  "profile": "https://feature-flag.com/tools/statsig/",
+  "website": "https://www.statsig.com",
+  "repo": null,
+  "summary": "Feature flag, experimentation and product analytics platform, part of Amplitude since May 2026, with unlimited free flag checks, a stats engine on every plan and a warehouse-native option for Enterprise.",
+  "verified": "2026-11-15",
+  "license": null,
+  "hosting": {
+    "value": [
+      "Cloud (SaaS; EU hosting on Enterprise)",
+      "Warehouse Native on Snowflake, Databricks, BigQuery, Redshift, Athena or Fabric (Enterprise)",
+      "Self-hostable Forward Proxy in front of the SDKs (no self-hosted control plane)"
+    ],
+    "source": [
+      "https://www.statsig.com/pricing",
+      "https://docs.statsig.com/statsig-warehouse-native/introduction",
+      "https://docs.statsig.com/server/concepts/forward_proxy"
+    ]
+  },
+  "freeOption": {
+    "value": "Developer plan, free with no credit card: unlimited flag and config checks, 2 million events a month, 50,000 session replays a month, unlimited seats.",
+    "source": "https://www.statsig.com/pricing"
+  },
+  "paidFrom": {
+    "value": "Pro: $150 per month with 5 million events included, then $0.05 per 1,000 events (exposures on partial rollouts with Metric Lifts on count as events); adds change reviews and approvals, holdouts, bandits and custom queries. Enterprise: custom pricing.",
+    "source": "https://www.statsig.com/pricing"
+  },
+  "priceSummary": "Flag checks free and unlimited; Pro $150 per month (5M events, then $0.05 per 1,000)",
+  "openFeature": {
+    "value": "Providers for .NET, Go and Java servers are listed; none is labelled vendor-supported.",
+    "source": "https://openfeature.dev/ecosystem"
+  },
+  "evaluation": {
+    "value": "Server SDKs make a network request at initialize, then evaluate synchronously in process and fetch updates in the background. Configs can also be pushed to Cloudflare KV or Vercel Edge Config for edge evaluation. Client SDKs receive values precomputed on Statsig's servers, which don't update mid-session unless the app calls updateUser.",
+    "source": [
+      "https://docs.statsig.com/server-core/node-core",
+      "https://docs.statsig.com/integrations/cloudflare",
+      "https://docs.statsig.com/integrations/vercel",
+      "https://docs.statsig.com/sdks/client-vs-server"
+    ]
+  },
+  "company": {
+    "value": "Acquired by Amplitude on 5 May 2026; earlier acquired by OpenAI (announced 2 September 2025), whose team stayed at OpenAI while the product, brand and customers moved to Amplitude. Statsig is still sold and developed.",
+    "source": [
+      "https://www.statsig.com/blog/openai-acquisition",
+      "https://www.statsig.com/blog/statsig-amplitude-phase-1"
+    ]
+  },
+  "sdks": {
+    "server": [
+      ".NET",
+      "C++",
+      "Go",
+      "Java",
+      "Node.js",
+      "PHP",
+      "Python",
+      "Ruby",
+      "Rust"
+    ],
+    "client": [
+      "Android",
+      "Angular",
+      "C++",
+      "Dart (Flutter)",
+      ".NET",
+      "JavaScript",
+      "Next.js",
+      "React",
+      "React Native",
+      "Roku",
+      "Swift",
+      "Unity"
+    ],
+    "source": "https://docs.statsig.com/"
+  },
+  "features": {
+    "sso": {
+      "value": "Enterprise (SSO, SAML, OAuth directory authentication, RBAC, SCIM)",
+      "source": "https://www.statsig.com/pricing"
+    },
+    "auditLog": {
+      "value": "Change logs on all plans, including free",
+      "source": "https://www.statsig.com/pricing"
+    },
+    "approvals": {
+      "value": "Pro and above (change review and approval workflow, change reverts)",
+      "source": "https://www.statsig.com/pricing"
+    },
+    "experiments": {
+      "value": "Stats engine on all plans, free included (CUPED, sequential testing, Bonferroni); Pro adds holdouts, bandits, custom queries and metric insights",
+      "source": "https://www.statsig.com/pricing"
+    }
+  },
+  "github": null,
+  "npm": {
+    "package": "@statsig/statsig-node-core",
+    "weeklyDownloads": 2146876
+  }
+}
