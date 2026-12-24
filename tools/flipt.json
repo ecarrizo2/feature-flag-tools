@@ -92,19 +92,19 @@
     }
   },
   "github": {
-    "stars": 4957,
-    "forks": 324,
-    "openIssues": 47,
-    "lastCommit": "2026-12-02T19:10:22Z",
+    "stars": 4971,
+    "forks": 330,
+    "openIssues": 50,
+    "lastCommit": "2026-12-24T02:44:13Z",
     "primaryLanguage": "Go",
-    "contributors": 104,
+    "contributors": 107,
     "latestRelease": {
-      "tag": "v2.14.2",
-      "date": "2026-11-18T19:24:38Z"
+      "tag": "v2.14.3",
+      "date": "2026-12-14T23:03:06Z"
     }
   },
   "npm": {
     "package": "@flipt-io/flipt-client-js",
-    "weeklyDownloads": 105341
+    "weeklyDownloads": 109180
   }
 }

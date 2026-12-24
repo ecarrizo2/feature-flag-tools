@@ -84,19 +84,19 @@
     }
   },
   "github": {
-    "stars": 2154,
-    "forks": 236,
-    "openIssues": 39,
-    "lastCommit": "2026-12-02T17:57:07Z",
+    "stars": 2173,
+    "forks": 242,
+    "openIssues": 35,
+    "lastCommit": "2026-12-24T02:59:11Z",
     "primaryLanguage": "Go",
-    "contributors": 109,
+    "contributors": 113,
     "latestRelease": {
-      "tag": "v1.59.1",
-      "date": "2026-11-18T12:50:52Z"
+      "tag": "v1.60.0",
+      "date": "2026-12-22T15:35:04Z"
     }
   },
   "npm": {
     "package": "@openfeature/go-feature-flag-provider",
-    "weeklyDownloads": 42811
+    "weeklyDownloads": 37056
   }
 }

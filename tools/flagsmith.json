@@ -80,19 +80,19 @@
     }
   },
   "github": {
-    "stars": 10611,
-    "forks": 711,
-    "openIssues": 364,
-    "lastCommit": "2026-12-02T20:56:01Z",
+    "stars": 10565,
+    "forks": 729,
+    "openIssues": 373,
+    "lastCommit": "2026-12-24T14:28:07Z",
     "primaryLanguage": "Python",
-    "contributors": 165,
+    "contributors": 171,
     "latestRelease": {
-      "tag": "v2.296.0",
-      "date": "2026-12-01T15:26:14Z"
+      "tag": "v2.301.1",
+      "date": "2026-12-24T11:38:00Z"
     }
   },
   "npm": {
     "package": "@flagsmith/nodejs",
-    "weeklyDownloads": 35471
+    "weeklyDownloads": 46205
   }
 }

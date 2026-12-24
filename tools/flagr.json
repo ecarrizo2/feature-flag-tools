@@ -73,15 +73,15 @@
     }
   },
   "github": {
-    "stars": 2617,
+    "stars": 2621,
     "forks": 210,
-    "openIssues": 2,
-    "lastCommit": "2026-11-14T12:24:23Z",
+    "openIssues": 1,
+    "lastCommit": "2026-12-24T09:55:25Z",
     "primaryLanguage": "Go",
     "contributors": 64,
     "latestRelease": {
-      "tag": "1.2.6",
-      "date": "2026-11-13T20:51:56Z"
+      "tag": "1.2.7",
+      "date": "2026-12-20T19:10:10Z"
     }
   },
   "npm": null

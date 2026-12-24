@@ -82,19 +82,19 @@
     }
   },
   "github": {
-    "stars": 14355,
-    "forks": 932,
-    "openIssues": 22,
-    "lastCommit": "2026-12-02T18:32:29Z",
+    "stars": 14406,
+    "forks": 938,
+    "openIssues": 32,
+    "lastCommit": "2026-12-24T11:17:19Z",
     "primaryLanguage": "TypeScript",
-    "contributors": 264,
+    "contributors": 265,
     "latestRelease": {
-      "tag": "v8.3.1",
-      "date": "2026-10-29T10:29:44Z"
+      "tag": "v8.4.0",
+      "date": "2026-12-10T13:42:05Z"
     }
   },
   "npm": {
     "package": "unleash-client",
-    "weeklyDownloads": 1074980
+    "weeklyDownloads": 1131410
   }
 }

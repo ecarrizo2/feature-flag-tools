@@ -5,7 +5,7 @@
   "website": "https://posthog.com",
   "repo": "https://github.com/PostHog/posthog",
   "summary": "Open-source product analytics suite whose feature flags and experiments are billed per flag request, with server SDKs that can evaluate flags locally.",
-  "verified": "2026-11-15",
+  "verified": "2026-12-03",
   "license": {
     "value": "MIT, except the ee/ directory (separate license)",
     "source": [
@@ -33,11 +33,11 @@
   },
   "priceSummary": "1M flag requests free per month, then from $0.0001 per request (cheaper at volume)",
   "openFeature": {
-    "value": "Vendor-supported providers for Node.js, JavaScript Web and Python; community providers for Node.js and Go.",
+    "value": "Vendor-supported providers for Node.js, JavaScript Web and Python; a second Node.js provider and a Go provider are listed without the vendor-supported label.",
     "source": "https://openfeature.dev/ecosystem"
   },
   "evaluation": {
-    "value": "Remote evaluation through the /flags API by default (each server-side call bills one request). Server SDKs (Node, Ruby, Go, Python, .NET, PHP, Java, Rust, Elixir) can evaluate locally: they poll definitions every 30 seconds per instance by default (every 5 minutes in the Go SDK, configurable), billed as 1 request (10 when definitions changed or the SDK lacks ETag support), and fall back to a billable request when a flag can't be resolved locally. Local evaluation is server-side only.",
+    "value": "Remote evaluation through the /flags API by default (each server-side call bills one request). Server SDKs (Node, Ruby, Go, Python, .NET, PHP, Java, Rust, C/C++, Elixir) can evaluate locally: they poll definitions every 30 seconds per instance by default (every 5 minutes in the Go SDK, configurable), billed as 1 request (10 when definitions changed or the SDK lacks ETag support), and fall back to a billable request when a flag can't be resolved locally. Local evaluation is server-side only.",
     "source": [
       "https://posthog.com/docs/feature-flags/local-evaluation",
       "https://posthog.com/docs/feature-flags/cutting-costs"
@@ -101,19 +101,16 @@
     }
   },
   "github": {
-    "stars": 41323,
-    "forks": 3767,
-    "openIssues": 3807,
-    "lastCommit": "2026-12-03T01:42:09Z",
+    "stars": 41752,
+    "forks": 3873,
+    "openIssues": 2947,
+    "lastCommit": "2026-12-22T14:55:37Z",
     "primaryLanguage": "Python",
-    "contributors": 612,
-    "latestRelease": {
-      "tag": "desktop-v0.61.1152",
-      "date": "2026-12-01T02:32:55Z"
-    }
+    "contributors": 613,
+    "latestRelease": null
   },
   "npm": {
     "package": "posthog-node",
-    "weeklyDownloads": 21286949
+    "weeklyDownloads": 24373997
   }
 }

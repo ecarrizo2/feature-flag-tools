@@ -23,14 +23,14 @@
     "source": "https://configcat.com/pricing/"
   },
   "paidFrom": {
-    "value": "Pro $110 per month (100 flags, 3 environments, 25 million config downloads), Smart $325, Enterprise $900, Dedicated $4,500 (contact sales); prices billed monthly, annual billing saves up to 10%. Seats are unlimited on every plan. \"Unlimited\" flags and environments on Smart and above have technical limits (500 flags, 50 environments) that support can raise. On-premise is sold at a flat price on request.",
+    "value": "Pro $120 per month billed monthly or $110 billed annually (100 flags, 3 environments, 25 million config downloads), Smart $360 or $325, Enterprise $1,000 or $900, Dedicated $4,500 a month billed annually only (contact sales). Extra downloads and traffic are sold as add-ons: $95 a month on Pro (+25 million downloads, +100 GB), $270 on Smart (+250 million, +1 TB), $760 on Enterprise (+1 billion, +4 TB). Seats are unlimited on every plan. \"Unlimited\" flags and environments on Smart and above have technical limits (500 flags, 50 environments) that support can raise. On-premise is sold at a flat price on request.",
     "source": [
       "https://configcat.com/pricing/",
       "https://configcat.com/docs/subscription-plan-limits/",
       "https://configcat.com/on-premise/"
     ]
   },
-  "priceSummary": "$110 per month (Pro, billed monthly); unlimited seats on all plans",
+  "priceSummary": "$120 per month (Pro, billed monthly; $110 billed annually); unlimited seats on all plans",
   "openFeature": {
     "value": "Vendor-supported providers for Node.js, JavaScript Web, NestJS, Angular, React, Go, Java, .NET, PHP, Python, Rust, Ruby, Kotlin and Swift, plus an OFREP API.",
     "source": "https://openfeature.dev/ecosystem"
@@ -101,6 +101,6 @@
   "github": null,
   "npm": {
     "package": "@configcat/sdk",
-    "weeklyDownloads": 175099
+    "weeklyDownloads": 217386
   }
 }

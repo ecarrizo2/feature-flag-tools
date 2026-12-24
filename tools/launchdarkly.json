@@ -5,7 +5,7 @@
   "website": "https://launchdarkly.com",
   "repo": null,
   "summary": "Hosted feature management platform covering feature flags, experimentation and observability, with SDKs for server, client, mobile and edge environments.",
-  "verified": "2026-11-15",
+  "verified": "2026-12-03",
   "license": null,
   "hosting": {
     "value": [
@@ -28,7 +28,7 @@
   },
   "priceSummary": "$10 per service connection after 5 free, plus $8.33 per 1,000 client-side MAU after 1,000 (billed yearly)",
   "openFeature": {
-    "value": "Vendor-supported providers for Node.js, Java, .NET, PHP, Python and Ruby; community providers for Go and JavaScript Web.",
+    "value": "Vendor-supported providers for Node.js, Java, .NET, PHP, Python and Ruby; providers for Go and JavaScript Web are listed without the vendor-supported label.",
     "source": "https://openfeature.dev/ecosystem"
   },
   "evaluation": {
@@ -98,6 +98,6 @@
   "github": null,
   "npm": {
     "package": "@launchdarkly/node-server-sdk",
-    "weeklyDownloads": 3775785
+    "weeklyDownloads": 4306038
   }
 }

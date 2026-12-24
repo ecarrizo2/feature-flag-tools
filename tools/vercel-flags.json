@@ -73,18 +73,18 @@
   },
   "github": {
     "stars": 633,
-    "forks": 93,
-    "openIssues": 27,
-    "lastCommit": "2026-12-03T00:57:51Z",
+    "forks": 96,
+    "openIssues": 35,
+    "lastCommit": "2026-12-24T12:40:34Z",
     "primaryLanguage": "TypeScript",
-    "contributors": 36,
+    "contributors": 41,
     "latestRelease": {
-      "tag": "flags@4.6.1",
-      "date": "2026-12-01T14:09:38Z"
+      "tag": "flags@4.7.0",
+      "date": "2026-12-17T05:54:42Z"
     }
   },
   "npm": {
     "package": "flags",
-    "weeklyDownloads": 2646595
+    "weeklyDownloads": 1483406
   }
 }

@@ -88,12 +88,12 @@
     }
   },
   "github": {
-    "stars": 1034,
-    "forks": 151,
-    "openIssues": 153,
-    "lastCommit": "2026-12-02T19:43:40Z",
+    "stars": 1041,
+    "forks": 156,
+    "openIssues": 162,
+    "lastCommit": "2026-12-17T18:36:16Z",
     "primaryLanguage": "Go",
-    "contributors": 89,
+    "contributors": 90,
     "latestRelease": {
       "tag": "flagd/v0.19.0",
       "date": "2026-11-17T17:04:53Z"
@@ -101,6 +101,6 @@
   },
   "npm": {
     "package": "@openfeature/flagd-provider",
-    "weeklyDownloads": 298361
+    "weeklyDownloads": 289569
   }
 }

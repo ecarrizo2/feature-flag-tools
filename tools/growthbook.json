@@ -87,19 +87,19 @@
     }
   },
   "github": {
-    "stars": 8680,
-    "forks": 928,
-    "openIssues": 975,
-    "lastCommit": "2026-12-03T01:43:23Z",
+    "stars": 8743,
+    "forks": 952,
+    "openIssues": 1015,
+    "lastCommit": "2026-12-24T13:14:07Z",
     "primaryLanguage": "TypeScript",
-    "contributors": 165,
+    "contributors": 168,
     "latestRelease": {
-      "tag": "v5.2.1",
-      "date": "2026-11-16T20:32:02Z"
+      "tag": "v5.2.2",
+      "date": "2026-12-16T17:36:25Z"
     }
   },
   "npm": {
     "package": "@growthbook/growthbook",
-    "weeklyDownloads": 1526060
+    "weeklyDownloads": 1752356
   }
 }

@@ -4,8 +4,8 @@
   "profile": "https://feature-flag.com/tools/firebase-remote-config/",
   "website": "https://firebase.google.com/docs/remote-config",
   "repo": null,
-  "summary": "Google's Firebase service for changing app and server behavior without an update: client SDKs cache a template and evaluate conditions on the device, with rollouts and A/B tests read through Google Analytics.",
-  "verified": "2026-11-15",
+  "summary": "Google's Firebase service for changing app and server behavior without an update: client SDKs fetch and cache values on the device and the app decides when to activate them, with rollouts and A/B tests read through Google Analytics.",
+  "verified": "2026-12-03",
   "license": null,
   "hosting": {
     "value": [
@@ -14,9 +14,10 @@
     "source": "https://firebase.google.com/docs/remote-config"
   },
   "freeOption": {
-    "value": "Spark (free) plan: up to 100,000 fetch requests per day per project; A/B Testing, Rollouts and Personalization included. Limits include 3,000 parameters, 2,000 conditions per project and 300 lifetime stored versions per template type.",
+    "value": "Spark (free) plan: up to 100,000 fetch requests per day per project; A/B Testing, Rollouts and Personalization included. Limits include 3,000 parameters per template type (client or server), 2,000 conditions per project and 300 lifetime stored versions per template type.",
     "source": [
       "https://firebase.google.com/pricing",
+      "https://firebase.google.com/docs/remote-config",
       "https://firebase.google.com/docs/remote-config/parameters"
     ]
   },
@@ -33,7 +34,7 @@
     "source": "https://openfeature.dev/ecosystem"
   },
   "evaluation": {
-    "value": "Client templates are fetched and cached on the device and activated by app code; conditions are evaluated on the device. The default and recommended production fetch interval is 12 hours, and fetching too often hits a FETCH_THROTTLE error, so a kill switch can be stale for hours unless you use real-time updates, which push an invalidation while the app is in the foreground. Server templates are evaluated per request in server memory (Admin SDK, Preview, no SLA).",
+    "value": "Client templates are fetched and cached on the device and activated by app code. The default and recommended production fetch interval is 12 hours, and fetching too often hits a FETCH_THROTTLE error, so a kill switch can be stale for hours unless you use real-time updates, which push an invalidation while the app is in the foreground. Server templates are loaded into server memory and evaluated per request (Admin SDK, Preview, no SLA).",
     "source": [
       "https://firebase.google.com/docs/remote-config/parameters",
       "https://firebase.google.com/docs/remote-config/web/get-started",
@@ -82,13 +83,13 @@
       "source": "https://firebase.google.com/docs/projects/iam/roles-predefined-product"
     },
     "approvals": {
-      "value": "No approval or change-review workflow found in the docs",
+      "value": "No approval or change-review workflow found in the docs. Client templates can be downloaded as JSON and published through the Firebase CLI, REST API or Admin SDK, which the docs suggest for source control and CI/CD; server templates are managed only in the console",
       "source": "https://firebase.google.com/docs/remote-config/templates"
     }
   },
   "github": null,
   "npm": {
     "package": "firebase",
-    "weeklyDownloads": 14958210
+    "weeklyDownloads": 16997111
   }
 }

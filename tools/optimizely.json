@@ -5,7 +5,7 @@
   "website": "https://www.optimizely.com/products/feature-management/",
   "repo": null,
   "summary": "Hosted feature flag and experimentation platform (formerly Full Stack; the product page is now titled Optimizely Feature Management) with Optimizely's Stats Engine, SDKs that decide locally, edge support and an open-source Agent microservice.",
-  "verified": "2026-11-15",
+  "verified": "2026-12-03",
   "license": null,
   "hosting": {
     "value": [
@@ -25,24 +25,25 @@
     ]
   },
   "paidFrom": {
-    "value": "\"Every Optimizely plan is individually packaged\": no price is published. The FAQ says paid plans are billed by monthly active users; the Usage Metrics terms (V 2026-06) define both MAUs (unique user IDs in SDK/API calls per month) and impressions (experiment decision events, de-duplicated over 5 seconds), with overage above the volume agreed in the order.",
+    "value": "No price is published: the plans page offers \"pricing tailored to your business\" through a personalized quote. The FAQ says paid plans are billed by monthly active users; the Usage Metrics terms (V 2026-06) define both MAUs (unique user IDs in SDK/API calls per month) and impressions (experiment decision events, de-duplicated over 5 seconds), with overage above the volume agreed in the order.",
     "source": [
       "https://www.optimizely.com/plans/",
       "https://docs.optimizely.com/feature-experimentation/docs/feature-experimentation-faqs",
       "https://www.optimizely.com/legal/product-use-terms/usage-metrics"
     ]
   },
-  "priceSummary": "Quote-based (individually packaged), metered by MAUs or impressions; free Rollouts plan described in the docs, sign-up unavailable",
+  "priceSummary": "Quote-based (personalized quote), metered by MAUs or impressions; free Rollouts plan described in the docs, sign-up unavailable",
   "openFeature": {
     "value": "Community providers for Go and Java servers are listed; none is labelled vendor-supported.",
     "source": "https://openfeature.dev/ecosystem"
   },
   "evaluation": {
-    "value": "SDKs evaluate locally from a synced copy of the datafile, without a blocking network request per decision. Optimizely Agent can centralize datafile updates and serve decisions over REST (adding a network hop). Edge options: Optimizely Edge Agent and guides for Cloudflare Workers, Vercel Functions, Akamai EdgeWorkers, Fastly Compute and Lambda@Edge.",
+    "value": "SDKs evaluate locally (\"in process, not over a network call\") from a synced copy of the datafile. Optimizely Agent can centralize datafile updates and serve decisions over REST; the docs put Agent latency in milliseconds versus microseconds for an embedded SDK. Edge options: Optimizely Edge Agent and Edge SDK starter kits for Akamai EdgeWorkers, AWS CloudFront Lambda@Edge, Cloudflare Workers, Fastly Compute@Edge and Vercel Functions.",
     "source": [
       "https://www.optimizely.com/products/feature-management/",
       "https://docs.optimizely.com/feature-experimentation/docs/optimizely-agent",
-      "https://docs.optimizely.com/feature-experimentation/docs/optimizely-feature-experimentation-at-the-edge"
+      "https://docs.optimizely.com/feature-experimentation/docs/get-started-edge-functions",
+      "https://docs.optimizely.com/feature-experimentation/docs/introduction-to-optimizely-edge-agent"
     ]
   },
   "company": null,
@@ -51,7 +52,7 @@
       "C#",
       "Go",
       "Java",
-      "JavaScript (universal SDK v6+, Node)",
+      "JavaScript (SDK v6+, Node)",
       "PHP",
       "Python",
       "Ruby"
@@ -100,6 +101,6 @@
   "github": null,
   "npm": {
     "package": "@optimizely/optimizely-sdk",
-    "weeklyDownloads": 436665
+    "weeklyDownloads": 340910
   }
 }

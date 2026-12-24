@@ -5,13 +5,13 @@
   "website": "https://www.statsig.com",
   "repo": null,
   "summary": "Feature flag, experimentation and product analytics platform, part of Amplitude since May 2026, with unlimited free flag checks, a stats engine on every plan and a warehouse-native option for Enterprise.",
-  "verified": "2026-11-15",
+  "verified": "2026-12-03",
   "license": null,
   "hosting": {
     "value": [
       "Cloud (SaaS; EU hosting on Enterprise)",
       "Warehouse Native on Snowflake, Databricks, BigQuery, Redshift, Athena or Fabric (Enterprise)",
-      "Self-hostable Forward Proxy in front of the SDKs (no self-hosted control plane)"
+      "Self-hostable Forward Proxy that serves config downloads to server SDKs"
     ],
     "source": [
       "https://www.statsig.com/pricing",
@@ -97,6 +97,6 @@
   "github": null,
   "npm": {
     "package": "@statsig/statsig-node-core",
-    "weeklyDownloads": 2146876
+    "weeklyDownloads": 1330710
   }
 }

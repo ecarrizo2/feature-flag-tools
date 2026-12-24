@@ -77,12 +77,12 @@
     }
   },
   "github": {
-    "stars": 1184,
-    "forks": 129,
-    "openIssues": 47,
-    "lastCommit": "2026-11-30T20:53:58Z",
+    "stars": 1187,
+    "forks": 128,
+    "openIssues": 45,
+    "lastCommit": "2026-12-22T22:55:49Z",
     "primaryLanguage": "C#",
-    "contributors": 30,
+    "contributors": 31,
     "latestRelease": {
       "tag": "4.8.0",
       "date": "2026-09-24T05:38:29Z"
@@ -90,6 +90,6 @@
   },
   "npm": {
     "package": "@microsoft/feature-management",
-    "weeklyDownloads": 40379
+    "weeklyDownloads": 48549
   }
 }

@@ -1,6 +1,6 @@
 {
   "generatedFrom": "https://feature-flag.com",
-  "githubDataAsOf": "2026-12-03",
+  "githubDataAsOf": "2026-12-24",
   "tools": [
     {
       "slug": "aws-appconfig",
@@ -79,7 +79,7 @@
       "github": null,
       "npm": {
         "package": "@aws-sdk/client-appconfigdata",
-        "weeklyDownloads": 527712
+        "weeklyDownloads": 715919
       }
     },
     {
@@ -161,12 +161,12 @@
         }
       },
       "github": {
-        "stars": 1184,
-        "forks": 129,
-        "openIssues": 47,
-        "lastCommit": "2026-11-30T20:53:58Z",
+        "stars": 1187,
+        "forks": 128,
+        "openIssues": 45,
+        "lastCommit": "2026-12-22T22:55:49Z",
         "primaryLanguage": "C#",
-        "contributors": 30,
+        "contributors": 31,
         "latestRelease": {
           "tag": "4.8.0",
           "date": "2026-09-24T05:38:29Z"
@@ -174,7 +174,7 @@
       },
       "npm": {
         "package": "@microsoft/feature-management",
-        "weeklyDownloads": 40379
+        "weeklyDownloads": 48549
       }
     },
     {
@@ -202,14 +202,14 @@
         "source": "https://configcat.com/pricing/"
       },
       "paidFrom": {
-        "value": "Pro $110 per month (100 flags, 3 environments, 25 million config downloads), Smart $325, Enterprise $900, Dedicated $4,500 (contact sales); prices billed monthly, annual billing saves up to 10%. Seats are unlimited on every plan. \"Unlimited\" flags and environments on Smart and above have technical limits (500 flags, 50 environments) that support can raise. On-premise is sold at a flat price on request.",
+        "value": "Pro $120 per month billed monthly or $110 billed annually (100 flags, 3 environments, 25 million config downloads), Smart $360 or $325, Enterprise $1,000 or $900, Dedicated $4,500 a month billed annually only (contact sales). Extra downloads and traffic are sold as add-ons: $95 a month on Pro (+25 million downloads, +100 GB), $270 on Smart (+250 million, +1 TB), $760 on Enterprise (+1 billion, +4 TB). Seats are unlimited on every plan. \"Unlimited\" flags and environments on Smart and above have technical limits (500 flags, 50 environments) that support can raise. On-premise is sold at a flat price on request.",
         "source": [
           "https://configcat.com/pricing/",
           "https://configcat.com/docs/subscription-plan-limits/",
           "https://configcat.com/on-premise/"
         ]
       },
-      "priceSummary": "$110 per month (Pro, billed monthly); unlimited seats on all plans",
+      "priceSummary": "$120 per month (Pro, billed monthly; $110 billed annually); unlimited seats on all plans",
       "openFeature": {
         "value": "Vendor-supported providers for Node.js, JavaScript Web, NestJS, Angular, React, Go, Java, .NET, PHP, Python, Rust, Ruby, Kotlin and Swift, plus an OFREP API.",
         "source": "https://openfeature.dev/ecosystem"
@@ -280,7 +280,7 @@
       "github": null,
       "npm": {
         "package": "@configcat/sdk",
-        "weeklyDownloads": 175099
+        "weeklyDownloads": 217386
       }
     },
     {
@@ -378,7 +378,7 @@
       "github": null,
       "npm": {
         "package": "@datadog/openfeature-browser",
-        "weeklyDownloads": 313530
+        "weeklyDownloads": 551461
       }
     },
     {
@@ -477,7 +477,7 @@
       "github": null,
       "npm": {
         "package": "@devcycle/nodejs-server-sdk",
-        "weeklyDownloads": 112390
+        "weeklyDownloads": 102033
       }
     },
     {
@@ -569,7 +569,7 @@
       "github": null,
       "npm": {
         "package": "@eppo/node-server-sdk",
-        "weeklyDownloads": 52335
+        "weeklyDownloads": 72601
       }
     },
     {
@@ -674,20 +674,20 @@
         }
       },
       "github": {
-        "stars": 2006,
-        "forks": 153,
-        "openIssues": 63,
-        "lastCommit": "2026-11-30T04:42:11Z",
+        "stars": 2014,
+        "forks": 156,
+        "openIssues": 50,
+        "lastCommit": "2026-12-24T12:53:28Z",
         "primaryLanguage": "C#",
-        "contributors": 39,
+        "contributors": 40,
         "latestRelease": {
-          "tag": "6.1.3",
-          "date": "2026-11-26T06:31:30Z"
+          "tag": "6.1.5",
+          "date": "2026-12-22T10:34:26Z"
         }
       },
       "npm": {
         "package": "@featbit/node-server-sdk",
-        "weeklyDownloads": 17676
+        "weeklyDownloads": 15294
       }
     },
     {
@@ -696,8 +696,8 @@
       "profile": "https://feature-flag.com/tools/firebase-remote-config/",
       "website": "https://firebase.google.com/docs/remote-config",
       "repo": null,
-      "summary": "Google's Firebase service for changing app and server behavior without an update: client SDKs cache a template and evaluate conditions on the device, with rollouts and A/B tests read through Google Analytics.",
-      "verified": "2026-11-15",
+      "summary": "Google's Firebase service for changing app and server behavior without an update: client SDKs fetch and cache values on the device and the app decides when to activate them, with rollouts and A/B tests read through Google Analytics.",
+      "verified": "2026-12-03",
       "license": null,
       "hosting": {
         "value": [
@@ -706,9 +706,10 @@
         "source": "https://firebase.google.com/docs/remote-config"
       },
       "freeOption": {
-        "value": "Spark (free) plan: up to 100,000 fetch requests per day per project; A/B Testing, Rollouts and Personalization included. Limits include 3,000 parameters, 2,000 conditions per project and 300 lifetime stored versions per template type.",
+        "value": "Spark (free) plan: up to 100,000 fetch requests per day per project; A/B Testing, Rollouts and Personalization included. Limits include 3,000 parameters per template type (client or server), 2,000 conditions per project and 300 lifetime stored versions per template type.",
         "source": [
           "https://firebase.google.com/pricing",
+          "https://firebase.google.com/docs/remote-config",
           "https://firebase.google.com/docs/remote-config/parameters"
         ]
       },
@@ -725,7 +726,7 @@
         "source": "https://openfeature.dev/ecosystem"
       },
       "evaluation": {
-        "value": "Client templates are fetched and cached on the device and activated by app code; conditions are evaluated on the device. The default and recommended production fetch interval is 12 hours, and fetching too often hits a FETCH_THROTTLE error, so a kill switch can be stale for hours unless you use real-time updates, which push an invalidation while the app is in the foreground. Server templates are evaluated per request in server memory (Admin SDK, Preview, no SLA).",
+        "value": "Client templates are fetched and cached on the device and activated by app code. The default and recommended production fetch interval is 12 hours, and fetching too often hits a FETCH_THROTTLE error, so a kill switch can be stale for hours unless you use real-time updates, which push an invalidation while the app is in the foreground. Server templates are loaded into server memory and evaluated per request (Admin SDK, Preview, no SLA).",
         "source": [
           "https://firebase.google.com/docs/remote-config/parameters",
           "https://firebase.google.com/docs/remote-config/web/get-started",
@@ -774,14 +775,14 @@
           "source": "https://firebase.google.com/docs/projects/iam/roles-predefined-product"
         },
         "approvals": {
-          "value": "No approval or change-review workflow found in the docs",
+          "value": "No approval or change-review workflow found in the docs. Client templates can be downloaded as JSON and published through the Firebase CLI, REST API or Admin SDK, which the docs suggest for source control and CI/CD; server templates are managed only in the console",
           "source": "https://firebase.google.com/docs/remote-config/templates"
         }
       },
       "github": null,
       "npm": {
         "package": "firebase",
-        "weeklyDownloads": 14958210
+        "weeklyDownloads": 16997111
       }
     },
     {
@@ -874,12 +875,12 @@
         }
       },
       "github": {
-        "stars": 1034,
-        "forks": 151,
-        "openIssues": 153,
-        "lastCommit": "2026-12-02T19:43:40Z",
+        "stars": 1041,
+        "forks": 156,
+        "openIssues": 162,
+        "lastCommit": "2026-12-17T18:36:16Z",
         "primaryLanguage": "Go",
-        "contributors": 89,
+        "contributors": 90,
         "latestRelease": {
           "tag": "flagd/v0.19.0",
           "date": "2026-11-17T17:04:53Z"
@@ -887,7 +888,7 @@
       },
       "npm": {
         "package": "@openfeature/flagd-provider",
-        "weeklyDownloads": 298361
+        "weeklyDownloads": 289569
       }
     },
     {
@@ -965,15 +966,15 @@
         }
       },
       "github": {
-        "stars": 2617,
+        "stars": 2621,
         "forks": 210,
-        "openIssues": 2,
-        "lastCommit": "2026-11-14T12:24:23Z",
+        "openIssues": 1,
+        "lastCommit": "2026-12-24T09:55:25Z",
         "primaryLanguage": "Go",
         "contributors": 64,
         "latestRelease": {
-          "tag": "1.2.6",
-          "date": "2026-11-13T20:51:56Z"
+          "tag": "1.2.7",
+          "date": "2026-12-20T19:10:10Z"
         }
       },
       "npm": null
@@ -1060,20 +1061,20 @@
         }
       },
       "github": {
-        "stars": 10611,
-        "forks": 711,
-        "openIssues": 364,
-        "lastCommit": "2026-12-02T20:56:01Z",
+        "stars": 10565,
+        "forks": 729,
+        "openIssues": 373,
+        "lastCommit": "2026-12-24T14:28:07Z",
         "primaryLanguage": "Python",
-        "contributors": 165,
+        "contributors": 171,
         "latestRelease": {
-          "tag": "v2.296.0",
-          "date": "2026-12-01T15:26:14Z"
+          "tag": "v2.301.1",
+          "date": "2026-12-24T11:38:00Z"
         }
       },
       "npm": {
         "package": "@flagsmith/nodejs",
-        "weeklyDownloads": 35471
+        "weeklyDownloads": 46205
       }
     },
     {
@@ -1170,20 +1171,20 @@
         }
       },
       "github": {
-        "stars": 4957,
-        "forks": 324,
-        "openIssues": 47,
-        "lastCommit": "2026-12-02T19:10:22Z",
+        "stars": 4971,
+        "forks": 330,
+        "openIssues": 50,
+        "lastCommit": "2026-12-24T02:44:13Z",
         "primaryLanguage": "Go",
-        "contributors": 104,
+        "contributors": 107,
         "latestRelease": {
-          "tag": "v2.14.2",
-          "date": "2026-11-18T19:24:38Z"
+          "tag": "v2.14.3",
+          "date": "2026-12-14T23:03:06Z"
         }
       },
       "npm": {
         "package": "@flipt-io/flipt-client-js",
-        "weeklyDownloads": 105341
+        "weeklyDownloads": 109180
       }
     },
     {
@@ -1272,20 +1273,20 @@
         }
       },
       "github": {
-        "stars": 2154,
-        "forks": 236,
-        "openIssues": 39,
-        "lastCommit": "2026-12-02T17:57:07Z",
+        "stars": 2173,
+        "forks": 242,
+        "openIssues": 35,
+        "lastCommit": "2026-12-24T02:59:11Z",
         "primaryLanguage": "Go",
-        "contributors": 109,
+        "contributors": 113,
         "latestRelease": {
-          "tag": "v1.59.1",
-          "date": "2026-11-18T12:50:52Z"
+          "tag": "v1.60.0",
+          "date": "2026-12-22T15:35:04Z"
         }
       },
       "npm": {
         "package": "@openfeature/go-feature-flag-provider",
-        "weeklyDownloads": 42811
+        "weeklyDownloads": 37056
       }
     },
     {
@@ -1377,20 +1378,20 @@
         }
       },
       "github": {
-        "stars": 8680,
-        "forks": 928,
-        "openIssues": 975,
-        "lastCommit": "2026-12-03T01:43:23Z",
+        "stars": 8743,
+        "forks": 952,
+        "openIssues": 1015,
+        "lastCommit": "2026-12-24T13:14:07Z",
         "primaryLanguage": "TypeScript",
-        "contributors": 165,
+        "contributors": 168,
         "latestRelease": {
-          "tag": "v5.2.1",
-          "date": "2026-11-16T20:32:02Z"
+          "tag": "v5.2.2",
+          "date": "2026-12-16T17:36:25Z"
         }
       },
       "npm": {
         "package": "@growthbook/growthbook",
-        "weeklyDownloads": 1526060
+        "weeklyDownloads": 1752356
       }
     },
     {
@@ -1400,7 +1401,7 @@
       "website": "https://launchdarkly.com",
       "repo": null,
       "summary": "Hosted feature management platform covering feature flags, experimentation and observability, with SDKs for server, client, mobile and edge environments.",
-      "verified": "2026-11-15",
+      "verified": "2026-12-03",
       "license": null,
       "hosting": {
         "value": [
@@ -1423,7 +1424,7 @@
       },
       "priceSummary": "$10 per service connection after 5 free, plus $8.33 per 1,000 client-side MAU after 1,000 (billed yearly)",
       "openFeature": {
-        "value": "Vendor-supported providers for Node.js, Java, .NET, PHP, Python and Ruby; community providers for Go and JavaScript Web.",
+        "value": "Vendor-supported providers for Node.js, Java, .NET, PHP, Python and Ruby; providers for Go and JavaScript Web are listed without the vendor-supported label.",
         "source": "https://openfeature.dev/ecosystem"
       },
       "evaluation": {
@@ -1493,7 +1494,7 @@
       "github": null,
       "npm": {
         "package": "@launchdarkly/node-server-sdk",
-        "weeklyDownloads": 3775785
+        "weeklyDownloads": 4306038
       }
     },
     {
@@ -1503,7 +1504,7 @@
       "website": "https://www.optimizely.com/products/feature-management/",
       "repo": null,
       "summary": "Hosted feature flag and experimentation platform (formerly Full Stack; the product page is now titled Optimizely Feature Management) with Optimizely's Stats Engine, SDKs that decide locally, edge support and an open-source Agent microservice.",
-      "verified": "2026-11-15",
+      "verified": "2026-12-03",
       "license": null,
       "hosting": {
         "value": [
@@ -1523,24 +1524,25 @@
         ]
       },
       "paidFrom": {
-        "value": "\"Every Optimizely plan is individually packaged\": no price is published. The FAQ says paid plans are billed by monthly active users; the Usage Metrics terms (V 2026-06) define both MAUs (unique user IDs in SDK/API calls per month) and impressions (experiment decision events, de-duplicated over 5 seconds), with overage above the volume agreed in the order.",
+        "value": "No price is published: the plans page offers \"pricing tailored to your business\" through a personalized quote. The FAQ says paid plans are billed by monthly active users; the Usage Metrics terms (V 2026-06) define both MAUs (unique user IDs in SDK/API calls per month) and impressions (experiment decision events, de-duplicated over 5 seconds), with overage above the volume agreed in the order.",
         "source": [
           "https://www.optimizely.com/plans/",
           "https://docs.optimizely.com/feature-experimentation/docs/feature-experimentation-faqs",
           "https://www.optimizely.com/legal/product-use-terms/usage-metrics"
         ]
       },
-      "priceSummary": "Quote-based (individually packaged), metered by MAUs or impressions; free Rollouts plan described in the docs, sign-up unavailable",
+      "priceSummary": "Quote-based (personalized quote), metered by MAUs or impressions; free Rollouts plan described in the docs, sign-up unavailable",
       "openFeature": {
         "value": "Community providers for Go and Java servers are listed; none is labelled vendor-supported.",
         "source": "https://openfeature.dev/ecosystem"
       },
       "evaluation": {
-        "value": "SDKs evaluate locally from a synced copy of the datafile, without a blocking network request per decision. Optimizely Agent can centralize datafile updates and serve decisions over REST (adding a network hop). Edge options: Optimizely Edge Agent and guides for Cloudflare Workers, Vercel Functions, Akamai EdgeWorkers, Fastly Compute and Lambda@Edge.",
+        "value": "SDKs evaluate locally (\"in process, not over a network call\") from a synced copy of the datafile. Optimizely Agent can centralize datafile updates and serve decisions over REST; the docs put Agent latency in milliseconds versus microseconds for an embedded SDK. Edge options: Optimizely Edge Agent and Edge SDK starter kits for Akamai EdgeWorkers, AWS CloudFront Lambda@Edge, Cloudflare Workers, Fastly Compute@Edge and Vercel Functions.",
         "source": [
           "https://www.optimizely.com/products/feature-management/",
           "https://docs.optimizely.com/feature-experimentation/docs/optimizely-agent",
-          "https://docs.optimizely.com/feature-experimentation/docs/optimizely-feature-experimentation-at-the-edge"
+          "https://docs.optimizely.com/feature-experimentation/docs/get-started-edge-functions",
+          "https://docs.optimizely.com/feature-experimentation/docs/introduction-to-optimizely-edge-agent"
         ]
       },
       "company": null,
@@ -1549,7 +1551,7 @@
           "C#",
           "Go",
           "Java",
-          "JavaScript (universal SDK v6+, Node)",
+          "JavaScript (SDK v6+, Node)",
           "PHP",
           "Python",
           "Ruby"
@@ -1598,7 +1600,7 @@
       "github": null,
       "npm": {
         "package": "@optimizely/optimizely-sdk",
-        "weeklyDownloads": 436665
+        "weeklyDownloads": 340910
       }
     },
     {
@@ -1608,7 +1610,7 @@
       "website": "https://posthog.com",
       "repo": "https://github.com/PostHog/posthog",
       "summary": "Open-source product analytics suite whose feature flags and experiments are billed per flag request, with server SDKs that can evaluate flags locally.",
-      "verified": "2026-11-15",
+      "verified": "2026-12-03",
       "license": {
         "value": "MIT, except the ee/ directory (separate license)",
         "source": [
@@ -1636,11 +1638,11 @@
       },
       "priceSummary": "1M flag requests free per month, then from $0.0001 per request (cheaper at volume)",
       "openFeature": {
-        "value": "Vendor-supported providers for Node.js, JavaScript Web and Python; community providers for Node.js and Go.",
+        "value": "Vendor-supported providers for Node.js, JavaScript Web and Python; a second Node.js provider and a Go provider are listed without the vendor-supported label.",
         "source": "https://openfeature.dev/ecosystem"
       },
       "evaluation": {
-        "value": "Remote evaluation through the /flags API by default (each server-side call bills one request). Server SDKs (Node, Ruby, Go, Python, .NET, PHP, Java, Rust, Elixir) can evaluate locally: they poll definitions every 30 seconds per instance by default (every 5 minutes in the Go SDK, configurable), billed as 1 request (10 when definitions changed or the SDK lacks ETag support), and fall back to a billable request when a flag can't be resolved locally. Local evaluation is server-side only.",
+        "value": "Remote evaluation through the /flags API by default (each server-side call bills one request). Server SDKs (Node, Ruby, Go, Python, .NET, PHP, Java, Rust, C/C++, Elixir) can evaluate locally: they poll definitions every 30 seconds per instance by default (every 5 minutes in the Go SDK, configurable), billed as 1 request (10 when definitions changed or the SDK lacks ETag support), and fall back to a billable request when a flag can't be resolved locally. Local evaluation is server-side only.",
         "source": [
           "https://posthog.com/docs/feature-flags/local-evaluation",
           "https://posthog.com/docs/feature-flags/cutting-costs"
@@ -1704,20 +1706,17 @@
         }
       },
       "github": {
-        "stars": 41323,
-        "forks": 3767,
-        "openIssues": 3807,
-        "lastCommit": "2026-12-03T01:42:09Z",
+        "stars": 41752,
+        "forks": 3873,
+        "openIssues": 2947,
+        "lastCommit": "2026-12-22T14:55:37Z",
         "primaryLanguage": "Python",
-        "contributors": 612,
-        "latestRelease": {
-          "tag": "desktop-v0.61.1152",
-          "date": "2026-12-01T02:32:55Z"
-        }
+        "contributors": 613,
+        "latestRelease": null
       },
       "npm": {
         "package": "posthog-node",
-        "weeklyDownloads": 21286949
+        "weeklyDownloads": 24373997
       }
     },
     {
@@ -1806,18 +1805,18 @@
       "github": {
         "stars": 26,
         "forks": 13,
-        "openIssues": 16,
-        "lastCommit": "2026-12-03T01:20:06Z",
+        "openIssues": 11,
+        "lastCommit": "2026-12-23T11:40:48Z",
         "primaryLanguage": "TypeScript",
         "contributors": 14,
         "latestRelease": {
-          "tag": "@reflag/node-sdk@2.0.1",
-          "date": "2026-12-02T21:26:08Z"
+          "tag": "@reflag/node-sdk@2.0.2",
+          "date": "2026-12-14T19:46:14Z"
         }
       },
       "npm": {
         "package": "@reflag/node-sdk",
-        "weeklyDownloads": 47643
+        "weeklyDownloads": 46636
       }
     },
     {
@@ -1920,7 +1919,7 @@
       "github": null,
       "npm": {
         "package": "@splitsoftware/splitio",
-        "weeklyDownloads": 532911
+        "weeklyDownloads": 567047
       }
     },
     {
@@ -1930,13 +1929,13 @@
       "website": "https://www.statsig.com",
       "repo": null,
       "summary": "Feature flag, experimentation and product analytics platform, part of Amplitude since May 2026, with unlimited free flag checks, a stats engine on every plan and a warehouse-native option for Enterprise.",
-      "verified": "2026-11-15",
+      "verified": "2026-12-03",
       "license": null,
       "hosting": {
         "value": [
           "Cloud (SaaS; EU hosting on Enterprise)",
           "Warehouse Native on Snowflake, Databricks, BigQuery, Redshift, Athena or Fabric (Enterprise)",
-          "Self-hostable Forward Proxy in front of the SDKs (no self-hosted control plane)"
+          "Self-hostable Forward Proxy that serves config downloads to server SDKs"
         ],
         "source": [
           "https://www.statsig.com/pricing",
@@ -2022,7 +2021,7 @@
       "github": null,
       "npm": {
         "package": "@statsig/statsig-node-core",
-        "weeklyDownloads": 2146876
+        "weeklyDownloads": 1330710
       }
     },
     {
@@ -2106,7 +2105,7 @@
       "github": null,
       "npm": {
         "package": "tggl-client",
-        "weeklyDownloads": 7726
+        "weeklyDownloads": 8285
       }
     },
     {
@@ -2193,20 +2192,20 @@
         }
       },
       "github": {
-        "stars": 14355,
-        "forks": 932,
-        "openIssues": 22,
-        "lastCommit": "2026-12-02T18:32:29Z",
+        "stars": 14406,
+        "forks": 938,
+        "openIssues": 32,
+        "lastCommit": "2026-12-24T11:17:19Z",
         "primaryLanguage": "TypeScript",
-        "contributors": 264,
+        "contributors": 265,
         "latestRelease": {
-          "tag": "v8.3.1",
-          "date": "2026-10-29T10:29:44Z"
+          "tag": "v8.4.0",
+          "date": "2026-12-10T13:42:05Z"
         }
       },
       "npm": {
         "package": "unleash-client",
-        "weeklyDownloads": 1074980
+        "weeklyDownloads": 1131410
       }
     },
     {
@@ -2284,19 +2283,19 @@
       },
       "github": {
         "stars": 633,
-        "forks": 93,
-        "openIssues": 27,
-        "lastCommit": "2026-12-03T00:57:51Z",
+        "forks": 96,
+        "openIssues": 35,
+        "lastCommit": "2026-12-24T12:40:34Z",
         "primaryLanguage": "TypeScript",
-        "contributors": 36,
+        "contributors": 41,
         "latestRelease": {
-          "tag": "flags@4.6.1",
-          "date": "2026-12-01T14:09:38Z"
+          "tag": "flags@4.7.0",
+          "date": "2026-12-17T05:54:42Z"
         }
       },
       "npm": {
         "package": "flags",
-        "weeklyDownloads": 2646595
+        "weeklyDownloads": 1483406
       }
     }
   ]

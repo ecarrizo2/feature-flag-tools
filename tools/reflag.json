@@ -84,17 +84,17 @@
   "github": {
     "stars": 26,
     "forks": 13,
-    "openIssues": 16,
-    "lastCommit": "2026-12-03T01:20:06Z",
+    "openIssues": 11,
+    "lastCommit": "2026-12-23T11:40:48Z",
     "primaryLanguage": "TypeScript",
     "contributors": 14,
     "latestRelease": {
-      "tag": "@reflag/node-sdk@2.0.1",
-      "date": "2026-12-02T21:26:08Z"
+      "tag": "@reflag/node-sdk@2.0.2",
+      "date": "2026-12-14T19:46:14Z"
     }
   },
   "npm": {
     "package": "@reflag/node-sdk",
-    "weeklyDownloads": 47643
+    "weeklyDownloads": 46636
   }
 }
